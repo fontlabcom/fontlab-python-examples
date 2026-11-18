@@ -238,3 +238,9 @@ _reference/
 
 # Isolated documentation runtime
 .docs-venv/
+
+# Python and macOS (pypitrust)
+*.py[cod]
+.venv/
+__version__.py
+_version.py
