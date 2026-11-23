@@ -18,9 +18,8 @@ Source/offscreen success does not establish native or installed acceptance.
 
 ## Task 6 remaining qualification
 
-The cleaned 122-menu source tree is ready for controller integration. Complete
-the locked site build once dependencies are cached, then qualify the installed
-Lessons helper and new/restored menus in FontLab. Source and offscreen results
+Review the rebuilt catalogue before delivery. Qualify the installed Lessons
+helper and new/restored menus in FontLab. Source and offscreen results
 do not establish installed or native acceptance. Detailed local evidence and
 the complete historical inventory are in task-6-report.md.
 
@@ -75,4 +74,4 @@ Use the detailed open tasks in [TODO.md](TODO.md) as the acceptance checklist. C
 
 ## Public site qualification
 
-Retain the complete 100-menu catalogue and Lessons guides. Source identity links and hashes must remain exact. Keep authored retained guides outside generated `docs/`. Follow README for the current exact-lock build. Independent source/privacy/legal review, actual main CI, immutable generated-output verification, settings readback and live browser checks remain required. Review the current nine-asset English payload and its primary-source notices separately from the retained historical 44-asset inventory. The build rejects language, reference or asset drift before omitting the 35 unused language helpers; 36 licence files from the 31 locked Python distributions remain distributed.
+Retain the complete menu catalogue and Lessons guides. Source identity links and hashes must remain exact. Keep authored retained guides outside generated `docs/`. Follow README for the current exact-lock build. Independent source/privacy/legal review, actual main CI, immutable generated-output verification, settings readback and live browser checks remain required. Review the fly-january 0.1.1 English payload and its primary-source notices. The build verifies the vendor assets before omitting the 35 unused language helpers.

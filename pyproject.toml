@@ -9,9 +9,9 @@ dynamic = ["version"]
 description = "Local documentation build for fontlab-python-examples"
 requires-python = ">=3.12"
 dependencies = [
-    "properdocs==1.6.7", "mkdocs-materialx==10.1.5",
+    "fly-january==0.1.1", "properdocs==1.6.7", "mkdocs==1.6.1", "mkdocs-materialx==10.1.8",
     "mkdocstrings==1.0.7", "mkdocstrings-python==2.0.9",
-    "mkdocs-autorefs==1.4.4", "griffe==2.3.2", "pymdown-extensions>=10.2",
+    "mkdocs-autorefs==1.4.4", "griffe==2.3.2", "pymdown-extensions==11.0.1",
     "mkdocs-codeinclude-plugin==0.3.1",
     "mkdocs-awesome-nav==3.3.0",
     "mkdocs-live-edit-plugin==0.4.1",

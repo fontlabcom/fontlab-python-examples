@@ -18,7 +18,7 @@ this_file: TODO.md
 
 ## Task 6 remaining verification
 
-- [ ] Build the cleaned site with the complete hash-locked dependency cache; review generated output before delivery.
+- [ ] Review the rebuilt catalogue in the browser before delivery.
 - [ ] Install the matching Lessons/App cohort and run all new/restored demos in FontLab 9, checking callbacks, rendering, Close/reopen and editor save persistence.
 
 # Open tasks
@@ -76,5 +76,5 @@ this_file: TODO.md
 - [ ] Consolidate the two menu-test processes once their App/Fly loading arrangements can coexist without weakening checks.
 - [ ] Complete browser asset provenance, transitive notices and required source availability before site publication.
 - [ ] Recheck the complete reviewed package set with clean wheel/sdist installs and all dependent suites before delivery.
-- [ ] Independently review the full public-site candidate, verify the current nine-asset English payload and exact primary-source notices, qualify actual main CI/generated output and verify Pages settings/live routes.
+- [ ] Independently review the full public-site candidate, verify the fly-january English payload and exact primary-source notices, qualify actual main CI/generated output and verify Pages settings/live routes.
 - [ ] WP10b/WP10c/WP10port lanes (b803727, dc169b0, f189fe2; f5fe913 GetGo labs UTF-8 manifest + labs.py, 951c6dc require_no_editors fakes, 1e-3 live drift) are unlanded; re-derive the wanted labs port onto main.

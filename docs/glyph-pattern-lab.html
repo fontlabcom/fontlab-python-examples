@@ -1,5 +1,4 @@
 
-
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -39,12 +38,17 @@
       
     
     
+  
       <link rel="stylesheet" href="assets/stylesheets/main.314bbef5.min.css">
       
         
         <link rel="stylesheet" href="assets/stylesheets/palette.a45159b5.min.css">
       
     
+  <link rel="stylesheet" data-fly-photoswipe href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css"
+      integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/fly/fly.css?v=24c03d88bb">
+
     
 
     
@@ -62,11 +66,7 @@
       
     
     
-      <link rel="stylesheet" href="stylesheets/local.css">
-    
-      <link rel="stylesheet" href="https://i.fontlab.com/fltheme26/1.0.0/components.css">
-    
-      <link rel="stylesheet" href="https://i.fontlab.com/fltheme26/1.0.0/theme.css">
+      <link rel="stylesheet" href="stylesheets/local.css?v=ca82e07c27">
     
     <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -75,6 +75,17 @@
     
     
   
+  <script>try{if(sessionStorage.getItem("fly-l2")==="in"){document.documentElement.dataset.flyL2="in";sessionStorage.removeItem("fly-l2")}}catch(e){}</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,200,0,0&icon_names=arrow_back,arrow_forward,dark_mode,light_mode&display=block">
+  <script>try{document.fonts.load('20px "Material Symbols Outlined"',"arrow_backarrow_forwarddark_modelight_mode").then(function(f){if(f.length)document.documentElement.classList.add("fly-msym")})}catch(e){}</script>
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="preconnect" href="https://p.typekit.net" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/cmv5add.css" data-fly-font>
+  <link rel="stylesheet" href="https://use.typekit.net/cna4jfp.css" data-fly-font>
+  <link rel="stylesheet" href="https://use.typekit.net/wck5koo.css" data-fly-font>
   <script src="https://i.fontlab.com/menu/fontlab.js" defer></script>
 
   </head>
@@ -87,7 +98,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass" class="fly-margin-left fly-chrome-fontlab">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -108,9 +119,7 @@
     </div>
     
     
-  <fontlab-menu mode="light" site-label="FontLab Python examples"
-                site-url="https://code.fontlab.com/fontlab-python-examples/"
-                mobile-menu="materialx" mobile-search="materialx"></fontlab-menu>
+  <fontlab-menu mode="dark" site-label="Python examples" site-url="https://code.fontlab.com/fontlab-python-examples/" mobile-menu="materialx" mobile-search="materialx"></fontlab-menu>
   
       
 
@@ -258,12 +267,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="index.html" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Python examples for FontLab">
     
   
     Python examples for FontLab
@@ -285,12 +295,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="collections.html" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Choose an example collection">
     
   
     Choose an example collection
@@ -312,12 +323,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="contribute.html" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Build and edit the documentation">
     
   
     Build and edit the documentation
@@ -339,12 +351,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="echopy-native-examples.html" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Echopy native signatures and owned helpers">
     
   
     Echopy native signatures and owned helpers
@@ -366,12 +379,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="elastic-component-graphs.html" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Component dependency graphs">
     
   
     Component dependency graphs
@@ -393,12 +407,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="frontend-notices.html" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Browser asset notices">
     
   
     Browser asset notices
@@ -420,12 +435,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="glyph-character-map.html" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Glyph Character Map">
     
   
     Glyph Character Map
@@ -445,13 +461,13 @@
       
   
   
+  
     
   
   
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
         
@@ -461,7 +477,7 @@
           
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Glyph Name Pattern Lab">
     
   
     Glyph Name Pattern Lab
@@ -479,7 +495,7 @@
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Glyph Name Pattern Lab">
     
   
     Glyph Name Pattern Lab
@@ -498,12 +514,14 @@
   
   
   
+  
+    
     
   
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      Glyph Name Pattern Lab
     </label>
     <ul class="md-nav__list" data-md-component="toc">
       
@@ -565,12 +583,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="licenses.html" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Licences">
     
   
     Licences
@@ -592,12 +611,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="plugins.html" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Documentation build">
     
   
     Documentation build
@@ -619,12 +639,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="slider-spacing-offsets.html" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Preview spacing offsets">
     
   
     Preview spacing offsets
@@ -646,12 +667,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="spacing-worksheets.html" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Glyph spacing worksheets">
     
   
     Glyph spacing worksheets
@@ -673,12 +695,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="spinbox-worksheets.html" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Glyph metrics and revision worksheets">
     
   
     Glyph metrics and revision worksheets
@@ -700,12 +723,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="tags.html" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Browse by category">
     
   
     Browse by category
@@ -723,6 +747,7 @@
     
       
       
+  
   
   
   
@@ -732,7 +757,7 @@
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Browse by category">
     
   
     Browse by category
@@ -750,6 +775,7 @@
     
       
       
+  
   
   
   
@@ -770,7 +796,7 @@
             
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Current">
     
   
     Current
@@ -801,6 +827,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/index.html" class="md-nav__link">
         
@@ -825,6 +852,7 @@
             
               
                 
+  
   
   
   
@@ -876,6 +904,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/contours/index.html" class="md-nav__link">
         
@@ -904,6 +933,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/contours/node-slope-and-handles.html" class="md-nav__link">
         
@@ -928,6 +958,7 @@
             
               
                 
+  
   
   
   
@@ -964,6 +995,7 @@
             
               
                 
+  
   
   
   
@@ -1015,6 +1047,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/designer/index.html" class="md-nav__link">
         
@@ -1039,6 +1072,7 @@
             
               
                 
+  
   
   
   
@@ -1075,6 +1109,7 @@
             
               
                 
+  
   
   
   
@@ -1126,6 +1161,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/desktop/index.html" class="md-nav__link">
         
@@ -1154,6 +1190,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/desktop/screen-capture.html" class="md-nav__link">
         
@@ -1178,6 +1215,7 @@
             
               
                 
+  
   
   
   
@@ -1214,6 +1252,7 @@
             
               
                 
+  
   
   
   
@@ -1265,6 +1304,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/dialogs/index.html" class="md-nav__link">
         
@@ -1289,6 +1329,7 @@
             
               
                 
+  
   
   
   
@@ -1321,6 +1362,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/dialogs/font-glyph-inventory-tabs.html" class="md-nav__link">
         
@@ -1345,6 +1387,7 @@
             
               
                 
+  
   
   
   
@@ -1381,6 +1424,7 @@
             
               
                 
+  
   
   
   
@@ -1432,6 +1476,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/drag-and-drop/index.html" class="md-nav__link">
         
@@ -1456,6 +1501,7 @@
             
               
                 
+  
   
   
   
@@ -1488,6 +1534,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/drag-and-drop/draggable-icons.html" class="md-nav__link">
         
@@ -1512,6 +1559,7 @@
             
               
                 
+  
   
   
   
@@ -1544,6 +1592,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/drag-and-drop/drop-inspector.html" class="md-nav__link">
         
@@ -1572,6 +1621,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/drag-and-drop/tile-puzzle.html" class="md-nav__link">
         
@@ -1596,6 +1646,7 @@
             
               
                 
+  
   
   
   
@@ -1632,6 +1683,7 @@
             
               
                 
+  
   
   
   
@@ -1683,6 +1735,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/drawing/index.html" class="md-nav__link">
         
@@ -1707,6 +1760,7 @@
             
               
                 
+  
   
   
   
@@ -1739,6 +1793,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/drawing/antialiasing-comparison.html" class="md-nav__link">
         
@@ -1763,6 +1818,7 @@
             
               
                 
+  
   
   
   
@@ -1795,6 +1851,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/drawing/composition-gallery.html" class="md-nav__link">
         
@@ -1819,6 +1876,7 @@
             
               
                 
+  
   
   
   
@@ -1851,6 +1909,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/drawing/conical-gradient-wheel.html" class="md-nav__link">
         
@@ -1875,6 +1934,7 @@
             
               
                 
+  
   
   
   
@@ -1907,6 +1967,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/drawing/glyph-svg-reference.html" class="md-nav__link">
         
@@ -1931,6 +1992,7 @@
             
               
                 
+  
   
   
   
@@ -1963,6 +2025,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/drawing/image-png-export.html" class="md-nav__link">
         
@@ -1987,6 +2050,7 @@
             
               
                 
+  
   
   
   
@@ -2019,6 +2083,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/drawing/mouse-stroke-canvas.html" class="md-nav__link">
         
@@ -2043,6 +2108,7 @@
             
               
                 
+  
   
   
   
@@ -2075,6 +2141,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/drawing/painter-transform-gallery.html" class="md-nav__link">
         
@@ -2099,6 +2166,7 @@
             
               
                 
+  
   
   
   
@@ -2131,6 +2199,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/drawing/path-clipping.html" class="md-nav__link">
         
@@ -2155,6 +2224,7 @@
             
               
                 
+  
   
   
   
@@ -2187,6 +2257,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/drawing/path-stroke-outline.html" class="md-nav__link">
         
@@ -2211,6 +2282,7 @@
             
               
                 
+  
   
   
   
@@ -2243,6 +2315,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/drawing/picture-recording.html" class="md-nav__link">
         
@@ -2267,6 +2340,7 @@
             
               
                 
+  
   
   
   
@@ -2299,6 +2373,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/drawing/rounded-label-drawing.html" class="md-nav__link">
         
@@ -2323,6 +2398,7 @@
             
               
                 
+  
   
   
   
@@ -2355,6 +2431,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/drawing/stem-blend.html" class="md-nav__link">
         
@@ -2383,6 +2460,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/drawing/stroke-join-gallery.html" class="md-nav__link">
         
@@ -2407,6 +2485,7 @@
             
               
                 
+  
   
   
   
@@ -2443,6 +2522,7 @@
             
               
                 
+  
   
   
   
@@ -2494,6 +2574,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/forms/index.html" class="md-nav__link">
         
@@ -2518,6 +2599,7 @@
             
               
                 
+  
   
   
   
@@ -2554,6 +2636,7 @@
             
               
                 
+  
   
   
   
@@ -2605,6 +2688,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/getgo-fonts/index.html" class="md-nav__link">
         
@@ -2629,6 +2713,7 @@
             
               
                 
+  
   
   
   
@@ -2661,6 +2746,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/getgo-fonts/getgo-audit-a-real-font.html" class="md-nav__link">
         
@@ -2685,6 +2771,7 @@
             
               
                 
+  
   
   
   
@@ -2717,6 +2804,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/getgo-fonts/getgo-compare-two-real-fonts.html" class="md-nav__link">
         
@@ -2741,6 +2829,7 @@
             
               
                 
+  
   
   
   
@@ -2773,6 +2862,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/getgo-fonts/getgo-export-an-otf-geometry-subset.html" class="md-nav__link">
         
@@ -2797,6 +2887,7 @@
             
               
                 
+  
   
   
   
@@ -2829,6 +2920,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/getgo-fonts/getgo-kerning-and-classes-report.html" class="md-nav__link">
         
@@ -2853,6 +2945,7 @@
             
               
                 
+  
   
   
   
@@ -2885,6 +2978,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/getgo-fonts/getgo-name-a-disposable-derivative.html" class="md-nav__link">
         
@@ -2909,6 +3003,7 @@
             
               
                 
+  
   
   
   
@@ -2941,6 +3036,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/getgo-fonts/getgo-sidebearings-from-h.html" class="md-nav__link">
         
@@ -2965,6 +3061,7 @@
             
               
                 
+  
   
   
   
@@ -3001,6 +3098,7 @@
             
               
                 
+  
   
   
   
@@ -3052,6 +3150,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/graphics/index.html" class="md-nav__link">
         
@@ -3076,6 +3175,7 @@
             
               
                 
+  
   
   
   
@@ -3108,6 +3208,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/graphics/animated-states.html" class="md-nav__link">
         
@@ -3132,6 +3233,7 @@
             
               
                 
+  
   
   
   
@@ -3164,6 +3266,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/graphics/animated-tiles.html" class="md-nav__link">
         
@@ -3188,6 +3291,7 @@
             
               
                 
+  
   
   
   
@@ -3220,6 +3324,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/graphics/easing-curve-gallery.html" class="md-nav__link">
         
@@ -3244,6 +3349,7 @@
             
               
                 
+  
   
   
   
@@ -3276,6 +3382,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/graphics/graphics-scene-shapes.html" class="md-nav__link">
         
@@ -3304,6 +3411,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/graphics/moving-blocks.html" class="md-nav__link">
         
@@ -3328,6 +3436,7 @@
             
               
                 
+  
   
   
   
@@ -3364,6 +3473,7 @@
             
               
                 
+  
   
   
   
@@ -3415,6 +3525,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/insights/index.html" class="md-nav__link">
         
@@ -3439,6 +3550,7 @@
             
               
                 
+  
   
   
   
@@ -3471,6 +3583,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/insights/contour-canvas.html" class="md-nav__link">
         
@@ -3495,6 +3608,7 @@
             
               
                 
+  
   
   
   
@@ -3527,6 +3641,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/insights/glyph-list.html" class="md-nav__link">
         
@@ -3551,6 +3666,7 @@
             
               
                 
+  
   
   
   
@@ -3583,6 +3699,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/insights/loaded-glyph-form.html" class="md-nav__link">
         
@@ -3607,6 +3724,7 @@
             
               
                 
+  
   
   
   
@@ -3639,6 +3757,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/insights/metrics-table.html" class="md-nav__link">
         
@@ -3663,6 +3782,7 @@
             
               
                 
+  
   
   
   
@@ -3695,6 +3815,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/insights/owned-dock.html" class="md-nav__link">
         
@@ -3719,6 +3840,7 @@
             
               
                 
+  
   
   
   
@@ -3751,6 +3873,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/insights/plugin-tokens.html" class="md-nav__link">
         
@@ -3775,6 +3898,7 @@
             
               
                 
+  
   
   
   
@@ -3807,6 +3931,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/insights/signal-lifetime.html" class="md-nav__link">
         
@@ -3831,6 +3956,7 @@
             
               
                 
+  
   
   
   
@@ -3867,6 +3993,7 @@
             
               
                 
+  
   
   
   
@@ -3918,6 +4045,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/ipc/index.html" class="md-nav__link">
         
@@ -3946,6 +4074,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/ipc/local-fortune-client.html" class="md-nav__link">
         
@@ -3970,6 +4099,7 @@
             
               
                 
+  
   
   
   
@@ -4006,6 +4136,7 @@
             
               
                 
+  
   
   
   
@@ -4057,6 +4188,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/item-views/index.html" class="md-nav__link">
         
@@ -4081,6 +4213,7 @@
             
               
                 
+  
   
   
   
@@ -4113,6 +4246,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/item-views/fetch-more-files.html" class="md-nav__link">
         
@@ -4137,6 +4271,7 @@
             
               
                 
+  
   
   
   
@@ -4169,6 +4304,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/item-views/mounted-storage.html" class="md-nav__link">
         
@@ -4197,6 +4333,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/item-views/synchronized-lazy-views.html" class="md-nav__link">
         
@@ -4221,6 +4358,7 @@
             
               
                 
+  
   
   
   
@@ -4257,6 +4395,7 @@
             
               
                 
+  
   
   
   
@@ -4308,6 +4447,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/labs/index.html" class="md-nav__link">
         
@@ -4332,6 +4472,7 @@
             
               
                 
+  
   
   
   
@@ -4364,6 +4505,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/labs/completion-lab.html" class="md-nav__link">
         
@@ -4388,6 +4530,7 @@
             
               
                 
+  
   
   
   
@@ -4420,6 +4563,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/labs/metrics-controls-lab.html" class="md-nav__link">
         
@@ -4444,6 +4588,7 @@
             
               
                 
+  
   
   
   
@@ -4476,6 +4621,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/labs/proof-composition-lab.html" class="md-nav__link">
         
@@ -4500,6 +4646,7 @@
             
               
                 
+  
   
   
   
@@ -4532,6 +4679,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/labs/tree-models-lab.html" class="md-nav__link">
         
@@ -4556,6 +4704,7 @@
             
               
                 
+  
   
   
   
@@ -4592,6 +4741,7 @@
             
               
                 
+  
   
   
   
@@ -4643,6 +4793,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/layouts/index.html" class="md-nav__link">
         
@@ -4667,6 +4818,7 @@
             
               
                 
+  
   
   
   
@@ -4703,6 +4855,7 @@
             
               
                 
+  
   
   
   
@@ -4754,6 +4907,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/main-windows/index.html" class="md-nav__link">
         
@@ -4778,6 +4932,7 @@
             
               
                 
+  
   
   
   
@@ -4810,6 +4965,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/main-windows/single-document-windows.html" class="md-nav__link">
         
@@ -4834,6 +4990,7 @@
             
               
                 
+  
   
   
   
@@ -4870,6 +5027,7 @@
             
               
                 
+  
   
   
   
@@ -4921,6 +5079,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/models/index.html" class="md-nav__link">
         
@@ -4945,6 +5104,7 @@
             
               
                 
+  
   
   
   
@@ -4977,6 +5137,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/models/glyph-metrics-model.html" class="md-nav__link">
         
@@ -5001,6 +5162,7 @@
             
               
                 
+  
   
   
   
@@ -5037,6 +5199,7 @@
             
               
                 
+  
   
   
   
@@ -5088,6 +5251,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/multimedia/index.html" class="md-nav__link">
         
@@ -5112,6 +5276,7 @@
             
               
                 
+  
   
   
   
@@ -5148,6 +5313,7 @@
             
               
                 
+  
   
   
   
@@ -5199,6 +5365,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/network/index.html" class="md-nav__link">
         
@@ -5223,6 +5390,7 @@
             
               
                 
+  
   
   
   
@@ -5255,6 +5423,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/network/datagram-receiver.html" class="md-nav__link">
         
@@ -5279,6 +5448,7 @@
             
               
                 
+  
   
   
   
@@ -5311,6 +5481,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/network/fortune-client.html" class="md-nav__link">
         
@@ -5335,6 +5506,7 @@
             
               
                 
+  
   
   
   
@@ -5367,6 +5539,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/network/local-http-download.html" class="md-nav__link">
         
@@ -5391,6 +5564,7 @@
             
               
                 
+  
   
   
   
@@ -5423,6 +5597,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/network/loopback-transfer.html" class="md-nav__link">
         
@@ -5447,6 +5622,7 @@
             
               
                 
+  
   
   
   
@@ -5479,6 +5655,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/network/single-thread-chat.html" class="md-nav__link">
         
@@ -5507,6 +5684,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/network/threaded-fortune-server.html" class="md-nav__link">
         
@@ -5531,6 +5709,7 @@
             
               
                 
+  
   
   
   
@@ -5567,6 +5746,7 @@
             
               
                 
+  
   
   
   
@@ -5618,6 +5798,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/opengl/index.html" class="md-nav__link">
         
@@ -5642,6 +5823,7 @@
             
               
                 
+  
   
   
   
@@ -5678,6 +5860,7 @@
             
               
                 
+  
   
   
   
@@ -5729,6 +5912,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/rich-text/index.html" class="md-nav__link">
         
@@ -5753,6 +5937,7 @@
             
               
                 
+  
   
   
   
@@ -5785,6 +5970,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/rich-text/rich-text-calendar.html" class="md-nav__link">
         
@@ -5813,6 +5999,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/rich-text/rich-text-editor.html" class="md-nav__link">
         
@@ -5837,6 +6024,7 @@
             
               
                 
+  
   
   
   
@@ -5873,6 +6061,7 @@
             
               
                 
+  
   
   
   
@@ -5924,6 +6113,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/text/index.html" class="md-nav__link">
         
@@ -5948,6 +6138,7 @@
             
               
                 
+  
   
   
   
@@ -5980,6 +6171,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/text/font-handoff-letter.html" class="md-nav__link">
         
@@ -6008,6 +6200,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/text/font-review-notes.html" class="md-nav__link">
         
@@ -6032,6 +6225,7 @@
             
               
                 
+  
   
   
   
@@ -6068,6 +6262,7 @@
             
               
                 
+  
   
   
   
@@ -6119,6 +6314,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/threads/index.html" class="md-nav__link">
         
@@ -6143,6 +6339,7 @@
             
               
                 
+  
   
   
   
@@ -6175,6 +6372,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/threads/mandelbrot-explorer.html" class="md-nav__link">
         
@@ -6199,6 +6397,7 @@
             
               
                 
+  
   
   
   
@@ -6235,6 +6434,7 @@
             
               
                 
+  
   
   
   
@@ -6286,6 +6486,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/tools/index.html" class="md-nav__link">
         
@@ -6310,6 +6511,7 @@
             
               
                 
+  
   
   
   
@@ -6342,6 +6544,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/tools/component-dependency-graph.html" class="md-nav__link">
         
@@ -6366,6 +6569,7 @@
             
               
                 
+  
   
   
   
@@ -6398,6 +6602,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/tools/find-font-source-files-bytes.html" class="md-nav__link">
         
@@ -6422,6 +6627,7 @@
             
               
                 
+  
   
   
   
@@ -6454,6 +6660,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/tools/font-info-snapshot.html" class="md-nav__link">
         
@@ -6478,6 +6685,7 @@
             
               
                 
+  
   
   
   
@@ -6510,6 +6718,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/tools/font-reference-image-viewer-bounded-zoom.html" class="md-nav__link">
         
@@ -6534,6 +6743,7 @@
             
               
                 
+  
   
   
   
@@ -6566,6 +6776,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/tools/fontlab-qt-slot-reference.html" class="md-nav__link">
         
@@ -6590,6 +6801,7 @@
             
               
                 
+  
   
   
   
@@ -6622,6 +6834,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/tools/import-kerning-pair-list.html" class="md-nav__link">
         
@@ -6646,6 +6859,7 @@
             
               
                 
+  
   
   
   
@@ -6678,6 +6892,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/tools/layer-metric-comparison.html" class="md-nav__link">
         
@@ -6702,6 +6917,7 @@
             
               
                 
+  
   
   
   
@@ -6734,6 +6950,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/tools/path-problem-report.html" class="md-nav__link">
         
@@ -6758,6 +6975,7 @@
             
               
                 
+  
   
   
   
@@ -6794,6 +7012,7 @@
             
               
                 
+  
   
   
   
@@ -6845,6 +7064,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/tutorials/index.html" class="md-nav__link">
         
@@ -6869,6 +7089,7 @@
             
               
                 
+  
   
   
   
@@ -6901,6 +7122,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/tutorials/address-collection-stage-2.html" class="md-nav__link">
         
@@ -6925,6 +7147,7 @@
             
               
                 
+  
   
   
   
@@ -6957,6 +7180,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/tutorials/address-collection-stage-4.html" class="md-nav__link">
         
@@ -6981,6 +7205,7 @@
             
               
                 
+  
   
   
   
@@ -7013,6 +7238,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/tutorials/address-collection-stage-6.html" class="md-nav__link">
         
@@ -7037,6 +7263,7 @@
             
               
                 
+  
   
   
   
@@ -7073,6 +7300,7 @@
             
               
                 
+  
   
   
   
@@ -7124,6 +7352,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/ui-loading/index.html" class="md-nav__link">
         
@@ -7148,6 +7377,7 @@
             
               
                 
+  
   
   
   
@@ -7180,6 +7410,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/ui-loading/load-word-form-with-actions.html" class="md-nav__link">
         
@@ -7204,6 +7435,7 @@
             
               
                 
+  
   
   
   
@@ -7240,6 +7472,7 @@
             
               
                 
+  
   
   
   
@@ -7291,6 +7524,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/widgets/index.html" class="md-nav__link">
         
@@ -7315,6 +7549,7 @@
             
               
                 
+  
   
   
   
@@ -7347,6 +7582,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/widgets/animated-checker-player.html" class="md-nav__link">
         
@@ -7371,6 +7607,7 @@
             
               
                 
+  
   
   
   
@@ -7403,6 +7640,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/widgets/button-and-alert.html" class="md-nav__link">
         
@@ -7427,6 +7665,7 @@
             
               
                 
+  
   
   
   
@@ -7459,6 +7698,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/widgets/calculator.html" class="md-nav__link">
         
@@ -7483,6 +7723,7 @@
             
               
                 
+  
   
   
   
@@ -7515,6 +7756,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/widgets/counter-label.html" class="md-nav__link">
         
@@ -7539,6 +7781,7 @@
             
               
                 
+  
   
   
   
@@ -7571,6 +7814,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/widgets/date-and-time-editor.html" class="md-nav__link">
         
@@ -7595,6 +7839,7 @@
             
               
                 
+  
   
   
   
@@ -7627,6 +7872,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/widgets/falling-blocks.html" class="md-nav__link">
         
@@ -7651,6 +7897,7 @@
             
               
                 
+  
   
   
   
@@ -7683,6 +7930,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/widgets/glyph-sketch-pad.html" class="md-nav__link">
         
@@ -7707,6 +7955,7 @@
             
               
                 
+  
   
   
   
@@ -7739,6 +7988,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/widgets/hello-label.html" class="md-nav__link">
         
@@ -7763,6 +8013,7 @@
             
               
                 
+  
   
   
   
@@ -7795,6 +8046,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/widgets/list-view.html" class="md-nav__link">
         
@@ -7819,6 +8071,7 @@
             
               
                 
+  
   
   
   
@@ -7851,6 +8104,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/widgets/python-console-widget.html" class="md-nav__link">
         
@@ -7875,6 +8129,7 @@
             
               
                 
+  
   
   
   
@@ -7907,6 +8162,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/widgets/scientist-table.html" class="md-nav__link">
         
@@ -7931,6 +8187,7 @@
             
               
                 
+  
   
   
   
@@ -7963,6 +8220,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/widgets/script-palette-roles.html" class="md-nav__link">
         
@@ -7987,6 +8245,7 @@
             
               
                 
+  
   
   
   
@@ -8019,6 +8278,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/widgets/shaped-clock.html" class="md-nav__link">
         
@@ -8043,6 +8303,7 @@
             
               
                 
+  
   
   
   
@@ -8075,6 +8336,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/widgets/vertical-buttons.html" class="md-nav__link">
         
@@ -8099,6 +8361,7 @@
             
               
                 
+  
   
   
   
@@ -8131,6 +8394,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/widgets/widget-gallery.html" class="md-nav__link">
         
@@ -8155,6 +8419,7 @@
             
               
                 
+  
   
   
   
@@ -8191,6 +8456,7 @@
             
               
                 
+  
   
   
   
@@ -8242,6 +8508,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/windows/index.html" class="md-nav__link">
         
@@ -8266,6 +8533,7 @@
             
               
                 
+  
   
   
   
@@ -8302,6 +8570,7 @@
             
               
                 
+  
   
   
   
@@ -8353,6 +8622,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="current/xml/index.html" class="md-nav__link">
         
@@ -8377,6 +8647,7 @@
             
               
                 
+  
   
   
   
@@ -8424,6 +8695,7 @@
   
   
   
+  
     
     
     
@@ -8440,7 +8712,7 @@
             
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Guides">
     
   
     Guides
@@ -8467,6 +8739,7 @@
             
               
                 
+  
   
   
   
@@ -8506,6 +8779,7 @@
   
   
   
+  
     
     
     
@@ -8522,7 +8796,7 @@
             
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Insights">
     
   
     Insights
@@ -8549,6 +8823,7 @@
             
               
                 
+  
   
   
   
@@ -8581,6 +8856,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="insights/callback-errors.html" class="md-nav__link">
         
@@ -8605,6 +8881,7 @@
             
               
                 
+  
   
   
   
@@ -8637,6 +8914,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="insights/contour-canvas.html" class="md-nav__link">
         
@@ -8661,6 +8939,7 @@
             
               
                 
+  
   
   
   
@@ -8693,6 +8972,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="insights/glyph-list.html" class="md-nav__link">
         
@@ -8717,6 +8997,7 @@
             
               
                 
+  
   
   
   
@@ -8749,6 +9030,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="insights/loaded-glyph-form.html" class="md-nav__link">
         
@@ -8773,6 +9055,7 @@
             
               
                 
+  
   
   
   
@@ -8805,6 +9088,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="insights/metrics-table.html" class="md-nav__link">
         
@@ -8829,6 +9113,7 @@
             
               
                 
+  
   
   
   
@@ -8861,6 +9146,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="insights/owned-dock.html" class="md-nav__link">
         
@@ -8885,6 +9171,7 @@
             
               
                 
+  
   
   
   
@@ -8917,6 +9204,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="insights/owned-repl.html" class="md-nav__link">
         
@@ -8941,6 +9229,7 @@
             
               
                 
+  
   
   
   
@@ -8973,6 +9262,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="insights/sandbox-settings.html" class="md-nav__link">
         
@@ -8997,6 +9287,7 @@
             
               
                 
+  
   
   
   
@@ -9029,6 +9320,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="insights/timer-batch.html" class="md-nav__link">
         
@@ -9053,6 +9345,7 @@
             
               
                 
+  
   
   
   
@@ -9092,6 +9385,7 @@
   
   
   
+  
     
     
     
@@ -9108,7 +9402,7 @@
             
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Lessons">
     
   
     Lessons
@@ -9135,6 +9429,7 @@
             
               
                 
+  
   
   
   
@@ -9167,6 +9462,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="lessons/getgo.html" class="md-nav__link">
         
@@ -9195,6 +9491,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="lessons/pythonqt.html" class="md-nav__link">
         
@@ -9219,6 +9516,7 @@
             
               
                 
+  
   
   
   
@@ -9258,6 +9556,7 @@
   
   
   
+  
     
     
     
@@ -9274,7 +9573,7 @@
             
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Retained catalogue">
     
   
     Retained catalogue
@@ -9301,6 +9600,7 @@
             
               
                 
+  
   
   
   
@@ -9333,6 +9633,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="retained-catalogue/getgo.html" class="md-nav__link">
         
@@ -9357,6 +9658,7 @@
             
               
                 
+  
   
   
   
@@ -9389,6 +9691,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="retained-catalogue/samples.html" class="md-nav__link">
         
@@ -9413,6 +9716,7 @@
             
               
                 
+  
   
   
   
@@ -9464,6 +9768,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="retained-catalogue/categories/charts.html" class="md-nav__link">
         
@@ -9488,6 +9793,7 @@
             
               
                 
+  
   
   
   
@@ -9520,6 +9826,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="retained-catalogue/categories/database.html" class="md-nav__link">
         
@@ -9544,6 +9851,7 @@
             
               
                 
+  
   
   
   
@@ -9576,6 +9884,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="retained-catalogue/categories/designer.html" class="md-nav__link">
         
@@ -9600,6 +9909,7 @@
             
               
                 
+  
   
   
   
@@ -9632,6 +9942,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="retained-catalogue/categories/dialogs.html" class="md-nav__link">
         
@@ -9656,6 +9967,7 @@
             
               
                 
+  
   
   
   
@@ -9688,6 +10000,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="retained-catalogue/categories/embedded.html" class="md-nav__link">
         
@@ -9712,6 +10025,7 @@
             
               
                 
+  
   
   
   
@@ -9744,6 +10058,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="retained-catalogue/categories/gstreamer.html" class="md-nav__link">
         
@@ -9768,6 +10083,7 @@
             
               
                 
+  
   
   
   
@@ -9800,6 +10116,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="retained-catalogue/categories/layouts.html" class="md-nav__link">
         
@@ -9824,6 +10141,7 @@
             
               
                 
+  
   
   
   
@@ -9856,6 +10174,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="retained-catalogue/categories/matplotlib.html" class="md-nav__link">
         
@@ -9880,6 +10199,7 @@
             
               
                 
+  
   
   
   
@@ -9912,6 +10232,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="retained-catalogue/categories/network.html" class="md-nav__link">
         
@@ -9936,6 +10257,7 @@
             
               
                 
+  
   
   
   
@@ -9968,6 +10290,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="retained-catalogue/categories/qml.html" class="md-nav__link">
         
@@ -9992,6 +10315,7 @@
             
               
                 
+  
   
   
   
@@ -10024,6 +10348,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="retained-catalogue/categories/richtext.html" class="md-nav__link">
         
@@ -10048,6 +10373,7 @@
             
               
                 
+  
   
   
   
@@ -10080,6 +10406,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="retained-catalogue/categories/tools.html" class="md-nav__link">
         
@@ -10104,6 +10431,7 @@
             
               
                 
+  
   
   
   
@@ -10136,6 +10464,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="retained-catalogue/categories/video-overlay.html" class="md-nav__link">
         
@@ -10160,6 +10489,7 @@
             
               
                 
+  
   
   
   
@@ -10192,6 +10522,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="retained-catalogue/categories/widgets.html" class="md-nav__link">
         
@@ -10216,6 +10547,7 @@
             
               
                 
+  
   
   
   
@@ -10252,6 +10584,7 @@
             
               
                 
+  
   
   
   
@@ -10303,6 +10636,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="retained-catalogue/recipes/index.html" class="md-nav__link">
         
@@ -10327,6 +10661,7 @@
             
               
                 
+  
   
   
   
@@ -10359,6 +10694,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="retained-catalogue/recipes/contour_direction.html" class="md-nav__link">
         
@@ -10383,6 +10719,7 @@
             
               
                 
+  
   
   
   
@@ -10415,6 +10752,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="retained-catalogue/recipes/glyphs_path_report.html" class="md-nav__link">
         
@@ -10439,6 +10777,7 @@
             
               
                 
+  
   
   
   
@@ -10471,6 +10810,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="retained-catalogue/recipes/kerning_from_text.html" class="md-nav__link">
         
@@ -10495,6 +10835,7 @@
             
               
                 
+  
   
   
   
@@ -10527,6 +10868,7 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="retained-catalogue/recipes/round_coordinates.html" class="md-nav__link">
         
@@ -10551,6 +10893,7 @@
             
               
                 
+  
   
   
   
@@ -10609,12 +10952,14 @@
   
   
   
+  
+    
     
   
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      Glyph Name Pattern Lab
     </label>
     <ul class="md-nav__list" data-md-component="toc">
       
@@ -10789,23 +11134,10 @@ or source helper is imported or executed.</p>
   
         <footer class="md-footer">
   
-  <div class="md-footer-meta md-typeset">
-    <div class="md-footer-meta__inner md-grid">
-      <div class="md-copyright">
   
-  
-    Made with
-    <a href="https://jaywhj.github.io/mkdocs-materialx/" target="_blank" rel="noopener">
-      MaterialX
-    </a>
-  
-</div>
-      
-    </div>
-  </div>
 </footer>
       
-  <fontlab-footer mode="light"></fontlab-footer>
+  <fontlab-footer mode="dark"></fontlab-footer>
 
     </div>
     <div class="md-dialog" data-md-component="dialog">
@@ -10819,12 +11151,12 @@ or source helper is imported or executed.</p>
       <script id="__config" type="application/json">{"annotate": null, "base": ".", "code": null, "features": ["search.highlight", "content.code.copy"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
+  
       <script src="assets/javascripts/bundle.fc193f93.min.js"></script>
       
-        <script src="https://i.fontlab.com/fltheme26/1.0.0/basecoat.js"></script>
-      
-        <script src="https://i.fontlab.com/fltheme26/1.0.0/theme.js"></script>
-      
     
+  <script src="assets/fly/fly-bridge.js?v=86c9984233"></script>
+  <script type="module" src="assets/fly/fly.js?v=f51ac22526"></script>
+
   </body>
 </html>

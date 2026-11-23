@@ -33,7 +33,7 @@ fontParts/UFO compatibility; Glyport is for Glyphs.app compatibility.
 
 ## Current documentation dependencies
 
-Python 3.13 runs the exact 31-package hash lock in `src_docs/requirements.txt`: ProperDocs 1.6.7, MkDocs 1.6.1, MaterialX 10.1.8 and Pymdown Extensions 11.0.1. Search uses MkDocs' bundled plugin. No API renderer or source-body inclusion plugin is used. The shared fltheme26/1.0.0 menu/footer is light. Installed licence bytes and 44 generated asset identities are recorded in `src_docs/md/assets/current-docs-inventory.json`; its transitive review remains incomplete. Documentation dependencies and their lock are unchanged.
+The Python 3.13 build installs `src_docs/requirements.txt` with hashes. It uses fly-january 0.1.1 for the FontLab menu and footer, MaterialX 10.1.8 for local search, ProperDocs 1.6.7, MkDocs 1.6.1 and PyMdown Extensions 11.0.1. Package notices and generated asset hashes are recorded in `src_docs/md/assets/current-docs-inventory.json`. The transitive browser licence review remains open.
 
 ## Development and tests
 

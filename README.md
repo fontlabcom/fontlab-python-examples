@@ -75,14 +75,16 @@ Compile and test without importing FontLab's native modules:
 
 ```sh
 uv run --no-project --python cpython-3.11-macos-aarch64-none --with pytest python -m pytest -q tests
-./build.sh --offline
+./build.sh
 ```
 
 Some tests require the reviewed App/Fly source checkouts or optional Qt test
 bindings. For a non-sibling App checkout, set `EXAMPLES_APP_SOURCE` to its
 `src/fontlabapp` directory and add its `src` directory to `PYTHONPATH`.
-The docs build uses its separate hash-locked environment; see
-[src_docs/requirements.txt](src_docs/requirements.txt). Offline tests and builds
+The build creates a Python 3.13 environment from the [docs hash lock](src_docs/requirements.txt)
+and runs ProperDocs in strict mode with [src_docs/mkdocs.yml](src_docs/mkdocs.yml).
+The site uses fly-january 0.1.1 with the FontLab menu and footer. Once the
+dependencies are cached, use `./build.sh --offline` to rebuild `docs/`. Offline tests and builds
 do not verify native FontLab behaviour.
 
 ## Licence

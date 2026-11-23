@@ -2,6 +2,25 @@
 this_file: WORK.md
 ---
 
+## 2026-11-23 — fly-january documentation theme
+
+The local and CI builds both use `src_docs/mkdocs.yml`. The site uses
+fly-january 0.1.1 and the FontLab menu and footer. The menu label is
+“Python examples”. MaterialX still handles English search and code copying.
+The hash-locked build produced 299 HTML pages, including all 188 menu entries.
+
+| Check | Result |
+| --- | --- |
+| `./build.sh --offline` | Strict build passed without warnings on Python 3.13.18. |
+| `sh src_docs/build.sh` in the docs environment | Strict CI entry point reproduced all 413 files byte for byte. |
+| `python -B -m pytest -q -p no:cacheprovider tests_docs` | 60 passed, including all 316 subtests. |
+| `python -m unittest discover -s tests_docs -p 'test_pipeline_*.py' -v` | All 43 CI tests passed. |
+| Core and offscreen Lessons tests together, with branch coverage | 675 passed, 83.64% Lessons coverage, 18 Qt deprecation warnings. |
+| Lessons-only invocation in AGENTS.md | All 204 tests passed. Coverage of 57.23% fell below the 80% threshold. |
+| `ruff check --no-cache Scripts` | 192 findings in unchanged menu scripts. |
+
+Generated HTML and assets were checked locally. Browser verification remains
+with the orchestrator.
 
 ## 2026-11-14 — Functional work order documented
 

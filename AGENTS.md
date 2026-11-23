@@ -137,7 +137,7 @@ installing into its user folder or publishing a site.
 
 ## Public site qualification
 
-Retain the complete 100-menu catalogue and Lessons guides. Source identity links and hashes must remain exact. Keep authored retained guides outside generated `docs/`. Follow README for the current exact-lock build. Independent source/privacy/legal review, actual main CI, immutable generated-output verification, settings readback and live browser checks remain required. The current 31-package/44-asset inventory is scoped evidence; the complete transitive browser licence review remains open.
+Retain the complete menu catalogue and Lessons guides. Source identity links and hashes must remain exact. Keep authored retained guides outside generated `docs/`. Use `./build.sh` for the strict Python 3.13 build. Configure fly-january 0.1.1 and its FontLab chrome in `src_docs/mkdocs.yml`. Independent source/privacy/legal review, actual main CI, immutable generated-output verification, settings readback and live browser checks remain required. The locked distribution and generated asset inventory is in `src_docs/md/assets/current-docs-inventory.json`. The transitive browser licence review remains open.
 
 ## Integration rounds
 
