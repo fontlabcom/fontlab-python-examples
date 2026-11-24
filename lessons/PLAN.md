@@ -2,33 +2,11 @@
 this_file: lessons/PLAN.md
 ---
 
-# Expanded lesson package: remaining plan
+# Remaining Lessons work
 
-The released v1.0.3 three-model/form slice has historical installed/native and
-downloaded-artifact acceptance in CHANGELOG and WORK. That scope stays complete.
-The current sixteen-menu package adds thirteen GetGo runtime workflows; historical
-9783 GetGo or 9784 three-lesson receipts do not establish their native acceptance.
+1. **Offscreen coverage.** Run the standalone candidate suite with matching App and Fly on arm64 Python 3.11. Check the coverage of each complete changed module, including the Qt and network helpers. Keep the 80% gate and record which tests exercised each helper. The combined core and Lessons suite also exercises these modules.
+2. **Current distribution.** The verified v1.2.6 release predates `qt_demos.py` and `network_demos.py`. Compare a current released wheel and sdist with the source and ordinary installed files. Exercise the two helpers through their menu callers.
+3. **Native GetGo workflows.** Qualify all thirteen packaged menu entries in FontLab with their licensed fixtures. Check the actual controls, window ownership and cleanup, font and history preservation, and saved/reopened output for writers and exporters. Record the installed package paths and host build.
+4. **Retained inputs.** Keep the four original Models/Forms inputs. Before considering removal, reconcile the archive bytes and destination mappings in `provenance/models.json` with the published guides.
 
-1. Run the current candidate suite with a genuine matched App/Fly cohort and retain complete changed-module coverage at 80% or higher.
-2. Native-qualify all thirteen packaged GetGo runtime rows with owned fixtures, full font/history preservation, actual controls and cleanup.
-3. Verify matched expanded-package artifacts, ordinary installs and release/download identities before qualifying the expanded distribution.
-4. Reconcile complete archive and documentation gates before removing any of the four retained original inputs.
-
-From the Examples repository root, set S230_PY to a prepared isolated arm64
-Python 3.11 environment with genuine installed matching App, Fly, Qt test providers,
-fontTools, pytest and pytest-cov. Then run:
-
-```sh
-PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 QT_QPA_PLATFORM=offscreen \
-  "$S230_PY" -B -m pytest -p pytest_cov \
-  --confcutdir lessons/candidate_tests/models_candidate -q -p no:cacheprovider \
-  lessons/candidate_tests/models_candidate \
-  --cov=lessons/src/fontlab_python_lessons --cov-branch --cov-fail-under=80
-```
-
-This inspected recipe is unexecuted in this documentation pass. Root runtime and
-documentation suites have separate prerequisites and denominators; this lesson
-coverage command does not replace them. Do not use pretend version metadata.
-
-Keep fixture licences, source hashes and complete original scenario denominators.
-Issue 123 remains paused; this plan does not authorize owner-host access.
+Preserve the distinct Lessons namespace, the sixteen menu routes, all fixture licences and source hashes. The three v1.0.3 Models/Forms menus have their own installed and native acceptance. Issue 123 remains paused.

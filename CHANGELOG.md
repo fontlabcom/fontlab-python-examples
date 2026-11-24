@@ -18,7 +18,18 @@ Consumer integration, released archives and native execution remain separate che
 
 ## Unreleased
 
+- Task 7 shipped the reviewed changes in GitHub releases Echopy v1.1.19, Examples v1.2.8 and Python Docs v1.2.9 (Issue 258 release ledger).
+- Issue 271 landed in `66cc665`. Docs and Pages runs 44418016214 and 44418015577 passed. Both v1.2.12 source archives match all 1,257 tagged files, including the installer.
+- All 188 catalogue source links and SHA-256 values match their immutable Git blobs (scripts at `e5f81a2`, catalogue refreshed in `49df921`, checked 2026-11-24).
+- Added a regression check for Node Table selection rollback (`85dda66`).
+- Made the collections count check independent of line wrapping (`85dda66`).
+- The historical retirement ledger recorded the upstream source's SPDX expression in `retired_sources[].license` (`a765886`).
+- Scale With Stem Compensation created three layers and reported the expected refusals on FontLab 9.1.9813 (Issue 258 N1).
+- Stem Blend passed the native integer-snap retest on FontLab 9.1.9813. The merged Stem Blend fix and host coverage are in `e5f81a2` and `5b14c23` (Issue 258 N1).
+- The App Node Table refreshed after native Undo/Redo on FontLab 9.1.9813 (App `0450641`, Issue 258 N1).
+
 - Site now uses the fly-january 0.2.1 theme (chrome: fontlab).
+  The pin applies to the build. At `49d8cd3`, the committed site still matches the 0.1.1 output at `dc46782`.
 
 - `install.vfpy` is now the stub from fontlab-python-instamix 1.0.15. It replaces an
   installed instamix older than 1.0.13 and puts the old copy back if the upgrade

@@ -2,6 +2,11 @@
 this_file: lessons/CHANGELOG.md
 ---
 
+## 2026-11-24 — Expanded package verification
+
+- Qualified the v1.2.6 wheel and sdist, ordinary installs and release downloads. All 166 installed files matched and provider identity and contour geometry checks passed at `ff51771` (verification recorded in `bbac132`).
+- Ran the expanded candidate suite on the merged checkout. All 204 Lessons and 471 core tests passed with 83.64% combined Lessons coverage (2026-11-24). The standalone coverage gate remains open.
+
 ## 2026-11-07 — require both GetGo menu layouts
 
 Repair the test-only compatibility comparison without changing any menu or
