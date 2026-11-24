@@ -18,6 +18,7 @@ Consumer integration, released archives and native execution remain separate che
 
 ## Unreleased
 
+- Switched the documentation site to fly-january 0.4.0 or later (remote theme assets).
 - The documentation build requires fly-january 0.3.0 or later.
 - Task 7 shipped the reviewed changes in GitHub releases Echopy v1.1.19, Examples v1.2.8 and Python Docs v1.2.9 (Issue 258 release ledger).
 - Issue 271 landed in `66cc665`. Docs and Pages runs 44418016214 and 44418015577 passed. Both v1.2.12 source archives match all 1,257 tagged files, including the installer.

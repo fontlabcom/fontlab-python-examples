@@ -71,8 +71,8 @@ class SiteTests(unittest.TestCase):
                 self.assertEqual(menus[0]['mobile-menu'], 'materialx')
                 self.assertEqual(menus[0]['mobile-search'], 'materialx')
                 self.assertEqual(sum(tag == 'fontlab-footer' for tag, _ in page.tags), 1)
-                self.assertTrue(any(urlsplit(link).path.endswith('assets/fly/fly.css') for link in page.links))
-                self.assertTrue(any(urlsplit(link).path.endswith('assets/fly/fly.js') for link in page.links))
+                self.assertIn('https://fontlab.dev/fontlab-www-docstheme/fly/latest/fly.css', page.links)
+                self.assertIn('https://fontlab.dev/fontlab-www-docstheme/fly/latest/fly.js', page.links)
                 self.assertEqual([attrs.get('data-md-color-scheme') for tag, attrs in page.tags if tag == 'body'], ['default'])
                 search = [attrs for tag, attrs in page.tags if attrs.get('data-md-component') == 'search-query']
                 self.assertEqual(len(search), 1)

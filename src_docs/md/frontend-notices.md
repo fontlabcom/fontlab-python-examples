@@ -63,13 +63,13 @@ retains a 2013 licence notice. Both are preserved above.
 
 ## Current documentation build inventory
 
-The [current installed-distribution inventory](assets/current-docs-inventory.json) records the 33 locked distributions and their 38 licence and notice files. The site uses fly-january 0.3.0 or later with ProperDocs 1.6.7, MkDocs 1.6.1, MaterialX 10.1.8 and PyMdown Extensions 11.0.1.
+The [current installed-distribution inventory](assets/current-docs-inventory.json) records the 33 locked distributions and their 38 licence and notice files. The site uses fly-january 0.4.0 or later (remote theme assets) with ProperDocs 1.6.7, MkDocs 1.6.1, MaterialX 10.1.8 and PyMdown Extensions 11.0.1.
 
 ## Current English browser payload
 
 The [current browser-component record](assets/current-frontend-notices.json) binds the actual retained MaterialX10.1.8 browser payload to exact package archives, full notices and source maps. The historical partial inventory above remains unchanged; its old pending language-helper/source review is not asserted to qualify these current bytes.
 
-The [English-only omission manifest](assets/english-search-omissions.json) records the 35 unused lunr-languages 1.20.0 helpers removed from the generated site, including Wordcut and TinySegmenter. The build fails on theme/search-language, search-index, vendor-set/hash or local HTML-reference drift. The build retains 14 theme assets. Five come directly from fly-january and seven directly from MaterialX. For the other two MaterialX stylesheets, the manifest records both the installed SHA-256 and the output SHA-256 after Fly rescales rem lengths.
+The [English-only omission manifest](assets/english-search-omissions.json) records the 35 unused lunr-languages 1.20.0 helpers removed from the generated site, including Wordcut and TinySegmenter. The build fails on theme/search-language, search-index, vendor-set/hash or local HTML-reference drift. The build retains nine MaterialX assets. Seven are copied directly. For the other two MaterialX stylesheets, the manifest records both the installed SHA-256 and the output SHA-256 after Fly rescales rem lengths.
 
 The main JavaScript source map retains211 preferred sources;128 external component sources match the exact NPM archives byte for byte. The worker map retains13 sources, including exact Lunr2.3.9. Clipboard's exact upstream distribution embeds its nested dependencies; the publisher lock and the exact select/good-listener/delegate README License sections retain the MIT link and Zeno Rocha attribution. No missing standalone LICENSE or copyright year is invented. CSS source maps list source names rather than embedded preferred-source bytes.
 

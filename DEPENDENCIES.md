@@ -33,7 +33,7 @@ fontParts/UFO compatibility; Glyport is for Glyphs.app compatibility.
 
 ## Current documentation dependencies
 
-The Python 3.13 build installs `src_docs/requirements.txt` with hashes. It uses fly-january 0.3.0 or later for the FontLab menu and footer, MaterialX 10.1.8 for local search, ProperDocs 1.6.7, MkDocs 1.6.1 and PyMdown Extensions 11.0.1. Package notices and generated asset hashes are recorded in `src_docs/md/assets/current-docs-inventory.json`. The transitive browser licence review remains open.
+The Python 3.13 build installs `src_docs/requirements.txt` with hashes. It uses fly-january 0.4.0 or later (remote theme assets) for the FontLab menu and footer, MaterialX 10.1.8 for local search, ProperDocs 1.6.7, MkDocs 1.6.1 and PyMdown Extensions 11.0.1. Package notices and generated asset hashes are recorded in `src_docs/md/assets/current-docs-inventory.json`. The transitive browser licence review remains open.
 
 ## Development and tests
 
