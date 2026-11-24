@@ -83,7 +83,7 @@ bindings. For a non-sibling App checkout, set `EXAMPLES_APP_SOURCE` to its
 `src/fontlabapp` directory and add its `src` directory to `PYTHONPATH`.
 The build creates a Python 3.13 environment from the [docs hash lock](src_docs/requirements.txt)
 and runs ProperDocs in strict mode with [src_docs/mkdocs.yml](src_docs/mkdocs.yml).
-The site uses fly-january 0.2.1 with the FontLab menu and footer. Once the
+The site uses fly-january 0.3.0 or later with the FontLab menu and footer. Once the
 dependencies are cached, use `./build.sh --offline` to rebuild `docs/`. Offline tests and builds
 do not verify native FontLab behaviour.
 

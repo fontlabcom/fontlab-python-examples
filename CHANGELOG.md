@@ -18,6 +18,7 @@ Consumer integration, released archives and native execution remain separate che
 
 ## Unreleased
 
+- The documentation build requires fly-january 0.3.0 or later.
 - Task 7 shipped the reviewed changes in GitHub releases Echopy v1.1.19, Examples v1.2.8 and Python Docs v1.2.9 (Issue 258 release ledger).
 - Issue 271 landed in `66cc665`. Docs and Pages runs 44418016214 and 44418015577 passed. Both v1.2.12 source archives match all 1,257 tagged files, including the installer.
 - All 188 catalogue source links and SHA-256 values match their immutable Git blobs (scripts at `e5f81a2`, catalogue refreshed in `49df921`, checked 2026-11-24).
