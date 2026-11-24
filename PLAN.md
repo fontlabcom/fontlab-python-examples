@@ -74,4 +74,4 @@ Use the detailed open tasks in [TODO.md](TODO.md) as the acceptance checklist. C
 
 ## Public site qualification
 
-Retain the complete menu catalogue and Lessons guides. Source identity links and hashes must remain exact. Keep authored retained guides outside generated `docs/`. Follow README for the current exact-lock build. Independent source/privacy/legal review, actual main CI, immutable generated-output verification, settings readback and live browser checks remain required. Review the fly-january 0.1.1 English payload and its primary-source notices. The build verifies the vendor assets before omitting the 35 unused language helpers.
+Retain the complete menu catalogue and Lessons guides. Source identity links and hashes must remain exact. Keep authored retained guides outside generated `docs/`. Follow README for the current exact-lock build. Independent source/privacy/legal review, actual main CI, immutable generated-output verification, settings readback and live browser checks remain required. Review the fly-january 0.2.1 English payload and its primary-source notices. The build verifies the vendor assets before omitting the 35 unused language helpers.

@@ -2,6 +2,8 @@
 this_file: WORK.md
 ---
 
+The documentation build now pins fly-january 0.2.1.
+
 ## 2026-11-23 — fly-january documentation theme
 
 The local and CI builds both use `src_docs/mkdocs.yml`. The site uses
