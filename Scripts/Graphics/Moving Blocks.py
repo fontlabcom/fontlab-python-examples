@@ -3,6 +3,7 @@
 # this_file: Scripts/Graphics/Moving Blocks.py
 
 """Show moving blocks using FontLab PythonQt; no font data is changed."""
+
 from contextlib import contextmanager
 
 from fontlab_python_lessons.qt_demos import ExampleHandle
@@ -141,7 +142,7 @@ def main():
     """Open a parented, retained modeless example in FontLab."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_moveblocks-b7283d74afb78218', 'Moving Blocks')
+    return launch(build, "restored_moveblocks-b7283d74afb78218", "Moving Blocks")
 
 
 if __name__ == "__main__":

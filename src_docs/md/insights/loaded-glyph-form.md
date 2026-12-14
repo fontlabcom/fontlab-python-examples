@@ -1,9 +1,9 @@
 ---
 this_file: src_docs/md/insights/loaded-glyph-form.md
 tags:
-- PythonQt
+  - PythonQt
 categories:
-- Examples
+  - Examples
 ---
 
 # Loaded glyph metrics form

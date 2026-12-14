@@ -70,14 +70,19 @@ def catalogue(root: Path, *, revision: str | None = None) -> None:
             relative = source.relative_to(root).as_posix()
             committed = subprocess.run(
                 ["git", "show", f"{revision}:{relative}"],
-                cwd=root, capture_output=True, check=False,
+                cwd=root,
+                capture_output=True,
+                check=False,
             )
             text += "## Source identity\n\n"
             text += f"SHA256: `{hashlib.sha256(data).hexdigest()}`\n\n"
             if committed.returncode == 0 and committed.stdout == data:
                 text += (
                     f"[Python source at `{revision[:12]}`](https://github.com/fontlabcom/fontlab-python-examples/blob/"
-                    + revision + "/" + quote(relative, safe="/") + ")\n"
+                    + revision
+                    + "/"
+                    + quote(relative, safe="/")
+                    + ")\n"
                 )
             else:
                 text += f"Local source: `{relative}`. These bytes are uncommitted; no immutable source link is available.\n"

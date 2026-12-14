@@ -3,6 +3,7 @@
 # this_file: Scripts/Drag And Drop/Draggable Text.py
 
 """Draggable Text: modeless PythonQt demonstration; no font data is changed."""
+
 TITLE = "Drag tiles"
 MAIN = False
 KIND = "words"
@@ -405,7 +406,7 @@ def main():
     """Open this example through the retained App dialog owner."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_draggabletext-700e96dec485e7a8', 'Draggable Text')
+    return launch(build, "restored_draggabletext-700e96dec485e7a8", "Draggable Text")
 
 
 if __name__ == "__main__":

@@ -3,6 +3,7 @@
 # this_file: Scripts/Layouts/Flow Layout.py
 
 """Show flow layout using FontLab PythonQt; no font data is changed."""
+
 from fontlab_python_lessons import qt_demos as S
 
 
@@ -63,7 +64,7 @@ def main():
     """Open a parented, retained modeless example in FontLab."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_flowlayout-675c9f79650d7507', 'Flow Layout')
+    return launch(build, "restored_flowlayout-675c9f79650d7507", "Flow Layout")
 
 
 if __name__ == "__main__":

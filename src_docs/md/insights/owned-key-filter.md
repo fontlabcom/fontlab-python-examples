@@ -1,9 +1,9 @@
 ---
 this_file: src_docs/md/insights/owned-key-filter.md
 tags:
-- PythonQt
+  - PythonQt
 categories:
-- Examples
+  - Examples
 ---
 
 # Owned key observer

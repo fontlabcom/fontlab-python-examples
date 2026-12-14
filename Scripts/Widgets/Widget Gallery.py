@@ -44,6 +44,7 @@
 
 
 """Show widget gallery using FontLab PythonQt; no font data is changed."""
+
 from typing import Any
 
 from fontlab_python_lessons.qt_demos import apply_style
@@ -107,7 +108,9 @@ def build(qt: Any) -> ExampleHandle:
             self.createProgressBar()
 
             handle.connect_old(styleComboBox, "activated(QString)", self.changeStyle)
-            handle.connect(self.useStylePaletteCheckBox.toggled, lambda *args: self.changePalette())
+            handle.connect(
+                self.useStylePaletteCheckBox.toggled, lambda *args: self.changePalette()
+            )
             handle.connect(
                 disableWidgetsCheckBox.toggled, self.topLeftGroupBox.setDisabled
             )
@@ -336,12 +339,11 @@ def build(qt: Any) -> ExampleHandle:
     return handle
 
 
-
 def main():
     """Open a parented, retained modeless example in FontLab."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_main-2d8e8e07a6469499', 'Widget Gallery')
+    return launch(build, "restored_main-2d8e8e07a6469499", "Widget Gallery")
 
 
 if __name__ == "__main__":

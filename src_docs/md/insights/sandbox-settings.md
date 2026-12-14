@@ -1,9 +1,9 @@
 ---
 this_file: src_docs/md/insights/sandbox-settings.md
 tags:
-- PythonQt
+  - PythonQt
 categories:
-- Examples
+  - Examples
 ---
 
 # Owned proof settings

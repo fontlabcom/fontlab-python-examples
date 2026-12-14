@@ -6,25 +6,27 @@ this_file: src_docs/md/retained-catalogue/categories/database.md
 
 !!! note "Retained catalogue"
 
-    This page comes from the retained catalogue. Its launch instructions and native
-    results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
-    launcher. The documentation build does not rerun these examples.
+```
+This page comes from the retained catalogue. Its launch instructions and native
+results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
+launcher. The documentation build does not rerun these examples.
+```
 
 11 records: 2 implemented, 9 blocked.
 
-| Example | Implementation | Native | Licence |
-| --- | --- | --- | --- |
-| [Official cachedtable](#official-cachedtable) | blocked | not run | Apache-2.0 |
-| [Official charactermap](#official-charactermap) | implemented | passed | Apache-2.0 |
-| [Official querymodel](#official-querymodel) | blocked | not run | Apache-2.0 |
-| [Official relationaltablemodel](#official-relationaltablemodel) | blocked | not run | Apache-2.0 |
-| [Official tablemodel](#official-tablemodel) | blocked | not run | Apache-2.0 |
-| [Official textedit](#official-textedit) | implemented | passed | Apache-2.0 |
-| [PyQt database](#pyqt-database) | blocked | not run | MIT |
-| [PyQt database initializer](#pyqt-database-initializer) | blocked | not run | MIT |
-| [QtExamples sql/cachedtable/main](#qtexamples-sqlcachedtablemain) | blocked | not run | GPL-3.0-only |
-| [QtExamples sql/drilldown/main](#qtexamples-sqldrilldownmain) | blocked | not run | GPL-3.0-only |
-| [QtExamples sql/sqlwidgetmapper/main](#qtexamples-sqlsqlwidgetmappermain) | blocked | not run | GPL-3.0-only |
+| Example                                                                   | Implementation | Native  | Licence      |
+| ------------------------------------------------------------------------- | -------------- | ------- | ------------ |
+| [Official cachedtable](#official-cachedtable)                             | blocked        | not run | Apache-2.0   |
+| [Official charactermap](#official-charactermap)                           | implemented    | passed  | Apache-2.0   |
+| [Official querymodel](#official-querymodel)                               | blocked        | not run | Apache-2.0   |
+| [Official relationaltablemodel](#official-relationaltablemodel)           | blocked        | not run | Apache-2.0   |
+| [Official tablemodel](#official-tablemodel)                               | blocked        | not run | Apache-2.0   |
+| [Official textedit](#official-textedit)                                   | implemented    | passed  | Apache-2.0   |
+| [PyQt database](#pyqt-database)                                           | blocked        | not run | MIT          |
+| [PyQt database initializer](#pyqt-database-initializer)                   | blocked        | not run | MIT          |
+| [QtExamples sql/cachedtable/main](#qtexamples-sqlcachedtablemain)         | blocked        | not run | GPL-3.0-only |
+| [QtExamples sql/drilldown/main](#qtexamples-sqldrilldownmain)             | blocked        | not run | GPL-3.0-only |
+| [QtExamples sql/sqlwidgetmapper/main](#qtexamples-sqlsqlwidgetmappermain) | blocked        | not run | GPL-3.0-only |
 
 ### Official cachedtable
 

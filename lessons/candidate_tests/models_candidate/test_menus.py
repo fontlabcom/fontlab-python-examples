@@ -25,9 +25,7 @@ def test_menu_when_imported_and_executed_then_launches_only_its_lesson(
 ):
     calls = []
     monkeypatch.setattr(sys, "dont_write_bytecode", True)
-    monkeypatch.setitem(
-        sys.modules, "fontlab_python_lessons", SimpleNamespace(launch=calls.append)
-    )
+    monkeypatch.setitem(sys.modules, "fontlab_python_lessons", SimpleNamespace(launch=calls.append))
     paths = [ROOT / "Scripts" / relative]
     checkout_menu = ROOT.parent / "Scripts" / relative
     if checkout_menu.is_file():
@@ -40,5 +38,9 @@ def test_menu_when_imported_and_executed_then_launches_only_its_lesson(
         assert not calls, "Import must not launch a dialog"
         runpy.run_path(str(path), run_name="__main__")
         assert calls == [lesson], "The menu must launch exactly its documented lesson"
-    normalize = lambda path: "\n".join(line for line in path.read_text().splitlines() if not line.startswith("# this_file:"))
-    assert len({normalize(path) for path in paths}) == 1, "Checkout and installed menu bodies must agree"
+    normalize = lambda path: "\n".join(
+        line for line in path.read_text().splitlines() if not line.startswith("# this_file:")
+    )
+    assert len({normalize(path) for path in paths}) == 1, (
+        "Checkout and installed menu bodies must agree"
+    )

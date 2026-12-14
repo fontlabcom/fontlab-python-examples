@@ -2,14 +2,22 @@
 # Clean-room implementation from clean-room-specs/d8803c2afaabf3d5.md
 # this_file: Scripts/Network/Local Tile Map.py
 """Local Tile Map with an owned local peer; no external server or font needed."""
+
 from fontlab_python_lessons import qt_demos as S
 from fontlab_python_lessons.qt_demos import value
 from fontlab_python_lessons.network_demos import (
-    Session, http_peer, local_url, network_manager, request_for, retire_reply, mercator,
+    Session,
+    http_peer,
+    local_url,
+    network_manager,
+    request_for,
+    retire_reply,
+    mercator,
 )
 
 TITLE = "Local schematic map"
 MAIN = False
+
 
 def configure(s):
     gui, core = s.gui, s.core
@@ -205,6 +213,7 @@ def configure(s):
     s.keep("cache", cache)
     s.timer("initial_tiles", fetch, 0, once=True)
 
+
 def build(qt):
     with Session(qt, TITLE, MAIN) as session:
         configure(session)
@@ -212,7 +221,7 @@ def build(qt):
 
 
 def main():
-    return S.launch(build, 'restored_lightmaps-d8803c2afaabf3d5', 'Local Tile Map')
+    return S.launch(build, "restored_lightmaps-d8803c2afaabf3d5", "Local Tile Map")
 
 
 if __name__ == "__main__":

@@ -1,9 +1,9 @@
 ---
 this_file: src_docs/md/insights/plugin-tokens.md
 tags:
-- PythonQt
+  - PythonQt
 categories:
-- Examples
+  - Examples
 ---
 
 # Owned menu plug-in tokens

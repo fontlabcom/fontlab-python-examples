@@ -6,6 +6,7 @@
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 """
+
 from typing import Any
 
 from fontlab_python_lessons.qt_demos import ExampleHandle
@@ -15,16 +16,22 @@ from fontlab_python_lessons import qt_demos as S
 def build(qt: Any) -> ExampleHandle:
     gui, core = qt.QtGui, qt.QtCore
     key = "proof/sample"
-    with S.Session(qt, "Owned proof sample — isolated settings", gui.QWidget()) as session:
+    with S.Session(
+        qt, "Owned proof sample — isolated settings", gui.QWidget()
+    ) as session:
         handle = session.h
         window = handle.widget
-        settings = core.QSettings(str(session.temp() / "sample.ini"), core.QSettings.IniFormat, window)
+        settings = core.QSettings(
+            str(session.temp() / "sample.ini"), core.QSettings.IniFormat, window
+        )
         settings.setFallbacksEnabled(False)
         editor = gui.QLineEdit(window)
         editor.setText(str(settings.value(key, "Hamburgefontsiv")))
         save = gui.QPushButton("Save sample", window)
         reset = gui.QPushButton("Reset owned sample", window)
-        label = gui.QLabel("Temporary INI file; removed when this example closes", window)
+        label = gui.QLabel(
+            "Temporary INI file; removed when this example closes", window
+        )
         layout = gui.QVBoxLayout(window)
         for control in (editor, save, reset, label):
             layout.addWidget(control)

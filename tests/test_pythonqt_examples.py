@@ -65,7 +65,9 @@ def test_example_when_imported_then_needs_no_fontlab_and_documents_itself(path):
     for heading in ("What:", "Shows:", "Run:", "Setup:"):
         assert heading in doc, f"{path.name} header lacks {heading}"
     assert callable(module.main), "each example has a main() entry point"
-    assert path.read_text().startswith("# this_file: examples/pythonqt/"), "this_file record"
+    assert path.read_text().startswith("# this_file: examples/pythonqt/"), (
+        "this_file record"
+    )
 
 
 @pytest.mark.parametrize("path", EXAMPLES, ids=lambda p: p.stem)
@@ -101,7 +103,9 @@ def test_overlay_label_when_name_missing_then_placeholder():
     module = load("canvas_overlay_with_menu")
     assert module.label("A") == "Glyph: A"
     assert module.label(None) == "No glyph"
-    assert module.SHORTCUT.startswith("Ctrl+"), "the shortcut is a portable key sequence"
+    assert module.SHORTCUT.startswith("Ctrl+"), (
+        "the shortcut is a portable key sequence"
+    )
 
 
 def test_overlay_off_when_nothing_registered_then_noop():
@@ -155,7 +159,9 @@ def test_settings_when_store_returns_strings_or_junk_then_coerced_to_types():
     settings = FakeSettings()
     settings.store.update({"size": "36", "uppercase": "true", "sample": 5})
     loaded = module.load(settings)
-    assert loaded["size"] == 36 and loaded["uppercase"] is True and loaded["sample"] == "5"
+    assert (
+        loaded["size"] == 36 and loaded["uppercase"] is True and loaded["sample"] == "5"
+    )
     settings.store["size"] = "not a number"
     assert module.load(settings)["size"] == module.DEFAULTS["size"]
 
@@ -185,7 +191,9 @@ def test_overlay_state_when_module_loaded_again_then_shared_with_earlier_run():
     """FontLab runs a script as a fresh module each time; state must outlive that."""
     first = load("canvas_overlay_with_menu")
     second = load("canvas_overlay_with_menu")
-    assert first._STATE is second._STATE, "a later run must see what an earlier run installed"
+    assert first._STATE is second._STATE, (
+        "a later run must see what an earlier run installed"
+    )
     closed = []
     first._STATE["menus"] = NS(close=lambda: closed.append(True))
     second.uninstall()
@@ -261,7 +269,10 @@ def host(monkeypatch):
     from types import ModuleType
 
     Widget.made, QTimer.singles = {}, []
-    state = NS(font=NS(glyphs=[FgGlyph(f"g{i}", 100 + i) for i in range(30)]), glyph=FgGlyph("A", 600.0))
+    state = NS(
+        font=NS(glyphs=[FgGlyph(f"g{i}", 100 + i) for i in range(30)]),
+        glyph=FgGlyph("A", 600.0),
+    )
     fly = ModuleType("fly")
     fly.fl = NS(CurrentFont=lambda: state.font, CurrentGlyph=lambda: state.glyph)
     fly.qt = NS(QtCore=Space(), QtGui=Space())
@@ -271,8 +282,12 @@ def host(monkeypatch):
 
 def test_batch_when_built_then_dialog_stays_open_after_the_last_slice(host):
     dialog = load("batch_with_progress").build(None)
-    assert dialog.called("setAutoReset") == [(False,)], "autoReset would hide the Done text"
-    assert dialog.called("setAutoClose") == [(False,)], "autoClose would hide the Done text"
+    assert dialog.called("setAutoReset") == [(False,)], (
+        "autoReset would hide the Done text"
+    )
+    assert dialog.called("setAutoClose") == [(False,)], (
+        "autoClose would hide the Done text"
+    )
     timer = Widget.made["QTimer"][0]
     timer.timeout.emit()
     assert dialog.called("setValue")[-1] == (25,)
@@ -282,7 +297,9 @@ def test_batch_when_built_then_dialog_stays_open_after_the_last_slice(host):
     assert dialog.called("close") == [], "the user closes the finished dialog"
 
 
-def test_batch_when_cancelled_early_then_reports_and_closes_after_the_signal(host, capsys):
+def test_batch_when_cancelled_early_then_reports_and_closes_after_the_signal(
+    host, capsys
+):
     dialog = load("batch_with_progress").build(None)
     Widget.made["QTimer"][0].timeout.emit()
     dialog.canceled.emit()
@@ -293,7 +310,9 @@ def test_batch_when_cancelled_early_then_reports_and_closes_after_the_signal(hos
     assert dialog.called("close") == [()]
 
 
-def test_batch_when_closed_after_finishing_then_message_says_closed_not_cancelled(host, capsys):
+def test_batch_when_closed_after_finishing_then_message_says_closed_not_cancelled(
+    host, capsys
+):
     dialog = load("batch_with_progress").build(None)
     timer = Widget.made["QTimer"][0]
     timer.timeout.emit()
@@ -316,7 +335,9 @@ def test_batch_when_no_font_then_asks_to_open_one(host):
 
 
 @pytest.mark.parametrize("error", [ValueError("deleted"), RuntimeError("deleted")])
-def test_signals_teardown_when_children_already_destroyed_then_nothing_escapes(host, error):
+def test_signals_teardown_when_children_already_destroyed_then_nothing_escapes(
+    host, error
+):
     panel = load("signals_and_timer").build(None)
     Widget.made["QTimer"][0].timeout.error = error
     panel.destroyed.emit()  # an exception here would escape into Qt
@@ -355,7 +376,9 @@ def test_live_panel_when_only_width_changes_then_label_is_redrawn(host):
     timer.timeout.emit()
     assert len(label.called("setText")) == drawn + 1
     assert "Advance width: 640.0" in label.called("setText")[-1][0]
-    host.glyph = FgGlyph("A", 640.0, [FgLayer(), FgLayer()])  # same name and width, new layer count
+    host.glyph = FgGlyph(
+        "A", 640.0, [FgLayer(), FgLayer()]
+    )  # same name and width, new layer count
     timer.timeout.emit()
     assert "Layers: 2" in label.called("setText")[-1][0]
     host.glyph = None
@@ -381,7 +404,9 @@ def overlay_host(host, monkeypatch):
     canvas = NS(
         isNull=False,
         OverOwner="above",
-        appendPythonPainter=lambda callback, placement: events.append((callback, placement)) or 42,
+        appendPythonPainter=lambda callback, placement: (
+            events.append((callback, placement)) or 42
+        ),
         removePythonPainter=lambda token: events.append(("remove", token)),
         update=lambda: events.append("update"),
     )
@@ -389,8 +414,12 @@ def overlay_host(host, monkeypatch):
     host_api.flCanvas = NS(appendPythonPainter=lambda: None)
     host_api.flWorkspace = NS(instance=lambda: NS(getActiveCanvas=lambda: canvas))
     menus = NS(
-        add_action=lambda menu, text, callback: actions.append((menu, text, callback)) or len(actions),
-        action=lambda token: NS(setShortcut=lambda shortcut: events.append(("shortcut", shortcut))),
+        add_action=lambda menu, text, callback: (
+            actions.append((menu, text, callback)) or len(actions)
+        ),
+        action=lambda token: NS(
+            setShortcut=lambda shortcut: events.append(("shortcut", shortcut))
+        ),
         close=lambda: events.append("close"),
     )
     owned = ModuleType("fly.ap.qt.menus")
@@ -402,14 +431,26 @@ def overlay_host(host, monkeypatch):
 
     owned.OwnedMenus = create
     monkeypatch.setitem(sys.modules, "fly.ap.qt.menus", owned)
-    yield NS(module=module, canvas=canvas, menus=menus, events=events, actions=actions, api=host_api)
+    yield NS(
+        module=module,
+        canvas=canvas,
+        menus=menus,
+        events=events,
+        actions=actions,
+        api=host_api,
+    )
     module.uninstall()
 
 
-def test_overlay_when_installed_then_owns_shortcut_toggle_and_removal(overlay_host, capsys):
+def test_overlay_when_installed_then_owns_shortcut_toggle_and_removal(
+    overlay_host, capsys
+):
     h = overlay_host
     assert h.module.main() is h.menus
-    assert [text for _, text, _ in h.actions] == [h.module.ACTION_TEXT, "Remove Overlay Menu Items"]
+    assert [text for _, text, _ in h.actions] == [
+        h.module.ACTION_TEXT,
+        "Remove Overlay Menu Items",
+    ]
     assert h.module._STATE["menus"] is h.menus
     h.menus.report(ValueError("failed"), h.menus)
     assert "Overlay example: failed" in capsys.readouterr().out
@@ -428,14 +469,20 @@ def test_overlay_when_host_lacks_canvas_or_editor_then_refuses(overlay_host):
     with pytest.raises(RuntimeError, match="no flCanvas.appendPythonPainter"):
         h.module.install()
     for canvas in (None, NS(isNull=True)):
-        h.api.flWorkspace = NS(instance=lambda canvas=canvas: NS(getActiveCanvas=lambda: canvas))
+        h.api.flWorkspace = NS(
+            instance=lambda canvas=canvas: NS(getActiveCanvas=lambda: canvas)
+        )
         with pytest.raises(RuntimeError, match="Open a glyph window"):
             h.module.toggle()
 
 
-def test_overlay_when_painted_then_uses_current_name_and_contains_callback_errors(overlay_host, host):
+def test_overlay_when_painted_then_uses_current_name_and_contains_callback_errors(
+    overlay_host, host
+):
     calls = []
-    painter = NS(setPen=lambda color: None, drawText=lambda point, text: calls.append(text))
+    painter = NS(
+        setPen=lambda color: None, drawText=lambda point, text: calls.append(text)
+    )
     overlay_host.module._paint(painter, overlay_host.canvas)
     host.glyph = None
     overlay_host.module._paint(painter, overlay_host.canvas)

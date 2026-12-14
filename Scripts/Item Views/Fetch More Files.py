@@ -94,7 +94,7 @@ def main():
     """Open this example through the retained App dialog owner."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_fetchmore-67170c89593ad35e', 'Fetch More Files')
+    return launch(build, "restored_fetchmore-67170c89593ad35e", "Fetch More Files")
 
 
 if __name__ == "__main__":

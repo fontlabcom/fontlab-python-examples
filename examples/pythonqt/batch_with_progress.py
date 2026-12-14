@@ -33,7 +33,9 @@ def snapshot(font: Any) -> list[tuple[str, float]]:
     return result
 
 
-def process(records: list[tuple[str, float]], scale: float = SCALE) -> Iterator[tuple[str, float]]:
+def process(
+    records: list[tuple[str, float]], scale: float = SCALE
+) -> Iterator[tuple[str, float]]:
     """Yield (name, new advance) one glyph at a time; a generator keeps the work resumable."""
     for name, advance in records:
         yield name, round(advance * scale)
@@ -67,7 +69,9 @@ def build(parent: Any) -> Any:
     records = snapshot(font)
     work = process(records)
     done: list[tuple[str, float]] = []
-    dialog = gui.QProgressDialog("Scaling widths on a copy...", "Cancel", 0, len(records), parent)
+    dialog = gui.QProgressDialog(
+        "Scaling widths on a copy...", "Cancel", 0, len(records), parent
+    )
     configure(dialog)
     dialog.setAttribute(core.Qt.WA_DeleteOnClose)
     timer = core.QTimer(dialog)  # Child of the dialog: it dies with it.
@@ -82,7 +86,9 @@ def build(parent: Any) -> Any:
             for _ in range(SLICE):
                 item = next(work, None)
                 if item is None:
-                    finish(f"Done: {len(done)} widths computed. The font was not changed.")
+                    finish(
+                        f"Done: {len(done)} widths computed. The font was not changed."
+                    )
                     dialog.setValue(len(records))
                     return
                 done.append(item)

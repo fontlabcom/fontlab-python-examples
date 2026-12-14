@@ -3,6 +3,7 @@
 # this_file: Scripts/Widgets/Analog Clock.py
 
 """Show analog clock using FontLab PythonQt; no font data is changed."""
+
 from fontlab_python_lessons import qt_demos as S
 
 import datetime
@@ -130,7 +131,7 @@ def main():
     """Open a parented, retained modeless example in FontLab."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_analogclock-d6dc56a5318ffe71', 'Analog Clock')
+    return launch(build, "restored_analogclock-d6dc56a5318ffe71", "Analog Clock")
 
 
 if __name__ == "__main__":

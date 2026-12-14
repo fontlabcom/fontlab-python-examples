@@ -2,6 +2,7 @@
 # Clean-room implementation from clean-room-specs/eba98690c141a070.md
 # this_file: Scripts/Main Windows/Single Document Windows.py
 """Single Document Windows in a retained modeless FontLab panel. Setup: Lessons and Fly App."""
+
 TITLE = "Owned document workspace"
 MAIN = True
 MODE = "sdi"
@@ -352,7 +353,9 @@ def configure(s):
             menu.addAction(action)
             toolbar.addAction(action)
             if shortcut:
-                action.setShortcut(gui.QKeySequence(shortcut))  # PythonQt: no str conversion
+                action.setShortcut(
+                    gui.QKeySequence(shortcut)
+                )  # PythonQt: no str conversion
             s.connect(action, "triggered(bool)", lambda *args: callback())
             s.keep(label + str(len(documents)), action)
             return action
@@ -590,7 +593,7 @@ def main():
     """Open through current App ownership without starting an event loop."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_sdi-eba98690c141a070', 'Single Document Windows')
+    return launch(build, "restored_sdi-eba98690c141a070", "Single Document Windows")
 
 
 if __name__ == "__main__":

@@ -68,7 +68,9 @@ GETGO = {
 }
 GETGO_REFERENCE = json.loads((ROOT / "lessons/provenance/getgo-menus.json").read_text())
 SOURCE_COMPATIBILITY = "Compatibility: Uses FontLab's supplied PythonQt."
-PACKAGE_COMPATIBILITY = "Compatibility: Native acceptance of this packaged adaptation is pending."
+PACKAGE_COMPATIBILITY = (
+    "Compatibility: Native acceptance of this packaged adaptation is pending."
+)
 
 
 def normalized_getgo_menu(source, relative, compatibility):
@@ -76,7 +78,9 @@ def normalized_getgo_menu(source, relative, compatibility):
     lines = source.splitlines()
     assert lines.count(header) == 1, "Require the exact layout header once"
     assert sum(line.startswith("# this_file:") for line in lines) == 1
-    assert lines.count(compatibility) == 1, "Require the exact compatibility statement once"
+    assert lines.count(compatibility) == 1, (
+        "Require the exact compatibility statement once"
+    )
     assert sum(line.startswith("Compatibility:") for line in lines) == 1
     return source.replace(header, "# this_file: <menu>").replace(
         compatibility, "Compatibility: <layout>"
@@ -85,7 +89,9 @@ def normalized_getgo_menu(source, relative, compatibility):
 
 def checked_getgo_body(source, relative, compatibility, expected_hash):
     body = normalized_getgo_menu(source, relative, compatibility)
-    assert hashlib.sha256(body.encode()).hexdigest() == expected_hash, "Menu body changed"
+    assert hashlib.sha256(body.encode()).hexdigest() == expected_hash, (
+        "Menu body changed"
+    )
     return body
 
 
@@ -98,7 +104,9 @@ def checked_getgo_pair(root, menu, reference):
         path = root / relative
         assert path.is_file(), f"Required {layout} checkout menu is missing"
         assert reference[layout]["path"] == relative
-        assert hashlib.sha256(path.read_bytes()).hexdigest() == reference[layout]["sha256"]
+        assert (
+            hashlib.sha256(path.read_bytes()).hexdigest() == reference[layout]["sha256"]
+        )
         body = checked_getgo_body(
             path.read_text(), relative, compatibility, reference["common_body_sha256"]
         )
@@ -138,19 +146,27 @@ def test_getgo_when_run_then_lazy_exact_packaged_dispatch(monkeypatch, title, en
 
 @pytest.mark.parametrize("layout", ["source", "package"])
 @pytest.mark.parametrize("damage", ["compatibility", "executable-text"])
-def test_pair_oracle_rejects_unapproved_text_without_changing_real_menus(layout, damage):
+def test_pair_oracle_rejects_unapproved_text_without_changing_real_menus(
+    layout, damage
+):
     reference = GETGO_REFERENCE["menus"][0]
     relative = reference[layout]["path"]
     source = (ROOT / relative).read_text()
-    compatibility = SOURCE_COMPATIBILITY if layout == "source" else PACKAGE_COMPATIBILITY
+    compatibility = (
+        SOURCE_COMPATIBILITY if layout == "source" else PACKAGE_COMPATIBILITY
+    )
     if damage == "compatibility":
-        source = source.replace(compatibility, "Compatibility: Native acceptance is complete.")
+        source = source.replace(
+            compatibility, "Compatibility: Native acceptance is complete."
+        )
         with pytest.raises(AssertionError, match="exact compatibility"):
             normalized_getgo_menu(source, relative, compatibility)
     else:
         source += "\nraise RuntimeError('unapproved executable text')\n"
         with pytest.raises(AssertionError, match="Menu body changed"):
-            checked_getgo_body(source, relative, compatibility, reference["common_body_sha256"])
+            checked_getgo_body(
+                source, relative, compatibility, reference["common_body_sha256"]
+            )
 
 
 @pytest.mark.parametrize("layout", ["source", "package"])
@@ -158,6 +174,10 @@ def test_pair_oracle_requires_both_real_checkout_peers(monkeypatch, layout):
     reference = GETGO_REFERENCE["menus"][0]
     absent = ROOT / reference[layout]["path"]
     is_file = Path.is_file
-    monkeypatch.setattr(Path, "is_file", lambda path: False if path == absent else is_file(path))
-    with pytest.raises(AssertionError, match=f"Required {layout} checkout menu is missing"):
+    monkeypatch.setattr(
+        Path, "is_file", lambda path: False if path == absent else is_file(path)
+    )
+    with pytest.raises(
+        AssertionError, match=f"Required {layout} checkout menu is missing"
+    ):
         checked_getgo_pair(ROOT, reference["source"]["path"], reference)

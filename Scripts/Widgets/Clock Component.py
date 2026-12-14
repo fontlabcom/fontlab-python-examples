@@ -4,6 +4,7 @@
 
 
 """Show the clock component with its original interactive clock controls."""
+
 from fontlab_python_lessons import qt_demos as S
 
 import datetime
@@ -126,7 +127,6 @@ def clock(qt, designer=False, shaped=False):
         return s.h
 
 
-
 def build(qt):
     return clock(qt, designer=True, shaped=False)
 
@@ -134,7 +134,8 @@ def build(qt):
 def main():
     """Open this retained, parented PythonQt demo."""
     from fontlab_python_lessons.qt_demos import launch
-    return launch(build, 'restored_clock_component', 'Clock Component')
+
+    return launch(build, "restored_clock_component", "Clock Component")
 
 
 if __name__ == "__main__":

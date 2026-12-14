@@ -3,6 +3,7 @@
 # this_file: Scripts/Widgets/Multiple Page Widget.py
 
 """Show multiple page widget using FontLab PythonQt; no font data is changed."""
+
 from fontlab_python_lessons import qt_demos as S
 
 
@@ -82,7 +83,9 @@ def main():
     """Open a parented, retained modeless example in FontLab."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_multipagewidget-de4979a99c6d0bed', 'Multiple Page Widget')
+    return launch(
+        build, "restored_multipagewidget-de4979a99c6d0bed", "Multiple Page Widget"
+    )
 
 
 if __name__ == "__main__":

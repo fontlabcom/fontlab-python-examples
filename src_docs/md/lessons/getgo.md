@@ -2,7 +2,6 @@
 this_file: src_docs/md/lessons/getgo.md
 ---
 
-
 # GetGo font lessons
 
 These 13 packaged lessons use real licensed fonts and retain the original

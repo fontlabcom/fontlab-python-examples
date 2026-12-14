@@ -95,6 +95,7 @@ def value(obj, name):
     result = getattr(obj, name)
     return result() if callable(result) else result
 
+
 class Session:
     """Keep Python state outside wrappers and close partially built UI."""
 
@@ -160,9 +161,7 @@ class Session:
         return self.add(obj, layout)
 
     def spin(self, key, low=0, high=99, initial=0, layout=None, decimal=False):
-        obj = self.keep(
-            key, (self.g.QDoubleSpinBox if decimal else self.g.QSpinBox)(self.window)
-        )
+        obj = self.keep(key, (self.g.QDoubleSpinBox if decimal else self.g.QSpinBox)(self.window))
         obj.setRange(low, high)
         obj.setValue(initial)
         return self.add(obj, layout)
@@ -238,9 +237,7 @@ class Session:
         return menu
 
     def table(self, key, headers, rows, layout=None):
-        table = self.keep(
-            key, self.g.QTableWidget(len(rows), len(headers), self.window)
-        )
+        table = self.keep(key, self.g.QTableWidget(len(rows), len(headers), self.window))
         table.setHorizontalHeaderLabels(headers)
         for r, row in enumerate(rows):
             for col, cell in enumerate(row):
@@ -259,9 +256,7 @@ class Session:
         view = self.keep(key, getattr(self.g, kind)(self.window))
         view.setModel(model)
         self.add(view, layout)
-        self.h.release.append(
-            lambda: view.setModel(None) if not self.h.owner.closed else None
-        )
+        self.h.release.append(lambda: view.setModel(None) if not self.h.owner.closed else None)
         return view
 
     def local_style(self, name, widgets=None):
@@ -271,6 +266,7 @@ class Session:
             self.keep("style", style)
             for widget in widgets or [self.window]:
                 widget.setStyle(style)
+
 
 def canvas(s, paint, events=None):
     events = events or {}

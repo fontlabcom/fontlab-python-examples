@@ -3,6 +3,7 @@
 # this_file: Scripts/Graphics/Scene Lighting Effect.py
 
 """Show scene lighting effect using FontLab PythonQt; no font data is changed."""
+
 from fontlab_python_lessons import qt_demos as S
 
 import math
@@ -56,7 +57,7 @@ def main():
     """Open a parented, retained modeless example in FontLab."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_lighting-b823a76f79197d84', 'Scene Lighting Effect')
+    return launch(build, "restored_lighting-b823a76f79197d84", "Scene Lighting Effect")
 
 
 if __name__ == "__main__":

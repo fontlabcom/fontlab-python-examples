@@ -214,7 +214,11 @@ def main():
     """Open through current App ownership without starting an event loop."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_syntaxhighlighter-428c50abcef7adfe', 'Source Syntax Highlighter')
+    return launch(
+        build,
+        "restored_syntaxhighlighter-428c50abcef7adfe",
+        "Source Syntax Highlighter",
+    )
 
 
 if __name__ == "__main__":

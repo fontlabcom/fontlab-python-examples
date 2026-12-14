@@ -39,7 +39,7 @@ def main():
     """Open this example through the retained App dialog owner."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_dirview-4b8851287931abd0', 'Directory Tree')
+    return launch(build, "restored_dirview-4b8851287931abd0", "Directory Tree")
 
 
 if __name__ == "__main__":

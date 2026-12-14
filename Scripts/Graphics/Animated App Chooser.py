@@ -3,6 +3,7 @@
 # this_file: Scripts/Graphics/Animated App Chooser.py
 
 """Show animated app chooser using FontLab PythonQt; no font data is changed."""
+
 from contextlib import contextmanager
 
 from fontlab_python_lessons.qt_demos import ExampleHandle
@@ -131,7 +132,7 @@ def main():
     """Open a parented, retained modeless example in FontLab."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_appchooser-de30d23621025fe6', 'Animated App Chooser')
+    return launch(build, "restored_appchooser-de30d23621025fe6", "Animated App Chooser")
 
 
 if __name__ == "__main__":

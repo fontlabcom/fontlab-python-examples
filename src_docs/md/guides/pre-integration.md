@@ -6,19 +6,18 @@ this_file: src_docs/md/guides/pre-integration.md
 
 This complete retained guide describes an earlier source and dependency cohort. Its native results, commands and archive paths are historical; use the current installation and menu pages for this source. No historical acceptance is renewed by this documentation build.
 
-
 # FontLab Python examples
 
 PythonQt examples for the existing FontLab application, with a complete pinned
 upstream inventory and explicit implementation states. Start at the
 categorized catalogue (historical path: `catalog/INDEX.md`) or port records (historical path: `catalog/ports.json`).
 
-| Current port state | Records |
-| --- | ---: |
-| Implemented, with recorded native launch/inspect/close | 148 |
-| of which independent clean-room implementations | 127 |
-| Blocked by recorded host capabilities | 151 |
-| Total | 299 |
+| Current port state                                     | Records |
+| ------------------------------------------------------ | ------: |
+| Implemented, with recorded native launch/inspect/close |     148 |
+| of which independent clean-room implementations        |     127 |
+| Blocked by recorded host capabilities                  |     151 |
+| Total                                                  |     299 |
 
 The original insight examples in ports/insights (historical path: `ports/insights`) are a separate
 collection; 18 have recorded native interaction checks.
@@ -92,10 +91,10 @@ scripts were consulted for tool names and behaviour only. Host-free tests:
 
 ## Inventory and provenance
 
-| Collection | Pinned revision | Original files | Python files |
-| --- | --- | ---: | ---: |
-| pyqt/examples | `83eed0514582c8deb60d9e9e6bff31ceffe4eaeb` | 805 | 308 |
-| eyllanesc/QtExamples | `a01fd7d10d45801b10876f94c07aaefb11bc2e12` | 764 | 157 |
+| Collection           | Pinned revision                            | Original files | Python files |
+| -------------------- | ------------------------------------------ | -------------: | -----------: |
+| pyqt/examples        | `83eed0514582c8deb60d9e9e6bff31ceffe4eaeb` |            805 |          308 |
+| eyllanesc/QtExamples | `a01fd7d10d45801b10876f94c07aaefb11bc2e12` |            764 |          157 |
 
 sources.json (historical path: `catalog/sources.json`) retains all 1,569 source identities and 465
 Python files, including both case-colliding matplotlib filenames. It distinguishes
@@ -181,4 +180,3 @@ The 14 non-official resources that had no individual grant are replaced by
 self-authored Apache-2.0 files (`tools/replacement_assets.py`); see the ledger, numbered notices (historical path: `ports/pyqt-examples-LICENSE.md`) and
 QtExamples notices (historical path: `ports/eyllanesc-LICENSE.md`). Official notices and old licence
 claims reside with the private archive, not the replacement implementations.
-

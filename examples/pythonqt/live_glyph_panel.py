@@ -49,14 +49,20 @@ def build(parent: Any) -> Any:
 
     core, gui = qt.QtCore, qt.QtGui  # PythonQt has no QtWidgets: widgets live in QtGui.
     panel = gui.QWidget(parent)
-    panel.setWindowFlags(core.Qt.Tool)  # A tool window floats above its parent, modeless.
+    panel.setWindowFlags(
+        core.Qt.Tool
+    )  # A tool window floats above its parent, modeless.
     panel.setWindowTitle("Live Glyph Panel")
-    panel.setAttribute(core.Qt.WA_DeleteOnClose)  # Closing frees the widget and its timer.
+    panel.setAttribute(
+        core.Qt.WA_DeleteOnClose
+    )  # Closing frees the widget and its timer.
     label = gui.QLabel("", panel)
     label.setTextInteractionFlags(core.Qt.TextSelectableByMouse)
     layout = gui.QVBoxLayout(panel)
     layout.addWidget(label)
-    shown = [None]  # The text on screen; summary() is never None, so the first tick draws.
+    shown = [
+        None
+    ]  # The text on screen; summary() is never None, so the first tick draws.
 
     def tick(*args: Any) -> None:
         # Slots run inside Qt: never let an exception escape into the event loop.

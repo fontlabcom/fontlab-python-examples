@@ -6,9 +6,11 @@ this_file: src_docs/md/retained-catalogue/recipes/glyph_actions_batch.md
 
 !!! note "Retained catalogue"
 
-    This page comes from the retained catalogue. Its launch instructions and native
-    results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
-    launcher. The documentation build does not rerun these examples.
+```
+This page comes from the retained catalogue. Its launch instructions and native
+results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
+launcher. The documentation build does not rerun these examples.
+```
 
 **Purpose.** Run steps from FontLab's Tools > Actions catalogue (Remove Overlap, Add
 Extremes, Shift...) on a list of glyphs from a script, using the Pythonic tree of

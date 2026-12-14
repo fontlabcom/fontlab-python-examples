@@ -6,47 +6,49 @@ this_file: src_docs/md/retained-catalogue/categories/qml.md
 
 !!! note "Retained catalogue"
 
-    This page comes from the retained catalogue. Its launch instructions and native
-    results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
-    launcher. The documentation build does not rerun these examples.
+```
+This page comes from the retained catalogue. Its launch instructions and native
+results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
+launcher. The documentation build does not rerun these examples.
+```
 
 33 records: 0 implemented, 33 blocked.
 
-| Example | Implementation | Native | Licence |
-| --- | --- | --- | --- |
-| [Official abstractitemmodel](#official-abstractitemmodel) | blocked | not run | Apache-2.0 |
-| [Official adding](#official-adding) | blocked | not run | Apache-2.0 |
-| [Official animation](#official-animation) | blocked | not run | Apache-2.0 |
-| [Official attached](#official-attached) | blocked | not run | Apache-2.0 |
-| [Official binding](#official-binding) | blocked | not run | Apache-2.0 |
-| [Official canvas](#official-canvas) | blocked | not run | Apache-2.0 |
-| [Official chapter1-basics](#official-chapter1-basics) | blocked | not run | Apache-2.0 |
-| [Official chapter2-methods](#official-chapter2-methods) | blocked | not run | Apache-2.0 |
-| [Official chapter3-bindings](#official-chapter3-bindings) | blocked | not run | Apache-2.0 |
-| [Official chapter4-customPropertyTypes](#official-chapter4-custompropertytypes) | blocked | not run | Apache-2.0 |
-| [Official chapter5-listproperties](#official-chapter5-listproperties) | blocked | not run | Apache-2.0 |
-| [Official coercion](#official-coercion) | blocked | not run | Apache-2.0 |
-| [Official customgeometry](#official-customgeometry) | blocked | not run | Apache-2.0 |
-| [Official default](#official-default) | blocked | not run | Apache-2.0 |
-| [Official grouped](#official-grouped) | blocked | not run | Apache-2.0 |
-| [Official methods](#official-methods) | blocked | not run | Apache-2.0 |
-| [Official objectlistmodel](#official-objectlistmodel) | blocked | not run | Apache-2.0 |
-| [Official properties](#official-properties) | blocked | not run | Apache-2.0 |
-| [Official signal](#official-signal) | blocked | not run | Apache-2.0 |
-| [Official stringlistmodel](#official-stringlistmodel) | blocked | not run | Apache-2.0 |
-| [Official valuesource](#official-valuesource) | blocked | not run | Apache-2.0 |
-| [QML Python](#qml-python) | blocked | not run | MIT |
-| [QtExamples demos/calqlatr/main](#qtexamples-demoscalqlatrmain) | blocked | not run | GPL-3.0-only |
-| [QtExamples demos/clocks/main](#qtexamples-demosclocksmain) | blocked | not run | GPL-3.0-only |
-| [QtExamples demos/coffee/main](#qtexamples-demoscoffeemain) | blocked | not run | GPL-3.0-only |
-| [QtExamples demos/maroon/main](#qtexamples-demosmaroonmain) | blocked | not run | GPL-3.0-only |
-| [QtExamples demos/photosurface/main](#qtexamples-demosphotosurfacemain) | blocked | not run | GPL-3.0-only |
-| [QtExamples dynamicqmltable/main](#qtexamples-dynamicqmltablemain) | blocked | not run | GPL-3.0-only |
-| [QtExamples quickcontrols2/flatstyle/main](#qtexamples-quickcontrols2flatstylemain) | blocked | not run | GPL-3.0-only |
-| [QtExamples quickcontrols2/gallery/main](#qtexamples-quickcontrols2gallerymain) | blocked | not run | GPL-3.0-only |
-| [QtExamples quickcontrols2/imagine/automotive/main](#qtexamples-quickcontrols2imagineautomotivemain) | blocked | not run | GPL-3.0-only |
-| [QtExamples quickcontrols2/imagine/musicplayer/main](#qtexamples-quickcontrols2imaginemusicplayermain) | blocked | not run | GPL-3.0-only |
-| [QtExamples quickcontrols2/swipetoremove/main](#qtexamples-quickcontrols2swipetoremovemain) | blocked | not run | GPL-3.0-only |
+| Example                                                                                                | Implementation | Native  | Licence      |
+| ------------------------------------------------------------------------------------------------------ | -------------- | ------- | ------------ |
+| [Official abstractitemmodel](#official-abstractitemmodel)                                              | blocked        | not run | Apache-2.0   |
+| [Official adding](#official-adding)                                                                    | blocked        | not run | Apache-2.0   |
+| [Official animation](#official-animation)                                                              | blocked        | not run | Apache-2.0   |
+| [Official attached](#official-attached)                                                                | blocked        | not run | Apache-2.0   |
+| [Official binding](#official-binding)                                                                  | blocked        | not run | Apache-2.0   |
+| [Official canvas](#official-canvas)                                                                    | blocked        | not run | Apache-2.0   |
+| [Official chapter1-basics](#official-chapter1-basics)                                                  | blocked        | not run | Apache-2.0   |
+| [Official chapter2-methods](#official-chapter2-methods)                                                | blocked        | not run | Apache-2.0   |
+| [Official chapter3-bindings](#official-chapter3-bindings)                                              | blocked        | not run | Apache-2.0   |
+| [Official chapter4-customPropertyTypes](#official-chapter4-custompropertytypes)                        | blocked        | not run | Apache-2.0   |
+| [Official chapter5-listproperties](#official-chapter5-listproperties)                                  | blocked        | not run | Apache-2.0   |
+| [Official coercion](#official-coercion)                                                                | blocked        | not run | Apache-2.0   |
+| [Official customgeometry](#official-customgeometry)                                                    | blocked        | not run | Apache-2.0   |
+| [Official default](#official-default)                                                                  | blocked        | not run | Apache-2.0   |
+| [Official grouped](#official-grouped)                                                                  | blocked        | not run | Apache-2.0   |
+| [Official methods](#official-methods)                                                                  | blocked        | not run | Apache-2.0   |
+| [Official objectlistmodel](#official-objectlistmodel)                                                  | blocked        | not run | Apache-2.0   |
+| [Official properties](#official-properties)                                                            | blocked        | not run | Apache-2.0   |
+| [Official signal](#official-signal)                                                                    | blocked        | not run | Apache-2.0   |
+| [Official stringlistmodel](#official-stringlistmodel)                                                  | blocked        | not run | Apache-2.0   |
+| [Official valuesource](#official-valuesource)                                                          | blocked        | not run | Apache-2.0   |
+| [QML Python](#qml-python)                                                                              | blocked        | not run | MIT          |
+| [QtExamples demos/calqlatr/main](#qtexamples-demoscalqlatrmain)                                        | blocked        | not run | GPL-3.0-only |
+| [QtExamples demos/clocks/main](#qtexamples-demosclocksmain)                                            | blocked        | not run | GPL-3.0-only |
+| [QtExamples demos/coffee/main](#qtexamples-demoscoffeemain)                                            | blocked        | not run | GPL-3.0-only |
+| [QtExamples demos/maroon/main](#qtexamples-demosmaroonmain)                                            | blocked        | not run | GPL-3.0-only |
+| [QtExamples demos/photosurface/main](#qtexamples-demosphotosurfacemain)                                | blocked        | not run | GPL-3.0-only |
+| [QtExamples dynamicqmltable/main](#qtexamples-dynamicqmltablemain)                                     | blocked        | not run | GPL-3.0-only |
+| [QtExamples quickcontrols2/flatstyle/main](#qtexamples-quickcontrols2flatstylemain)                    | blocked        | not run | GPL-3.0-only |
+| [QtExamples quickcontrols2/gallery/main](#qtexamples-quickcontrols2gallerymain)                        | blocked        | not run | GPL-3.0-only |
+| [QtExamples quickcontrols2/imagine/automotive/main](#qtexamples-quickcontrols2imagineautomotivemain)   | blocked        | not run | GPL-3.0-only |
+| [QtExamples quickcontrols2/imagine/musicplayer/main](#qtexamples-quickcontrols2imaginemusicplayermain) | blocked        | not run | GPL-3.0-only |
+| [QtExamples quickcontrols2/swipetoremove/main](#qtexamples-quickcontrols2swipetoremovemain)            | blocked        | not run | GPL-3.0-only |
 
 ### Official abstractitemmodel
 

@@ -6,9 +6,11 @@ this_file: src_docs/md/retained-catalogue/recipes/layer_backup.md
 
 !!! note "Retained catalogue"
 
-    This page comes from the retained catalogue. Its launch instructions and native
-    results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
-    launcher. The documentation build does not rerun these examples.
+```
+This page comes from the retained catalogue. Its launch instructions and native
+results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
+launcher. The documentation build does not rerun these examples.
+```
 
 **Purpose.** Before an experiment (remove overlap, rounding, automatic spacing), keep
 a copy of each glyph's current master outline in a non-master layer, `Regular backup`

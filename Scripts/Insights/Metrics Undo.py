@@ -6,6 +6,7 @@
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 """
+
 from typing import Any
 
 from fontlab_python_lessons.qt_demos import ExampleHandle
@@ -80,7 +81,9 @@ def build(qt: Any) -> ExampleHandle:
         handle.inspect_ui = lambda: {
             **state,
             "count": int(stack.count()),
-            "index": int(stack.index()),  # a method in PythonQt; canUndo/canRedo are properties
+            "index": int(
+                stack.index()
+            ),  # a method in PythonQt; canUndo/canRedo are properties
             "can_undo": bool(S.value(stack, "canUndo")),
             "can_redo": bool(S.value(stack, "canRedo")),
             "text": str(S.value(label, "text")),

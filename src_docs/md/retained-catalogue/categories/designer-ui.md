@@ -6,22 +6,24 @@ this_file: src_docs/md/retained-catalogue/categories/designer-ui.md
 
 !!! note "Retained catalogue"
 
-    This page comes from the retained catalogue. Its launch instructions and native
-    results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
-    launcher. The documentation build does not rerun these examples.
+```
+This page comes from the retained catalogue. Its launch instructions and native
+results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
+launcher. The documentation build does not rerun these examples.
+```
 
 8 records: 6 implemented, 2 blocked.
 
-| Example | Implementation | Native | Licence |
-| --- | --- | --- | --- |
-| [Official calculatorform](#official-calculatorform) | implemented | passed | Apache-2.0 |
-| [Official compile-on-the-fly](#official-compile-on-the-fly) | implemented | passed | Apache-2.0 |
-| [Official formextractor](#official-formextractor) | blocked | not run | Apache-2.0 |
-| [Official load_ui1](#official-load_ui1) | implemented | passed | Apache-2.0 |
-| [Official load_ui2](#official-load_ui2) | implemented | passed | Apache-2.0 |
-| [Official sharedmemory](#official-sharedmemory) | blocked | not run | Apache-2.0 |
-| [Official simpledommodel](#official-simpledommodel) | implemented | passed | Apache-2.0 |
-| [Qt Designer](#qt-designer) | implemented | passed | MIT |
+| Example                                                     | Implementation | Native  | Licence    |
+| ----------------------------------------------------------- | -------------- | ------- | ---------- |
+| [Official calculatorform](#official-calculatorform)         | implemented    | passed  | Apache-2.0 |
+| [Official compile-on-the-fly](#official-compile-on-the-fly) | implemented    | passed  | Apache-2.0 |
+| [Official formextractor](#official-formextractor)           | blocked        | not run | Apache-2.0 |
+| [Official load_ui1](#official-load_ui1)                     | implemented    | passed  | Apache-2.0 |
+| [Official load_ui2](#official-load_ui2)                     | implemented    | passed  | Apache-2.0 |
+| [Official sharedmemory](#official-sharedmemory)             | blocked        | not run | Apache-2.0 |
+| [Official simpledommodel](#official-simpledommodel)         | implemented    | passed  | Apache-2.0 |
+| [Qt Designer](#qt-designer)                                 | implemented    | passed  | MIT        |
 
 ### Official calculatorform
 

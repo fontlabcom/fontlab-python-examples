@@ -26,7 +26,13 @@ def public_members(cls):
 
 def report(classes):
     """Map each class name to its constructor signature text and member count."""
-    return {cls.__name__: {"constructor": read_signature(cls)[0], "members": len(public_members(cls))} for cls in classes}
+    return {
+        cls.__name__: {
+            "constructor": read_signature(cls)[0],
+            "members": len(public_members(cls)),
+        }
+        for cls in classes
+    }
 
 
 def main():

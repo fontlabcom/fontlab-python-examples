@@ -2,6 +2,7 @@
 # Clean-room implementation from clean-room-specs/912e5c751b20ce97.md
 # this_file: Scripts/Drawing/Concentric Circles.py
 """Show concentric circles using FontLab PythonQt; no font data is changed."""
+
 TITLE = "Painter exploration"
 MAIN = False
 KIND = "circles"
@@ -484,7 +485,9 @@ def main():
     """Open a parented, retained modeless example in FontLab."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_concentriccircles-912e5c751b20ce97', 'Concentric Circles')
+    return launch(
+        build, "restored_concentriccircles-912e5c751b20ce97", "Concentric Circles"
+    )
 
 
 if __name__ == "__main__":

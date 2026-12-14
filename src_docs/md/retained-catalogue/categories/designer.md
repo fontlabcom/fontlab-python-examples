@@ -6,18 +6,20 @@ this_file: src_docs/md/retained-catalogue/categories/designer.md
 
 !!! note "Retained catalogue"
 
-    This page comes from the retained catalogue. Its launch instructions and native
-    results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
-    launcher. The documentation build does not rerun these examples.
+```
+This page comes from the retained catalogue. Its launch instructions and native
+results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
+launcher. The documentation build does not rerun these examples.
+```
 
 4 records: 4 implemented, 0 blocked.
 
-| Example | Implementation | Native | Licence |
-| --- | --- | --- | --- |
-| [Official datetimeedit](#official-datetimeedit) | implemented | passed | Apache-2.0 |
-| [Official multipagewidget](#official-multipagewidget) | implemented | passed | Apache-2.0 |
-| [Official pydemo](#official-pydemo) | implemented | passed | Apache-2.0 |
-| [Official pythonconsolewidget](#official-pythonconsolewidget) | implemented | passed | Apache-2.0 |
+| Example                                                       | Implementation | Native | Licence    |
+| ------------------------------------------------------------- | -------------- | ------ | ---------- |
+| [Official datetimeedit](#official-datetimeedit)               | implemented    | passed | Apache-2.0 |
+| [Official multipagewidget](#official-multipagewidget)         | implemented    | passed | Apache-2.0 |
+| [Official pydemo](#official-pydemo)                           | implemented    | passed | Apache-2.0 |
+| [Official pythonconsolewidget](#official-pythonconsolewidget) | implemented    | passed | Apache-2.0 |
 
 ### Official datetimeedit
 

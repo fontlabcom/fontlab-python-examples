@@ -1,6 +1,7 @@
 # this_file: tests/test_restored_insights.py
 # SPDX-License-Identifier: Apache-2.0
 """Offscreen behaviour checks for the restored, synthetic Insights demos."""
+
 import importlib.util
 import sys
 from pathlib import Path
@@ -49,10 +50,17 @@ def qt(monkeypatch):
     def connect_old(handle, obj, signature, callback):
         handle.connect(getattr(obj, signature.split("(")[0]), callback)
 
-    monkeypatch.setitem(sys.modules, "fly.ap.qt.widgets", SimpleNamespace(OwnedWidget=Owner))
+    monkeypatch.setitem(
+        sys.modules, "fly.ap.qt.widgets", SimpleNamespace(OwnedWidget=Owner)
+    )
     monkeypatch.setitem(sys.modules, "PythonQt", SimpleNamespace(QtUiTools=QtUiTools))
     monkeypatch.setattr(support.ExampleHandle, "connect_old", connect_old)
-    yield SimpleNamespace(QtCore=QtCore, QtGui=gui, private=SimpleNamespace(QObject=QtCore.QObject), app=app)
+    yield SimpleNamespace(
+        QtCore=QtCore,
+        QtGui=gui,
+        private=SimpleNamespace(QObject=QtCore.QObject),
+        app=app,
+    )
     QtCore.QCoreApplication.sendPostedEvents(None, QtCore.QEvent.DeferredDelete)
     app.processEvents()
 

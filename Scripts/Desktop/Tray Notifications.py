@@ -7,7 +7,6 @@
 from fontlab_python_lessons import qt_demos as S
 
 
-
 def pictogram(s, color="#347aab"):
     pixmap = s.g.QPixmap(48, 48)
     pixmap.fill(s.c.Qt.transparent)
@@ -18,6 +17,7 @@ def pictogram(s, color="#347aab"):
     finally:
         painter.end()
     return pixmap
+
 
 def build(qt):
     with S.Session(qt, "Explicit tray notifications", qt.QtGui.QDialog()) as s:
@@ -86,7 +86,7 @@ def main():
     """Open this example through the retained App dialog owner."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_systray-c1b878b63f80e733', 'Tray Notifications')
+    return launch(build, "restored_systray-c1b878b63f80e733", "Tray Notifications")
 
 
 if __name__ == "__main__":

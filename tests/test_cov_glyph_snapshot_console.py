@@ -91,7 +91,9 @@ def test_evaluate_when_loop_outlives_deadline_then_timeout_error_and_trace_resto
     before = sys.gettrace()
     with pytest.raises(TimeoutError, match="Query exceeded 0.05 seconds"):
         module["evaluate"]("while not expired(): pass", ns, 0.05)
-    assert time.monotonic() - started < VALVE_SECONDS, "the guard, not the valve, stopped the loop"
+    assert time.monotonic() - started < VALVE_SECONDS, (
+        "the guard, not the valve, stopped the loop"
+    )
     assert sys.gettrace() is before, "the earlier host trace must be restored"
 
 
@@ -103,11 +105,17 @@ def test_evaluate_when_call_stalls_without_line_events_then_final_check_raises(
         module["evaluate"]("stall()", ns, 0.05)
 
 
-def test_evaluate_when_print_expression_then_output_is_result(module: dict[str, Any]) -> None:
-    assert module["evaluate"]("print('hi')", namespace(module)) == "hi\n", "printed text is the result"
+def test_evaluate_when_print_expression_then_output_is_result(
+    module: dict[str, Any],
+) -> None:
+    assert module["evaluate"]("print('hi')", namespace(module)) == "hi\n", (
+        "printed text is the result"
+    )
 
 
-def test_evaluate_when_deadline_out_of_range_then_refuses(module: dict[str, Any]) -> None:
+def test_evaluate_when_deadline_out_of_range_then_refuses(
+    module: dict[str, Any],
+) -> None:
     for seconds in (0, -1, 60.5):
         with pytest.raises(ValueError, match="at most 60 seconds"):
             module["evaluate"]("1", namespace(module), seconds)
@@ -151,11 +159,15 @@ def test_guard_when_frame_watched_then_enables_opcodes_and_filters_opcode_events
     local(query, "opcode", None)
     assert previous.events == ["call"], "earlier trace did not ask for opcodes"
     local(query, "line", None)
-    assert previous.events == ["call", "line"], "line events pass through to the earlier trace"
+    assert previous.events == ["call", "line"], (
+        "line events pass through to the earlier trace"
+    )
     asked = frame("<glyph-snapshot>", opcodes=True)
     local = guard(asked, "call", None)
     local(asked, "opcode", None)
-    assert previous.events[-1] == "opcode", "opcodes pass through when the host wanted them"
+    assert previous.events[-1] == "opcode", (
+        "opcodes pass through when the host wanted them"
+    )
 
 
 def test_guard_when_no_previous_trace_then_only_deadline_is_enforced(
@@ -164,17 +176,23 @@ def test_guard_when_no_previous_trace_then_only_deadline_is_enforced(
     guard = grab_guard(module, 5.0, None)
     query = frame("<glyph-snapshot>")
     local = guard(query, "call", None)
-    assert local(query, "line", None) is local, "the guard keeps tracing without an earlier trace"
+    assert local(query, "line", None) is local, (
+        "the guard keeps tracing without an earlier trace"
+    )
     assert query.f_trace_opcodes is True, "watched frames still get opcode events"
 
 
-def test_guard_when_deadline_passed_then_call_event_raises(module: dict[str, Any]) -> None:
+def test_guard_when_deadline_passed_then_call_event_raises(
+    module: dict[str, Any],
+) -> None:
     guard = grab_guard(module, 0.05, Recorder())
     time.sleep(0.1)
     with pytest.raises(TimeoutError, match="Query exceeded 0.05 seconds"):
         guard(frame("<glyph-snapshot>"), "call", None)
     unwatched = guard(frame("host.py"), "call", None)  # unwatched frames never time out
-    assert callable(unwatched), "unwatched frames still get a local trace after the deadline"
+    assert callable(unwatched), (
+        "unwatched frames still get a local trace after the deadline"
+    )
 
 
 def test_local_trace_when_deadline_passes_mid_frame_then_next_event_raises(
@@ -189,7 +207,9 @@ def test_local_trace_when_deadline_passes_mid_frame_then_next_event_raises(
         local(query, "line", None)
 
 
-def test_capture_current_when_no_package_then_refuses(module: dict[str, Any], env: NS) -> None:
+def test_capture_current_when_no_package_then_refuses(
+    module: dict[str, Any], env: NS
+) -> None:
     env.fly.scripting.current_package = lambda: None
     with pytest.raises(ValueError, match="Open a font before scanning"):
         module["capture_current"](Widget())
@@ -201,7 +221,9 @@ def test_capture_current_when_scaled_then_status_shows_budget_and_deadline_passe
 ) -> None:
     seen: dict[str, float] = {}
     env.fly.scripting.current_package = lambda: NS(glyphsCount=count)
-    env.fly.catalog.capture = lambda *, deadline: seen.setdefault("deadline", deadline) or "snap"
+    env.fly.catalog.capture = lambda *, deadline: (
+        seen.setdefault("deadline", deadline) or "snap"
+    )
     status = Widget()
     start = time.monotonic()
     module["capture_current"](status)
@@ -218,7 +240,9 @@ def click(panel: Any, index: int) -> None:
     panel.scope.pairs[index][0].emit()
 
 
-def test_show_when_built_then_panel_registered_with_defaults(module: dict[str, Any], env: NS) -> None:
+def test_show_when_built_then_panel_registered_with_defaults(
+    module: dict[str, Any], env: NS
+) -> None:
     panel = build(module, env)
     assert module["_PANELS"] == [panel], "panel is registered"
     assert panel.shown == 1, "panel is shown once"
@@ -232,52 +256,71 @@ def test_run_query_when_not_captured_then_output_reports_capture_first(
 ) -> None:
     panel = build(module, env)
     click(panel, 3)
-    assert panel.output_box.plainText() == "ValueError: Capture before Run.", "Run before Capture is refused"
-    assert panel.status_line.text().startswith("Query failed."), "status reports the failure"
+    assert panel.output_box.plainText() == "ValueError: Capture before Run.", (
+        "Run before Capture is refused"
+    )
+    assert panel.status_line.text().startswith("Query failed."), (
+        "status reports the failure"
+    )
 
 
 def test_capture_then_run_when_enter_pressed_then_result_shown(
     module: dict[str, Any], env: NS, monkeypatch: Any
 ) -> None:
-    monkeypatch.setitem(module["show"].__globals__, "capture_current",
-                        lambda status: NS(rows=ROWS))
+    monkeypatch.setitem(
+        module["show"].__globals__, "capture_current", lambda status: NS(rows=ROWS)
+    )
     panel = build(module, env)
     click(panel, 2)
-    assert panel.status_line.text() == "Ready: 2 glyphs. Capture resets variables.", "Capture reports the glyph count"
+    assert panel.status_line.text() == "Ready: 2 glyphs. Capture resets variables.", (
+        "Capture reports the glyph count"
+    )
     panel.query_entry.returnPressed.emit()
     assert panel.output_box.plainText() == "2", "Enter runs the default query"
-    assert panel.status_line.text().startswith("Result from the captured snapshot"), "status names the snapshot as source"
+    assert panel.status_line.text().startswith("Result from the captured snapshot"), (
+        "status names the snapshot as source"
+    )
 
 
 def test_run_query_when_code_fails_or_deadline_invalid_then_error_text_and_hint(
     module: dict[str, Any], env: NS, monkeypatch: Any
 ) -> None:
-    monkeypatch.setitem(module["show"].__globals__, "capture_current",
-                        lambda status: NS(rows=ROWS))
+    monkeypatch.setitem(
+        module["show"].__globals__, "capture_current", lambda status: NS(rows=ROWS)
+    )
     panel = build(module, env)
     click(panel, 2)
     panel.query_entry.setText("1 / 0")
     panel.run_query()
-    assert panel.output_box.plainText() == "ZeroDivisionError: division by zero", "query errors are shown as text"
+    assert panel.output_box.plainText() == "ZeroDivisionError: division by zero", (
+        "query errors are shown as text"
+    )
     panel.query_entry.setText("1")
     panel.deadline_control.setValue(0)
     panel.run_query()
-    assert panel.output_box.plainText().startswith("ValueError: Choose a query deadline"), "a zero deadline is refused with a hint"
-    assert panel.status_line.text().startswith("Query failed."), "status reports the failure"
+    assert panel.output_box.plainText().startswith(
+        "ValueError: Choose a query deadline"
+    ), "a zero deadline is refused with a hint"
+    assert panel.status_line.text().startswith("Query failed."), (
+        "status reports the failure"
+    )
 
 
 def test_clear_snapshot_when_clicked_then_namespace_dropped_and_run_refused(
     module: dict[str, Any], env: NS, monkeypatch: Any
 ) -> None:
-    monkeypatch.setitem(module["show"].__globals__, "capture_current",
-                        lambda status: NS(rows=ROWS))
+    monkeypatch.setitem(
+        module["show"].__globals__, "capture_current", lambda status: NS(rows=ROWS)
+    )
     panel = build(module, env)
     click(panel, 2)
     panel.output_box.setPlainText("old")
     click(panel, 4)
     assert panel.query_namespace is None, "the snapshot namespace is dropped"
     assert panel.output_box.plainText() == "", "output is cleared"
-    assert panel.status_line.text() == "Snapshot cleared. Capture again before Run.", "status asks for a new Capture"
+    assert panel.status_line.text() == "Snapshot cleared. Capture again before Run.", (
+        "status asks for a new Capture"
+    )
 
 
 def test_capture_rows_when_scan_fails_then_status_gets_error_via_scope(
@@ -289,7 +332,9 @@ def test_capture_rows_when_scan_fails_then_status_gets_error_via_scope(
     monkeypatch.setitem(module["show"].__globals__, "capture_current", refuse)
     panel = build(module, env)
     click(panel, 2)
-    assert panel.status_line.text() == "Open a font before scanning.", "scan refusal reaches the status"
+    assert panel.status_line.text() == "Open a font before scanning.", (
+        "scan refusal reaches the status"
+    )
     assert panel.query_namespace is None, "a failed scan leaves no snapshot"
 
 
@@ -345,16 +390,22 @@ def test_show_when_panel_show_fails_and_disconnect_refused_then_panel_kept(
     with pytest.raises(RuntimeError, match="cannot show"):
         module["show"](qt, None)
     (panel,) = module["_PANELS"]
-    assert panel.shown == 2, "a panel that cannot be torn down is shown again for a Close retry"
+    assert panel.shown == 2, (
+        "a panel that cannot be torn down is shown again for a Close retry"
+    )
     assert panel.query_namespace is None, "no snapshot on the retained panel"
 
 
-def test_main_when_window_available_then_panel_opens(module: dict[str, Any], env: NS) -> None:
+def test_main_when_window_available_then_panel_opens(
+    module: dict[str, Any], env: NS
+) -> None:
     module["main"]()
     assert len(module["_PANELS"]) == 1, "main opens exactly one panel"
 
 
-@pytest.mark.parametrize("error", [ValueError("no window"), AttributeError("no MainWindow")])
+@pytest.mark.parametrize(
+    "error", [ValueError("no window"), AttributeError("no MainWindow")]
+)
 def test_main_when_window_lookup_fails_then_message_printed(
     module: dict[str, Any], env: NS, capsys: Any, error: Exception
 ) -> None:
@@ -363,11 +414,17 @@ def test_main_when_window_lookup_fails_then_message_printed(
 
     env.fly.root.fl = NS(MainWindow=fail)
     module["main"]()
-    assert capsys.readouterr().out == f"Glyph Snapshot Console: {error}\n", "lookup failure is printed with the script name"
+    assert capsys.readouterr().out == f"Glyph Snapshot Console: {error}\n", (
+        "lookup failure is printed with the script name"
+    )
     assert module["_PANELS"] == [], "no panel is opened"
 
 
 def test_script_when_run_as_main_then_main_executes(env: NS, capsys: Any) -> None:
-    env.fly.root.fl = NS(MainWindow=lambda: (_ for _ in ()).throw(ValueError("no window")))
+    env.fly.root.fl = NS(
+        MainWindow=lambda: (_ for _ in ()).throw(ValueError("no window"))
+    )
     runpy.run_path(str(SCRIPT), run_name="__main__")
-    assert "Glyph Snapshot Console: no window" in capsys.readouterr().out, "__main__ run reaches main()"
+    assert "Glyph Snapshot Console: no window" in capsys.readouterr().out, (
+        "__main__ run reaches main()"
+    )

@@ -6,18 +6,20 @@ this_file: src_docs/md/retained-catalogue/categories/corelib.md
 
 !!! note "Retained catalogue"
 
-    This page comes from the retained catalogue. Its launch instructions and native
-    results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
-    launcher. The documentation build does not rerun these examples.
+```
+This page comes from the retained catalogue. Its launch instructions and native
+results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
+launcher. The documentation build does not rerun these examples.
+```
 
 4 records: 2 implemented, 2 blocked.
 
-| Example | Implementation | Native | Licence |
-| --- | --- | --- | --- |
-| [QtExamples corelib/ipc/localfortuneclient/main](#qtexamples-corelibipclocalfortuneclientmain) | implemented | passed | GPL-3.0-only |
-| [QtExamples corelib/ipc/localfortuneserver/main](#qtexamples-corelibipclocalfortuneservermain) | implemented | passed | GPL-3.0-only |
-| [QtExamples corelib/ipc/sharedmemory/dialog_ui](#qtexamples-corelibipcsharedmemorydialog_ui) | blocked | not run | GPL-3.0-only |
-| [QtExamples corelib/ipc/sharedmemory/main](#qtexamples-corelibipcsharedmemorymain) | blocked | not run | GPL-3.0-only |
+| Example                                                                                        | Implementation | Native  | Licence      |
+| ---------------------------------------------------------------------------------------------- | -------------- | ------- | ------------ |
+| [QtExamples corelib/ipc/localfortuneclient/main](#qtexamples-corelibipclocalfortuneclientmain) | implemented    | passed  | GPL-3.0-only |
+| [QtExamples corelib/ipc/localfortuneserver/main](#qtexamples-corelibipclocalfortuneservermain) | implemented    | passed  | GPL-3.0-only |
+| [QtExamples corelib/ipc/sharedmemory/dialog_ui](#qtexamples-corelibipcsharedmemorydialog_ui)   | blocked        | not run | GPL-3.0-only |
+| [QtExamples corelib/ipc/sharedmemory/main](#qtexamples-corelibipcsharedmemorymain)             | blocked        | not run | GPL-3.0-only |
 
 ### QtExamples corelib/ipc/localfortuneclient/main
 

@@ -6,15 +6,17 @@ this_file: src_docs/md/retained-catalogue/categories/gstreamer.md
 
 !!! note "Retained catalogue"
 
-    This page comes from the retained catalogue. Its launch instructions and native
-    results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
-    launcher. The documentation build does not rerun these examples.
+```
+This page comes from the retained catalogue. Its launch instructions and native
+results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
+launcher. The documentation build does not rerun these examples.
+```
 
 1 records: 0 implemented, 1 blocked.
 
-| Example | Implementation | Native | Licence |
-| --- | --- | --- | --- |
-| [QtExamples gst_pipeline/main](#qtexamples-gst_pipelinemain) | blocked | not run | GPL-3.0-only |
+| Example                                                      | Implementation | Native  | Licence      |
+| ------------------------------------------------------------ | -------------- | ------- | ------------ |
+| [QtExamples gst_pipeline/main](#qtexamples-gst_pipelinemain) | blocked        | not run | GPL-3.0-only |
 
 ### QtExamples gst_pipeline/main
 

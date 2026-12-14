@@ -5,6 +5,7 @@
 Build Close/status before reading font data or loading a form. All failure
 paths clear borrowed snapshots and actions while leaving the dialog closable.
 """
+
 from collections.abc import Callable
 from typing import Any
 

@@ -2,7 +2,6 @@
 this_file: src_docs/md/lessons/dependencies.md
 ---
 
-
 # Dependencies
 
 Production uses fontlab-fontlabapp for guarded font access, selection and owned

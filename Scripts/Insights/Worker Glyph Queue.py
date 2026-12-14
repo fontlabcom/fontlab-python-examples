@@ -6,6 +6,7 @@
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 """
+
 from queue import Empty, Queue
 from threading import Event, Thread
 from typing import Any

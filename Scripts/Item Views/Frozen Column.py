@@ -90,7 +90,7 @@ def main():
     """Open this example through the retained App dialog owner."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_frozencolumn-c98ae8ac71886586', 'Frozen Column')
+    return launch(build, "restored_frozencolumn-c98ae8ac71886586", "Frozen Column")
 
 
 if __name__ == "__main__":

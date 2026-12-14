@@ -502,7 +502,7 @@ def main():
     """Open through current App ownership without starting an event loop."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_textedit-b34b2f696a977e74', 'Rich Text Editor')
+    return launch(build, "restored_textedit-b34b2f696a977e74", "Rich Text Editor")
 
 
 if __name__ == "__main__":

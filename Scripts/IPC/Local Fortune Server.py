@@ -228,7 +228,9 @@ def build(qt):
 
 def main():
     """Open a retained modeless menu demonstration in FontLab."""
-    return S.launch(build, 'restored_localfortuneserver-a14d08fe23965bec', 'Local Fortune Server')
+    return S.launch(
+        build, "restored_localfortuneserver-a14d08fe23965bec", "Local Fortune Server"
+    )
 
 
 if __name__ == "__main__":

@@ -87,6 +87,10 @@ assert 'PythonQt' not in sys.modules and 'fontlab' not in sys.modules
         .replace("LESSONS_FIRST", repr(lessons_first))
     )
     result = subprocess.run(
-        [sys.executable, "-I", "-B", "-c", code], capture_output=True, text=True, timeout=10, check=False
+        [sys.executable, "-I", "-B", "-c", code],
+        capture_output=True,
+        text=True,
+        timeout=10,
+        check=False,
     )
     assert result.returncode == 0, result.stderr

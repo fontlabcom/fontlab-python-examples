@@ -75,7 +75,7 @@ def main():
     """Open this example through the retained App dialog owner."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_screenshot-65d15d1fbc1b15e9', 'Screen Capture')
+    return launch(build, "restored_screenshot-65d15d1fbc1b15e9", "Screen Capture")
 
 
 if __name__ == "__main__":

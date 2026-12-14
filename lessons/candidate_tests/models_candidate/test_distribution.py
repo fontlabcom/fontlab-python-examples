@@ -23,7 +23,11 @@ def test_menu_when_packaged_then_contains_all_sixteen_shallow_python_entries():
         assert f"this_file: lessons/Scripts/{path.as_posix()}" in body
         tree = ast.parse(body)
         assert ast.get_docstring(tree)
-        expected = "from fontlab_python_lessons.getgo import launch" if path.parts[0] == "GetGo Fonts" else "from fontlab_python_lessons import launch"
+        expected = (
+            "from fontlab_python_lessons.getgo import launch"
+            if path.parts[0] == "GetGo Fonts"
+            else "from fontlab_python_lessons import launch"
+        )
         assert expected in body
 
 

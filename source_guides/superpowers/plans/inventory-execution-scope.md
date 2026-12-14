@@ -1,6 +1,7 @@
 ---
 this_file: docs/superpowers/plans/inventory-execution-scope.md
 ---
+
 # Complete inventory execution scope and output errors
 
 Authority: complete pythonqt-example-collection.md and two deferred Minor findings

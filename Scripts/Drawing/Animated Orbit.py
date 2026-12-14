@@ -45,7 +45,9 @@ def panel_type(core: Any, gui: Any) -> type:
         def paintEvent(self, event: Any) -> None:
             painter = gui.QPainter(self)
             try:
-                painter.fillRect(core.QRectF(0.0, 0.0, 500.0, 350.0), gui.QColor("white"))
+                painter.fillRect(
+                    core.QRectF(0.0, 0.0, 500.0, 350.0), gui.QColor("white")
+                )
                 painter.setRenderHint(gui.QPainter.Antialiasing, True)
                 painter.setPen(gui.QColor("#a0b6c5"))
                 painter.drawEllipse(core.QRectF(70.0, 65.0, 360.0, 220.0))
@@ -64,7 +66,9 @@ def main() -> Any:
     from PythonQt import QtCore, QtGui
     import fly.ap.core.scripting as scripting
 
-    return scripting.show_script_dialog(panel_type(QtCore, QtGui), "drawing_animated_orbit")
+    return scripting.show_script_dialog(
+        panel_type(QtCore, QtGui), "drawing_animated_orbit"
+    )
 
 
 if __name__ == "__main__":

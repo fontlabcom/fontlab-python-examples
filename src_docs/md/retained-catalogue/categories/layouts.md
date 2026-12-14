@@ -6,17 +6,19 @@ this_file: src_docs/md/retained-catalogue/categories/layouts.md
 
 !!! note "Retained catalogue"
 
-    This page comes from the retained catalogue. Its launch instructions and native
-    results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
-    launcher. The documentation build does not rerun these examples.
+```
+This page comes from the retained catalogue. Its launch instructions and native
+results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
+launcher. The documentation build does not rerun these examples.
+```
 
 3 records: 3 implemented, 0 blocked.
 
-| Example | Implementation | Native | Licence |
-| --- | --- | --- | --- |
-| [Official basiclayouts](#official-basiclayouts) | implemented | passed | Apache-2.0 |
-| [Official borderlayout](#official-borderlayout) | implemented | passed | Apache-2.0 |
-| [Official flowlayout](#official-flowlayout) | implemented | passed | Apache-2.0 |
+| Example                                         | Implementation | Native | Licence    |
+| ----------------------------------------------- | -------------- | ------ | ---------- |
+| [Official basiclayouts](#official-basiclayouts) | implemented    | passed | Apache-2.0 |
+| [Official borderlayout](#official-borderlayout) | implemented    | passed | Apache-2.0 |
+| [Official flowlayout](#official-flowlayout)     | implemented    | passed | Apache-2.0 |
 
 ### Official basiclayouts
 

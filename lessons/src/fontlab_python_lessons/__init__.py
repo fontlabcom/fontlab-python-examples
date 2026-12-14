@@ -7,6 +7,7 @@ Copy the distributed Scripts folder into a Scripts search path. Each menu entry
 opens one modeless lesson. Importing this package outside FontLab is supported;
 launching requires the existing application and its PythonQt binding.
 """
+
 from importlib.metadata import PackageNotFoundError, version
 from typing import Any
 

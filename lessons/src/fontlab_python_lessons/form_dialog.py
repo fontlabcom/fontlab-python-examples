@@ -1,6 +1,7 @@
 # this_file: lessons/src/fontlab_python_lessons/form_dialog.py
 # SPDX-License-Identifier: Apache-2.0
 """Teach Designer loading with real glyph metrics and a strictly local preview."""
+
 from typing import Any
 
 from fly import qt
@@ -16,7 +17,9 @@ class GlyphMetricsForm(LessonDialog):
 
     def __init__(self, parent: Any = None) -> None:
         LessonDialog.__init__(self, parent, "Glyph Metrics Form", "glyph-metrics-form")
-        self.subtitle.setText("Read actual current-master metrics. Preview only compares a hypothetical advance; it never applies an edit.")
+        self.subtitle.setText(
+            "Read actual current-master metrics. Preview only compares a hypothetical advance; it never applies an edit."
+        )
         self.start(self.build)
 
     def build(self) -> None:
@@ -50,8 +53,10 @@ class GlyphMetricsForm(LessonDialog):
         """Display a full measured row and preserve missing-versus-zero values."""
         self.snapshot = scanned
         row = scanned.rows[0] if scanned.rows else None
-        for field, value in ((self.actual_advance, row.advance if row else None),
-                             (self.actual_lsb, row.lsb if row else None)):
+        for field, value in (
+            (self.actual_advance, row.advance if row else None),
+            (self.actual_lsb, row.lsb if row else None),
+        ):
             field.setText("—" if value is None else f"{value:g}")
         self.preview_button.setEnabled(row is not None and row.advance is not None)
         if row is not None and row.advance is not None:

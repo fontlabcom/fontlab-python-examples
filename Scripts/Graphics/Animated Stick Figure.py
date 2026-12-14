@@ -3,6 +3,7 @@
 # this_file: Scripts/Graphics/Animated Stick Figure.py
 
 """Show animated stick figure using FontLab PythonQt; no font data is changed."""
+
 from contextlib import contextmanager
 
 from fontlab_python_lessons.qt_demos import ExampleHandle
@@ -254,7 +255,7 @@ def main():
     """Open a parented, retained modeless example in FontLab."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_stickman-243ae486f9528e8c', 'Animated Stick Figure')
+    return launch(build, "restored_stickman-243ae486f9528e8c", "Animated Stick Figure")
 
 
 if __name__ == "__main__":

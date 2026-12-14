@@ -6,27 +6,29 @@ this_file: src_docs/md/retained-catalogue/categories/itemviews.md
 
 !!! note "Retained catalogue"
 
-    This page comes from the retained catalogue. Its launch instructions and native
-    results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
-    launcher. The documentation build does not rerun these examples.
+```
+This page comes from the retained catalogue. Its launch instructions and native
+results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
+launcher. The documentation build does not rerun these examples.
+```
 
 13 records: 13 implemented, 0 blocked.
 
-| Example | Implementation | Native | Licence |
-| --- | --- | --- | --- |
-| [Official basicsortfiltermodel](#official-basicsortfiltermodel) | implemented | passed | Apache-2.0 |
-| [Official coloreditorfactory](#official-coloreditorfactory) | implemented | passed | Apache-2.0 |
-| [Official combowidgetmapper](#official-combowidgetmapper) | implemented | passed | Apache-2.0 |
-| [Official customsortfiltermodel](#official-customsortfiltermodel) | implemented | passed | Apache-2.0 |
-| [Official dirview](#official-dirview) | implemented | passed | Apache-2.0 |
-| [Official editabletreemodel](#official-editabletreemodel) | implemented | passed | Apache-2.0 |
-| [Official fetchmore](#official-fetchmore) | implemented | passed | Apache-2.0 |
-| [Official frozencolumn](#official-frozencolumn) | implemented | passed | Apache-2.0 |
-| [Official interview](#official-interview) | implemented | passed | Apache-2.0 |
-| [Official simpletreemodel](#official-simpletreemodel) | implemented | passed | Apache-2.0 |
-| [Official simplewidgetmapper](#official-simplewidgetmapper) | implemented | passed | Apache-2.0 |
-| [Official spinboxdelegate](#official-spinboxdelegate) | implemented | passed | Apache-2.0 |
-| [Official storageview](#official-storageview) | implemented | passed | Apache-2.0 |
+| Example                                                           | Implementation | Native | Licence    |
+| ----------------------------------------------------------------- | -------------- | ------ | ---------- |
+| [Official basicsortfiltermodel](#official-basicsortfiltermodel)   | implemented    | passed | Apache-2.0 |
+| [Official coloreditorfactory](#official-coloreditorfactory)       | implemented    | passed | Apache-2.0 |
+| [Official combowidgetmapper](#official-combowidgetmapper)         | implemented    | passed | Apache-2.0 |
+| [Official customsortfiltermodel](#official-customsortfiltermodel) | implemented    | passed | Apache-2.0 |
+| [Official dirview](#official-dirview)                             | implemented    | passed | Apache-2.0 |
+| [Official editabletreemodel](#official-editabletreemodel)         | implemented    | passed | Apache-2.0 |
+| [Official fetchmore](#official-fetchmore)                         | implemented    | passed | Apache-2.0 |
+| [Official frozencolumn](#official-frozencolumn)                   | implemented    | passed | Apache-2.0 |
+| [Official interview](#official-interview)                         | implemented    | passed | Apache-2.0 |
+| [Official simpletreemodel](#official-simpletreemodel)             | implemented    | passed | Apache-2.0 |
+| [Official simplewidgetmapper](#official-simplewidgetmapper)       | implemented    | passed | Apache-2.0 |
+| [Official spinboxdelegate](#official-spinboxdelegate)             | implemented    | passed | Apache-2.0 |
+| [Official storageview](#official-storageview)                     | implemented    | passed | Apache-2.0 |
 
 ### Official basicsortfiltermodel
 

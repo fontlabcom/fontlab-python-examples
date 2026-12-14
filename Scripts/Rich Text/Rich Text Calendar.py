@@ -2,6 +2,7 @@
 # Clean-room implementation from clean-room-specs/c56cf1699b07b350.md
 # this_file: Scripts/Rich Text/Rich Text Calendar.py
 """Rich Text Calendar in a retained modeless FontLab panel. Setup: Lessons and Fly App."""
+
 """Independent FontLab example with an explicitly owned lifetime."""
 
 from contextlib import contextmanager
@@ -112,7 +113,7 @@ def main():
     """Open through current App ownership without starting an event loop."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_calendar-c56cf1699b07b350', 'Rich Text Calendar')
+    return launch(build, "restored_calendar-c56cf1699b07b350", "Rich Text Calendar")
 
 
 if __name__ == "__main__":

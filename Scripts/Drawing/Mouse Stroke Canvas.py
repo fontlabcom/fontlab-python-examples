@@ -11,6 +11,7 @@ from typing import Any
 
 def panel_type(core: Any, gui: Any) -> type:
     """Keep strokes on a Python widget subclass, not a native wrapper."""
+
     class Canvas(gui.QWidget):
         def __init__(self, parent: Any) -> None:
             gui.QWidget.__init__(self, parent, core.Qt.Window)
@@ -48,7 +49,9 @@ def panel_type(core: Any, gui: Any) -> type:
         def paintEvent(self, event: Any) -> None:
             painter = gui.QPainter(self)
             try:
-                painter.fillRect(core.QRectF(0.0, 0.0, 500.0, 350.0), gui.QColor("white"))
+                painter.fillRect(
+                    core.QRectF(0.0, 0.0, 500.0, 350.0), gui.QColor("white")
+                )
                 painter.setRenderHint(gui.QPainter.Antialiasing, True)
                 pen = gui.QPen(gui.QColor("#235e96"))
                 pen.setWidthF(3.0)
@@ -68,7 +71,9 @@ def main() -> Any:
     from PythonQt import QtCore, QtGui
     import fly.ap.core.scripting as scripting
 
-    return scripting.show_script_dialog(panel_type(QtCore, QtGui), "drawing_mouse_stroke_canvas")
+    return scripting.show_script_dialog(
+        panel_type(QtCore, QtGui), "drawing_mouse_stroke_canvas"
+    )
 
 
 if __name__ == "__main__":

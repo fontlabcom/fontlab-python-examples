@@ -22,7 +22,9 @@ def populate(scene: Any, core: Any, gui: Any) -> None:
             path.lineTo(110.0, 110.0)
             path.lineTo(0.0, 110.0)
             path.closeSubpath()
-        item = scene.addPath(path, gui.QPen(gui.QColor("#314758")), gui.QBrush(gui.QColor(colour)))
+        item = scene.addPath(
+            path, gui.QPen(gui.QColor("#314758")), gui.QBrush(gui.QColor(colour))
+        )
         item.setPos(25.0 + index * 145.0, 90.0)
         item.setFlag(gui.QGraphicsItem.ItemIsMovable, True)
         item.setFlag(gui.QGraphicsItem.ItemIsSelectable, True)

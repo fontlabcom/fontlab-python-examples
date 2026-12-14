@@ -8,12 +8,12 @@ PythonQt examples for the existing FontLab application, with a complete pinned
 upstream inventory and explicit implementation states. Start at the
 [categorized catalogue](catalog/INDEX.md) or [port records](catalog/ports.json).
 
-| Current port state | Records |
-| --- | ---: |
-| Implemented, with recorded native launch/inspect/close | 148 |
-| of which independent clean-room implementations | 127 |
-| Blocked by recorded host capabilities | 151 |
-| Total | 299 |
+| Current port state                                     | Records |
+| ------------------------------------------------------ | ------: |
+| Implemented, with recorded native launch/inspect/close |     148 |
+| of which independent clean-room implementations        |     127 |
+| Blocked by recorded host capabilities                  |     151 |
+| Total                                                  |     299 |
 
 The original insight examples in [ports/insights](ports/insights) are a separate
 collection; 18 have recorded native interaction checks.
@@ -87,10 +87,10 @@ scripts were consulted for tool names and behaviour only. Host-free tests:
 
 ## Inventory and provenance
 
-| Collection | Pinned revision | Original files | Python files |
-| --- | --- | ---: | ---: |
-| pyqt/examples | `83eed0514582c8deb60d9e9e6bff31ceffe4eaeb` | 805 | 308 |
-| eyllanesc/QtExamples | `a01fd7d10d45801b10876f94c07aaefb11bc2e12` | 764 | 157 |
+| Collection           | Pinned revision                            | Original files | Python files |
+| -------------------- | ------------------------------------------ | -------------: | -----------: |
+| pyqt/examples        | `83eed0514582c8deb60d9e9e6bff31ceffe4eaeb` |            805 |          308 |
+| eyllanesc/QtExamples | `a01fd7d10d45801b10876f94c07aaefb11bc2e12` |            764 |          157 |
 
 [sources.json](catalog/sources.json) retains all 1,569 source identities and 465
 Python files, including both case-colliding matplotlib filenames. It distinguishes

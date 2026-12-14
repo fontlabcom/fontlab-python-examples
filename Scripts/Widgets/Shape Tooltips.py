@@ -3,6 +3,7 @@
 # this_file: Scripts/Widgets/Shape Tooltips.py
 
 """Show shape tooltips using FontLab PythonQt; no font data is changed."""
+
 from fontlab_python_lessons import qt_demos as S
 
 import random
@@ -134,7 +135,7 @@ def main():
     """Open a parented, retained modeless example in FontLab."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_tooltips-e62ce3eb648cfb4c', 'Shape Tooltips')
+    return launch(build, "restored_tooltips-e62ce3eb648cfb4c", "Shape Tooltips")
 
 
 if __name__ == "__main__":

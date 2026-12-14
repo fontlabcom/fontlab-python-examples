@@ -1,9 +1,9 @@
 ---
 this_file: src_docs/md/insights/signal-lifetime.md
 tags:
-- PythonQt
+  - PythonQt
 categories:
-- Examples
+  - Examples
 ---
 
 # Tracked signal lifetime

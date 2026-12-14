@@ -3,6 +3,7 @@
 # this_file: Scripts/Widgets/Bubble Canvas.py
 
 """Show bubble canvas using FontLab PythonQt; no font data is changed."""
+
 from fontlab_python_lessons import qt_demos as S
 
 import random
@@ -102,7 +103,7 @@ def main():
     """Open a parented, retained modeless example in FontLab."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_bubbleswidget-9941e3c752b3a3b7', 'Bubble Canvas')
+    return launch(build, "restored_bubbleswidget-9941e3c752b3a3b7", "Bubble Canvas")
 
 
 if __name__ == "__main__":

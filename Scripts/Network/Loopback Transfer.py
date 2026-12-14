@@ -2,15 +2,20 @@
 # Clean-room implementation from clean-room-specs/ebf87d5f5390b0fd.md
 # this_file: Scripts/Network/Loopback Transfer.py
 """Loopback Transfer with an owned local peer; no external server or font needed."""
+
 import queue
 import time
 from fontlab_python_lessons import qt_demos as S
 from fontlab_python_lessons.network_demos import (
-    Session, TOTAL, CHUNK, attach_peer,
+    Session,
+    TOTAL,
+    CHUNK,
+    attach_peer,
 )
 
 TITLE = "Fifty mebibyte loopback"
 MAIN = False
+
 
 def configure(s):
     gui, core, network = s.gui, s.core, s.qt.QtNetwork
@@ -144,6 +149,7 @@ def configure(s):
     s.keep("write", write)
     s.keep("poll", poll)
 
+
 def build(qt):
     with Session(qt, TITLE, MAIN) as session:
         configure(session)
@@ -151,7 +157,7 @@ def build(qt):
 
 
 def main():
-    return S.launch(build, 'restored_loopback-ebf87d5f5390b0fd', 'Loopback Transfer')
+    return S.launch(build, "restored_loopback-ebf87d5f5390b0fd", "Loopback Transfer")
 
 
 if __name__ == "__main__":

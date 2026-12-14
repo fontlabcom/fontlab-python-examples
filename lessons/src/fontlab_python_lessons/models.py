@@ -5,6 +5,7 @@
 Use PythonQt.QtGui.QAbstractTableModel in FontLab. Construct a new model when
 Refresh succeeds; retain no native glyph wrappers and expose no editing method.
 """
+
 from typing import Any
 
 from .domain import Metric
@@ -42,8 +43,9 @@ def metrics_model(qt: Any, rows: tuple[Metric, ...], parent: Any) -> Any:
                 return int(core.Qt.AlignRight | core.Qt.AlignVCenter)
             return None
 
-        def headerData(self, section: int, orientation: int,
-                       role: int = core.Qt.DisplayRole) -> Any:
+        def headerData(
+            self, section: int, orientation: int, role: int = core.Qt.DisplayRole
+        ) -> Any:
             if role == core.Qt.DisplayRole and orientation == core.Qt.Horizontal:
                 return headings[section] if 0 <= section < len(headings) else None
             return None

@@ -7,7 +7,7 @@ categories: ["Widgets"]
 # Script Icon Browser
 
 What: Browse the standard icons supplied by FontLab's current Qt style.
-How: Enumerate QStyle SP_ constants, filter their names and show each icon
+How: Enumerate QStyle SP\_ constants, filter their names and show each icon
 beside its enum name. A selected row produces pasteable PythonQt code.
 Why: Use icons already supplied by the host instead of bundling image assets.
 Usage: Filter by a name such as Dialog or Dir. Preview, then select an icon.

@@ -2,6 +2,7 @@
 # Clean-room implementation from clean-room-specs/c82d1af7d1a7b0cf.md
 # this_file: Scripts/OpenGL/Raster And OpenGL Painting.py
 """Compare the same animated QPainter scene on raster and OpenGL surfaces."""
+
 from contextlib import contextmanager
 from fontlab_python_lessons import qt_demos as S
 from fontlab_python_lessons.qt_demos import value

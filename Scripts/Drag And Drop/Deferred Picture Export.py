@@ -3,6 +3,7 @@
 # this_file: Scripts/Drag And Drop/Deferred Picture Export.py
 
 """Deferred Picture Export: modeless PythonQt demonstration; no font data is changed."""
+
 TITLE = "Deferred picture export"
 MAIN = False
 
@@ -249,7 +250,9 @@ def main():
     """Open this example through the retained App dialog owner."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_delayedencoding-43c6c2f6f5f036d3', 'Deferred Picture Export')
+    return launch(
+        build, "restored_delayedencoding-43c6c2f6f5f036d3", "Deferred Picture Export"
+    )
 
 
 if __name__ == "__main__":

@@ -15,14 +15,14 @@ imports its owned App panel through Fly only when it runs.
 ## Author and test a rule
 
 1. Choose **Labs > Model Filtering Lab**, then **Pattern matching** from Scripts.
-2. Edit **Pattern** or **Test text**. Both fields are editable native combo boxes.
+1. Edit **Pattern** or **Test text**. Both fields are editable native combo boxes.
    Return retains the current entry in that panel's history. Closing the panel
    discards these local histories.
-3. Choose **Regular expression**, **Regular expression 2**, **Wildcard** or
+1. Choose **Regular expression**, **Regular expression 2**, **Wildcard** or
    **Fixed string**. Toggle **Case sensitive** and **Minimal match** independently.
-4. Read the escaped pattern, position, matched length and every captured group.
+1. Read the escaped pattern, position, matched length and every captured group.
    Each edit updates the complete result immediately. Group zero is the match.
-5. Press **Refresh Glyph Names** to capture all names in font order. Choose a
+1. Press **Refresh Glyph Names** to capture all names in font order. Choose a
    captured name from the adjacent list to put it into Test text. The pattern
    stays intact. Every matching glyph has its own match position, length and
    complete captures in `glyph_matches`.
@@ -76,4 +76,3 @@ The source catalogue also retains the original pyqt/examples revision/path/hash.
 There are no companion assets. NOTICE retains that complete attribution; the
 existing full licences and archived metadata stay unchanged. No original body
 or source helper is imported or executed.
-

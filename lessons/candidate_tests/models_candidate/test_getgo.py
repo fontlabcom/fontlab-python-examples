@@ -864,7 +864,9 @@ def run_host(monkeypatch):
         widget.show()
         return widget
 
-    monkeypatch.setitem(sys.modules, "fly.ap.proof.reports.model", SimpleNamespace(show_report=show_report))
+    monkeypatch.setitem(
+        sys.modules, "fly.ap.proof.reports.model", SimpleNamespace(show_report=show_report)
+    )
     monkeypatch.setitem(sys.modules, "PythonQt", SimpleNamespace(QtGui=qtgui))
     monkeypatch.setitem(
         sys.modules,
@@ -1206,7 +1208,7 @@ def test_outline_pens_when_loaded_in_isolation_then_uses_canonical_fly_provider(
 
     code = f"""
 import sys
-sys.path.insert(0, {str(ROOT / 'src')!r})
+sys.path.insert(0, {str(ROOT / "src")!r})
 import fly
 import fontlab_pens
 from fontlab_pens.measure import AreaPen, BoundsPen
@@ -1228,7 +1230,10 @@ assert report['signed_area'] == 100
 assert report['direction'] == 'counter-clockwise'
 """
     result = subprocess.run(
-        [sys.executable, "-I", "-B", "-c", code], capture_output=True, text=True, timeout=10,
+        [sys.executable, "-I", "-B", "-c", code],
+        capture_output=True,
+        text=True,
+        timeout=10,
         check=False,
     )
     assert result.returncode == 0, result.stderr

@@ -6,16 +6,18 @@ this_file: src_docs/md/retained-catalogue/categories/charts.md
 
 !!! note "Retained catalogue"
 
-    This page comes from the retained catalogue. Its launch instructions and native
-    results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
-    launcher. The documentation build does not rerun these examples.
+```
+This page comes from the retained catalogue. Its launch instructions and native
+results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
+launcher. The documentation build does not rerun these examples.
+```
 
 2 records: 0 implemented, 2 blocked.
 
-| Example | Implementation | Native | Licence |
-| --- | --- | --- | --- |
-| [QtExamples charts/barmodelmapper/main](#qtexamples-chartsbarmodelmappermain) | blocked | not run | GPL-3.0-only |
-| [QtExamples charts/callout/main](#qtexamples-chartscalloutmain) | blocked | not run | GPL-3.0-only |
+| Example                                                                       | Implementation | Native  | Licence      |
+| ----------------------------------------------------------------------------- | -------------- | ------- | ------------ |
+| [QtExamples charts/barmodelmapper/main](#qtexamples-chartsbarmodelmappermain) | blocked        | not run | GPL-3.0-only |
+| [QtExamples charts/callout/main](#qtexamples-chartscalloutmain)               | blocked        | not run | GPL-3.0-only |
 
 ### QtExamples charts/barmodelmapper/main
 

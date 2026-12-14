@@ -6,23 +6,25 @@ this_file: src_docs/md/retained-catalogue/categories/multimedia.md
 
 !!! note "Retained catalogue"
 
-    This page comes from the retained catalogue. Its launch instructions and native
-    results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
-    launcher. The documentation build does not rerun these examples.
+```
+This page comes from the retained catalogue. Its launch instructions and native
+results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
+launcher. The documentation build does not rerun these examples.
+```
 
 9 records: 1 implemented, 8 blocked.
 
-| Example | Implementation | Native | Licence |
-| --- | --- | --- | --- |
-| [Official audiodevices](#official-audiodevices) | blocked | not run | Apache-2.0 |
-| [Official audiooutput](#official-audiooutput) | blocked | not run | Apache-2.0 |
-| [Official camera](#official-camera) | blocked | not run | Apache-2.0 |
-| [Official player](#official-player) | blocked | not run | Apache-2.0 |
-| [Official videographicsitem](#official-videographicsitem) | blocked | not run | Apache-2.0 |
-| [Official videowidget](#official-videowidget) | blocked | not run | Apache-2.0 |
-| [QPainter](#qpainter) | implemented | passed | MIT |
-| [QtExamples charts/audio/main](#qtexamples-chartsaudiomain) | blocked | not run | GPL-3.0-only |
-| [QtExamples multimedia/audiodevices/main](#qtexamples-multimediaaudiodevicesmain) | blocked | not run | GPL-3.0-only |
+| Example                                                                           | Implementation | Native  | Licence      |
+| --------------------------------------------------------------------------------- | -------------- | ------- | ------------ |
+| [Official audiodevices](#official-audiodevices)                                   | blocked        | not run | Apache-2.0   |
+| [Official audiooutput](#official-audiooutput)                                     | blocked        | not run | Apache-2.0   |
+| [Official camera](#official-camera)                                               | blocked        | not run | Apache-2.0   |
+| [Official player](#official-player)                                               | blocked        | not run | Apache-2.0   |
+| [Official videographicsitem](#official-videographicsitem)                         | blocked        | not run | Apache-2.0   |
+| [Official videowidget](#official-videowidget)                                     | blocked        | not run | Apache-2.0   |
+| [QPainter](#qpainter)                                                             | implemented    | passed  | MIT          |
+| [QtExamples charts/audio/main](#qtexamples-chartsaudiomain)                       | blocked        | not run | GPL-3.0-only |
+| [QtExamples multimedia/audiodevices/main](#qtexamples-multimediaaudiodevicesmain) | blocked        | not run | GPL-3.0-only |
 
 ### Official audiodevices
 

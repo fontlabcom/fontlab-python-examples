@@ -40,7 +40,9 @@ class Node:
 
 
 class Contour:
-    def __init__(self, nodes: list[Node], closed: bool = True, isTT: bool = False) -> None:
+    def __init__(
+        self, nodes: list[Node], closed: bool = True, isTT: bool = False
+    ) -> None:
         self._nodes, self.closed, self.isTT = nodes, closed, isTT
 
     def nodes(self) -> list[Node]:
@@ -48,7 +50,9 @@ class Contour:
 
 
 class Shape:
-    def __init__(self, contours: list[Contour] | None = None, component: bool = False) -> None:
+    def __init__(
+        self, contours: list[Contour] | None = None, component: bool = False
+    ) -> None:
         self.contours, self.isComponent = contours or [], component
         self.transform = NS(isIdentity=lambda: True)
 
@@ -57,7 +61,9 @@ class Shape:
 
 
 class Layer:
-    def __init__(self, name: str = "", points: list | None = None, lid: int = 0) -> None:
+    def __init__(
+        self, name: str = "", points: list | None = None, lid: int = 0
+    ) -> None:
         self.name, self.id, self.isNull, self.advanceWidth = name, lid, False, 500.0
         self.shapes = [Shape([Contour([Node(*p) for p in points])])] if points else []
 
@@ -66,10 +72,18 @@ class Layer:
 
 
 def font() -> NS:
-    package = NS(id=1, master="Light", masters=["Light", "Bold"], italicAngle_value=-0.0)
-    glyph = NS(id=3, name="H", package=NS(id=1),
-               layers=[Layer("Light", SQUARE, 11), Layer("Bold", WIDE, 12)])
-    glyph.findLayer = lambda name: next((x for x in glyph.layers if x.name == name), None)
+    package = NS(
+        id=1, master="Light", masters=["Light", "Bold"], italicAngle_value=-0.0
+    )
+    glyph = NS(
+        id=3,
+        name="H",
+        package=NS(id=1),
+        layers=[Layer("Light", SQUARE, 11), Layer("Bold", WIDE, 12)],
+    )
+    glyph.findLayer = lambda name: next(
+        (x for x in glyph.layers if x.name == name), None
+    )
     glyph.addLayer = lambda layer: glyph.layers.append(layer)
     return NS(package=package, glyph=glyph)
 
@@ -107,13 +121,17 @@ def env(monkeypatch: Any) -> NS:
     guards = ModuleType("fly.ap.core.edit_guards")
     guards.disclose = lambda result, disclosure: None
     guards.append_note = lambda text, result: text
-    for name, mod in (("fly.ap.contours.nodes.coordinates", coordinates),
-                      ("fly.ap.core.history.glyphs", history),
-                      ("fly.ap.masters.layers.writer", writer),
-                      ("fly.ap.core.edit_guards", guards)):
+    for name, mod in (
+        ("fly.ap.contours.nodes.coordinates", coordinates),
+        ("fly.ap.core.history.glyphs", history),
+        ("fly.ap.masters.layers.writer", writer),
+        ("fly.ap.core.edit_guards", guards),
+    ):
         install_module(monkeypatch, name, mod)
     fly.root.fl = NS(
-        MainWindow=lambda: "main-window", flLayer=Layer, flShape=Shape,
+        MainWindow=lambda: "main-window",
+        flLayer=Layer,
+        flShape=Shape,
         flNode=lambda point, nodeType: Node(point.x, point.y, nodeType == "on"),
         flContour=lambda nodes, closed: Contour(nodes, closed),
     )
@@ -123,7 +141,18 @@ def env(monkeypatch: Any) -> NS:
 def test_blend_when_valid_then_midpoint_and_refusals(module: dict[str, Any]) -> None:
     blend = module["blend_contours"]
     result = blend([(True, SQUARE)], [(True, WIDE, False)], STEMS, TARGET, SCALES, 0.0)
-    assert result == [(True, [(0.0, 0.0, True), (75.0, 0.0, True), (75.0, 150.0, True), (0.0, 150.0, True)], False)]
+    assert result == [
+        (
+            True,
+            [
+                (0.0, 0.0, True),
+                (75.0, 0.0, True),
+                (75.0, 150.0, True),
+                (0.0, 150.0, True),
+            ],
+            False,
+        )
+    ]
     slanted = blend([(True, SQUARE)], [(True, WIDE)], STEMS, TARGET, SCALES, 10.0)
     assert slanted[0][1][2][0] == pytest.approx(75.0)
     for args, message in (
@@ -140,9 +169,17 @@ def test_blend_when_valid_then_midpoint_and_refusals(module: dict[str, Any]) -> 
         blend([(True, SQUARE)], [(False, WIDE)], STEMS, TARGET, SCALES, 0.0)
 
 
-def test_path_and_svg_when_cubic_quadratic_open_then_exact_or_refused(module: dict[str, Any]) -> None:
+def test_path_and_svg_when_cubic_quadratic_open_then_exact_or_refused(
+    module: dict[str, Any],
+) -> None:
     path = module["path_text"]
-    cubic = [(0, 0, True), (10, 0, False), (20, 10, False), (20, 20, True), (10, 30, False)]
+    cubic = [
+        (0, 0, True),
+        (10, 0, False),
+        (20, 10, False),
+        (20, 20, True),
+        (10, 30, False),
+    ]
     assert path(True, cubic) == "M 0 0 C 10 0 20 10 20 20 Q 10 30 0 0 Z"
     assert path(True, [(0, 0, False), (10, 0, False)], True).startswith("M 5 0 Q 0 0")
     assert path(False, [(0, 0, True), (5, 5, True)]) == "M 0 0 L 5 5"
@@ -150,7 +187,10 @@ def test_path_and_svg_when_cubic_quadratic_open_then_exact_or_refused(module: di
         ((True, [(0, 0, False)]), "on-curve node"),
         ((True, [(float("nan"), 0, True)]), "finite"),
         ((False, [(0, 0, False), (1, 1, True)]), "begin and end"),
-        ((True, [(0, 0, True), (1, 0, False), (2, 0, False), (3, 0, False)]), "More than two"),
+        (
+            (True, [(0, 0, True), (1, 0, False), (2, 0, False), (3, 0, False)]),
+            "More than two",
+        ),
     ):
         with pytest.raises(ValueError, match=message):
             path(*args)
@@ -162,13 +202,19 @@ def test_path_and_svg_when_cubic_quadratic_open_then_exact_or_refused(module: di
         module["svg_text"]("H", [])
 
 
-def test_helpers_when_bad_input_then_refused(module: dict[str, Any], tmp_path: Path) -> None:
+def test_helpers_when_bad_input_then_refused(
+    module: dict[str, Any], tmp_path: Path
+) -> None:
     assert module["numbers"]("1 2.5", 2) == (1.0, 2.5)
     with pytest.raises(ValueError, match="space-separated"):
         module["numbers"]("a b", 2)
     with pytest.raises(ValueError, match="exactly 2"):
         module["numbers"]("1", 2)
-    for name, message in (("a@b", "@ or #"), ("|temp|x", "@ or #"), ("light", "master name")):
+    for name, message in (
+        ("a@b", "@ or #"),
+        ("|temp|x", "@ or #"),
+        ("light", "master name"),
+    ):
         with pytest.raises(ValueError, match=message):
             module["checked_layer_name"](name, ("Light",))
     target = tmp_path / "out.svg"
@@ -179,10 +225,14 @@ def test_helpers_when_bad_input_then_refused(module: dict[str, Any], tmp_path: P
     with pytest.raises(ValueError, match="absolute .svg"):
         module["export_new"]("relative.svg", "<svg/>")
     assert not module["stored_outline_matches"]([], [(True, [], False)])
-    assert not module["stored_outline_matches"]([(True, [], False)], [(False, [], False)])
+    assert not module["stored_outline_matches"](
+        [(True, [], False)], [(False, [], False)]
+    )
 
 
-def test_read_contours_when_component_or_deadline_then_refused(module: dict[str, Any]) -> None:
+def test_read_contours_when_component_or_deadline_then_refused(
+    module: dict[str, Any],
+) -> None:
     layer = Layer("x", SQUARE)
     assert module["read_contours"](layer, float("inf")) == [(True, SQUARE, False)]
     with pytest.raises(TimeoutError):
@@ -192,7 +242,9 @@ def test_read_contours_when_component_or_deadline_then_refused(module: dict[str,
         module["read_contours"](layer, float("inf"))
 
 
-def test_context_and_capture_when_font_state_wrong_then_refused(module: dict[str, Any], env: NS) -> None:
+def test_context_and_capture_when_font_state_wrong_then_refused(
+    module: dict[str, Any], env: NS
+) -> None:
     state = env.state
     assert module["source_options"]() == (["Light", "Bold"], 0.0)
     label, one, two = module["capture_pair"]("Light", "Bold")
@@ -200,16 +252,24 @@ def test_context_and_capture_when_font_state_wrong_then_refused(module: dict[str
     with pytest.raises(ValueError, match="Both named layers"):
         module["capture_pair"]("Light", "Missing")
     state.glyph.package = NS(id=2)
-    for call in (module["current_context"], lambda: module["capture_pair"]("Light", "Bold")):
+    for call in (
+        module["current_context"],
+        lambda: module["capture_pair"]("Light", "Bold"),
+    ):
         with pytest.raises(ValueError, match="glyph in the current font"):
             call()
     env.fly.scripting.current_package = lambda: None
-    for call in (module["current_context"], lambda: module["capture_pair"]("Light", "Bold")):
+    for call in (
+        module["current_context"],
+        lambda: module["capture_pair"]("Light", "Bold"),
+    ):
         with pytest.raises(ValueError, match="Open a font"):
             call()
 
 
-def test_create_layer_when_plan_current_then_one_step_and_stale_refused(module: dict[str, Any], env: NS) -> None:
+def test_create_layer_when_plan_current_then_one_step_and_stale_refused(
+    module: dict[str, Any], env: NS
+) -> None:
     plan = module["prepare_blend"]("Light", "Bold", STEMS, TARGET, SCALES, 0.0)
     assert plan["name"] == "Stem 75x60 (Light)" and plan["advance"] == 500.0
     env.state.refusal = "automatic layer owner"
@@ -260,7 +320,10 @@ def test_panel_when_driven_then_build_create_copy_export_and_close(
     button("Export SVG").clicked.emit()
     assert "partial file" in panel.status_line.text()
     button("Create Layer").clicked.emit()
-    assert "recorded as one Undo step" in panel.status_line.text() and panel.plan_data is None
+    assert (
+        "recorded as one Undo step" in panel.status_line.text()
+        and panel.plan_data is None
+    )
     fields[2].textChanged.emit("1")
     assert panel.content == ""
     fields[2].setText("x")

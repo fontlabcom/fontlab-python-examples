@@ -6,6 +6,7 @@
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 """
+
 from typing import Any
 
 from fontlab_python_lessons.qt_demos import ExampleHandle

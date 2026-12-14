@@ -3,7 +3,6 @@
 # this_file: Scripts/XML/Schema Validation.py
 """Schema Validation. Setup: FontLab 9, Fly App and Lessons; no font needed."""
 
-
 from fontlab_python_lessons import qt_demos as S
 
 
@@ -225,7 +224,7 @@ def build(qt):
 
 def main():
     """Open a retained modeless menu demonstration in FontLab."""
-    return S.launch(build, 'restored_schema-1e5d0f7289e1b36e', 'Schema Validation')
+    return S.launch(build, "restored_schema-1e5d0f7289e1b36e", "Schema Validation")
 
 
 if __name__ == "__main__":

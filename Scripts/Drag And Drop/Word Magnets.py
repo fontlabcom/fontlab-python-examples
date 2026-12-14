@@ -3,6 +3,7 @@
 # this_file: Scripts/Drag And Drop/Word Magnets.py
 
 """Word Magnets: modeless PythonQt demonstration; no font data is changed."""
+
 TITLE = "Drag tiles"
 MAIN = False
 KIND = "magnets"
@@ -405,7 +406,7 @@ def main():
     """Open this example through the retained App dialog owner."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_fridgemagnets-da76600eaea7a121', 'Word Magnets')
+    return launch(build, "restored_fridgemagnets-da76600eaea7a121", "Word Magnets")
 
 
 if __name__ == "__main__":

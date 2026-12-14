@@ -6,6 +6,7 @@ Snapshots hold plain values, never native wrappers. Read selected names in Font
 window order without the false-y CurrentGlyph fallback. Capture the native master
 before any data read. Recheck it before returning or acting on a snapshot.
 """
+
 import math
 from dataclasses import dataclass
 from typing import Any, Literal
@@ -16,6 +17,7 @@ Mode = Literal["names", "metrics", "form"]
 @dataclass(frozen=True)
 class Metric:
     """One measured layer; None is missing data, while zero remains a number."""
+
     name: str
     advance: float | None
     lsb: float | None
@@ -24,6 +26,7 @@ class Metric:
 @dataclass(frozen=True)
 class Snapshot:
     """Bind ordered plain values to one package, master and lesson scope."""
+
     mode: Mode
     package_id: int
     master: str
@@ -89,5 +92,7 @@ def preview(row: Metric, hypothetical: float) -> str:
     if not math.isfinite(hypothetical):
         raise ValueError("Enter a finite preview width.")
     delta = hypothetical - row.advance
-    return (f"{row.name}: actual {row.advance:g}; preview {hypothetical:g}; "
-            f"change {delta:+g} font units. No font edit.")
+    return (
+        f"{row.name}: actual {row.advance:g}; preview {hypothetical:g}; "
+        f"change {delta:+g} font units. No font edit."
+    )

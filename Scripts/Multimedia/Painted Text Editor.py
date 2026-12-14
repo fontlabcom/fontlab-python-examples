@@ -3,6 +3,7 @@
 # See ports/pyqt-examples-LICENSE.md and catalog/ports.json for provenance.
 # this_file: Scripts/Multimedia/Painted Text Editor.py
 """Paint click marks over an editable document; save new UTF-8 files safely."""
+
 from fontlab_python_lessons import qt_demos as S
 
 
@@ -32,7 +33,11 @@ def build(qt):
 
         text = s.keep("text", PaintedEditor(s.window))
         s.keep("holes", holes)
-        s.button("clear_marks", "Clear Click Marks", lambda: (holes.clear(), text.viewport().update()))
+        s.button(
+            "clear_marks",
+            "Clear Click Marks",
+            lambda: (holes.clear(), text.viewport().update()),
+        )
         s.add(text)
         status = s.label("Open a UTF-8 file or type text. Save creates a new file.")
 
@@ -62,7 +67,9 @@ def build(qt):
         def can_close():
             if not text.document().isModified():
                 return True
-            status.setText("Unsaved text: Save As, or use Discard Changes before Close.")
+            status.setText(
+                "Unsaved text: Save As, or use Discard Changes before Close."
+            )
             return False
 
         def choose_file(callback, save=False):
@@ -72,7 +79,9 @@ def build(qt):
         s.h.controls["can_close"] = can_close
         s.button("open", "Open", lambda: choose_file(open_file))
         s.button("save", "Save As", lambda: choose_file(save_file, save=True))
-        s.button("discard", "Discard Changes", lambda: text.document().setModified(False))
+        s.button(
+            "discard", "Discard Changes", lambda: text.document().setModified(False)
+        )
         s.keep("open_file", open_file)
         s.keep("save_file", save_file)
         s.window.setWindowTitle("Text Editor")
@@ -82,27 +91,30 @@ def build(qt):
 def main():
     """Open this retained, parented PythonQt demo."""
     from fontlab_python_lessons.qt_demos import launch
-    return launch(build, 'restored_painted_text_editor_1151b1cb878f192a', 'Painted Text Editor')
+
+    return launch(
+        build, "restored_painted_text_editor_1151b1cb878f192a", "Painted Text Editor"
+    )
 
 
 if __name__ == "__main__":
     main()
 
 # ## MIT License
-# 
+#
 # Upstream authorship attribution: Michael Herrmann. No copyright year or notice
 # appears in the reviewed original files; none is inferred here.
-# 
+#
 # Permission is hereby granted, free of charge, to any person obtaining a copy
 # of this software and associated documentation files (the "Software"), to deal
 # in the Software without restriction, including without limitation the rights
 # to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 # copies of the Software, and to permit persons to whom the Software is
 # furnished to do so, subject to the following conditions:
-# 
+#
 # The above copyright notice and this permission notice shall be included in
 # all copies or substantial portions of the Software.
-# 
+#
 # THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 # IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 # FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE

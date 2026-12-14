@@ -2,6 +2,7 @@
 # Clean-room implementation from clean-room-specs/fbb4e3c7288fed7c.md
 # this_file: Scripts/Network/Fortune Client.py
 """Fortune Client with an owned local peer; no external server or font needed."""
+
 import queue
 import socket
 import threading
@@ -9,12 +10,17 @@ import time
 from fontlab_python_lessons import qt_demos as S
 from fontlab_python_lessons.qt_demos import value
 from fontlab_python_lessons.network_demos import (
-    Session, FORTUNES, fortune_frame, take_frame, attach_peer,
+    Session,
+    FORTUNES,
+    fortune_frame,
+    take_frame,
+    attach_peer,
 )
 
 TITLE = "Loopback fortunes"
 MAIN = False
 MODE = "client"
+
 
 def configure(s):
     import random
@@ -197,6 +203,7 @@ def configure(s):
     s.keep("poll", poll)
     s.keep("cancel", cancel)
 
+
 def build(qt):
     with Session(qt, TITLE, MAIN) as session:
         configure(session)
@@ -204,7 +211,7 @@ def build(qt):
 
 
 def main():
-    return S.launch(build, 'restored_fortuneclient-fbb4e3c7288fed7c', 'Fortune Client')
+    return S.launch(build, "restored_fortuneclient-fbb4e3c7288fed7c", "Fortune Client")
 
 
 if __name__ == "__main__":

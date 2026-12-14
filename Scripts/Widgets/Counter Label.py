@@ -3,6 +3,7 @@
 # this_file: Scripts/Widgets/Counter Label.py
 
 """Show counter label using FontLab PythonQt; no font data is changed."""
+
 from fontlab_python_lessons import qt_demos as S
 
 
@@ -50,7 +51,7 @@ def main():
     """Open a parented, retained modeless example in FontLab."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_counterlabel-1321540b04f33117', 'Counter Label')
+    return launch(build, "restored_counterlabel-1321540b04f33117", "Counter Label")
 
 
 if __name__ == "__main__":

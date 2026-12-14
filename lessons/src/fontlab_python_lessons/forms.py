@@ -5,11 +5,18 @@
 The resource is packaged beside this module. QFile and QUiLoader are always
 released. Do not accept arbitrary form paths or enumerate native widget lists.
 """
+
 from importlib.resources import as_file, files
 from typing import Any
 
-CONTROL_NAMES = ("glyphName", "actualAdvance", "actualLsb", "advanceBox",
-                 "previewButton", "resultLabel")
+CONTROL_NAMES = (
+    "glyphName",
+    "actualAdvance",
+    "actualLsb",
+    "advanceBox",
+    "previewButton",
+    "resultLabel",
+)
 CONTROL_TYPES = ("QComboBox", "QLabel", "QLabel", "QDoubleSpinBox", "QPushButton", "QLabel")
 
 
@@ -30,12 +37,13 @@ def load_form(qt: Any, parent: Any) -> tuple[Any, dict[str, Any]]:
             form = loader.load(source, parent)
             if form is None:
                 raise ValueError("Cannot load glyph metrics form: " + loader.errorString())
-            controls = {name: form.findChild(qt.QtGui.QWidget, name)
-                        for name in CONTROL_NAMES}
+            controls = {name: form.findChild(qt.QtGui.QWidget, name) for name in CONTROL_NAMES}
             if any(value is None for value in controls.values()):
                 raise ValueError("The glyph metrics form lacks required controls.")
-            if any(not controls[name].inherits(class_name)
-                   for name, class_name in zip(CONTROL_NAMES, CONTROL_TYPES, strict=True)):
+            if any(
+                not controls[name].inherits(class_name)
+                for name, class_name in zip(CONTROL_NAMES, CONTROL_TYPES, strict=True)
+            ):
                 raise ValueError("The glyph metrics form has a wrong control type.")
             return form, controls
         except Exception:

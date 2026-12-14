@@ -11,6 +11,7 @@ Install fontlab-python-lessons, fontlab-fly and fontlab-fontlabapp in FontLab's
 Python3.11 environment. The package uses fly.ap for shared native access and
 owned signal/window cleanup. This keeps the lesson focused on list models.
 """
+
 from fontlab_python_lessons import launch
 
 if __name__ == "__main__":

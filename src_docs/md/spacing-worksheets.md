@@ -13,11 +13,11 @@ your intended environment. These scripts never install packages.
 ## Open and edit
 
 1. Select glyphs in a Font window, or glyph-layer occurrences in a Glyph window.
-2. Choose **Labs > Metrics Controls Lab**, then **Spacing worksheets** and
+1. Choose **Labs > Metrics Controls Lab**, then **Spacing worksheets** and
    the regular or frameless profile.
-3. Edit any of the eight table cells. A is an increment in font units. B is
+1. Edit any of the eight table cells. A is an increment in font units. B is
    its repeat count. Each of the four rows computes A × B.
-4. Read the selectable report. Each captured occurrence has its baseline and
+1. Read the selectable report. Each captured occurrence has its baseline and
    four baseline-plus-increment candidates. Repeated glyphs and mixed layers
    remain separate, in captured order.
 
@@ -34,14 +34,14 @@ No custom numeric parser is installed.
 
 ## Keep the distinct original profiles
 
-| Policy | Glyph Spacing Worksheet | Frameless |
-| --- | --- | --- |
-| Original caption | Numeric cell delegate | Spin Box Delegate |
-| Initial cell storage | Strings | Integers |
-| Horizontal labels | Factor A / Factor B | Native numeric labels |
-| Editor frame | Native framed default | False |
-| Initial outer size | 640 × 460 | Native layout sizing |
-| Editor initialization | Retained model, integer conversion | Index's own model |
+| Policy                | Glyph Spacing Worksheet            | Frameless             |
+| --------------------- | ---------------------------------- | --------------------- |
+| Original caption      | Numeric cell delegate              | Spin Box Delegate     |
+| Initial cell storage  | Strings                            | Integers              |
+| Horizontal labels     | Factor A / Factor B                | Native numeric labels |
+| Editor frame          | Native framed default              | False                 |
+| Initial outer size    | 640 × 460                          | Native layout sizing  |
+| Editor initialization | Retained model, integer conversion | Index's own model     |
 
 Committing a part2 cell changes that cell to an integer. Reset restores its
 original string type. The frameless profile keeps integers throughout.

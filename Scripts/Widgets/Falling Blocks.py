@@ -3,6 +3,7 @@
 # this_file: Scripts/Widgets/Falling Blocks.py
 
 """Show falling blocks using FontLab PythonQt; no font data is changed."""
+
 from fontlab_python_lessons import qt_demos as S
 
 import random
@@ -198,7 +199,7 @@ def main():
     """Open a parented, retained modeless example in FontLab."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_tetrix-e63bffc17abf2fde', 'Falling Blocks')
+    return launch(build, "restored_tetrix-e63bffc17abf2fde", "Falling Blocks")
 
 
 if __name__ == "__main__":

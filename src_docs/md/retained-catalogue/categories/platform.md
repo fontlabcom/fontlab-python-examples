@@ -6,29 +6,31 @@ this_file: src_docs/md/retained-catalogue/categories/platform.md
 
 !!! note "Retained catalogue"
 
-    This page comes from the retained catalogue. Its launch instructions and native
-    results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
-    launcher. The documentation build does not rerun these examples.
+```
+This page comes from the retained catalogue. Its launch instructions and native
+results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
+launcher. The documentation build does not rerun these examples.
+```
 
 15 records: 2 implemented, 13 blocked.
 
-| Example | Implementation | Native | Licence |
-| --- | --- | --- | --- |
-| [Official car](#official-car) | blocked | not run | Apache-2.0 |
-| [Official chat](#official-chat) | blocked | not run | Apache-2.0 |
-| [Official controller](#official-controller) | blocked | not run | Apache-2.0 |
-| [Official listnames](#official-listnames) | blocked | not run | Apache-2.0 |
-| [Official ping](#official-ping) | blocked | not run | Apache-2.0 |
-| [Official pong](#official-pong) | blocked | not run | Apache-2.0 |
-| [Official qtdemo](#official-qtdemo) | blocked | not run | Apache-2.0 |
-| [Official settingseditor](#official-settingseditor) | implemented | passed | Apache-2.0 |
-| [Official standarddialogs](#official-standarddialogs) | implemented | passed | Apache-2.0 |
-| [Official webbrowser](#official-webbrowser) | blocked | not run | Apache-2.0 |
-| [QtExamples dbus/pingpong/ping](#qtexamples-dbuspingpongping) | blocked | not run | GPL-3.0-only |
-| [QtExamples dbus/pingpong/pong](#qtexamples-dbuspingpongpong) | blocked | not run | GPL-3.0-only |
-| [QtExamples positioning/logfilepositionsource/main](#qtexamples-positioninglogfilepositionsourcemain) | blocked | not run | GPL-3.0-only |
-| [QtExamples serialport/cenumerator/main](#qtexamples-serialportcenumeratormain) | blocked | not run | GPL-3.0-only |
-| [QtExamples serialport/enumerator/main](#qtexamples-serialportenumeratormain) | blocked | not run | GPL-3.0-only |
+| Example                                                                                               | Implementation | Native  | Licence      |
+| ----------------------------------------------------------------------------------------------------- | -------------- | ------- | ------------ |
+| [Official car](#official-car)                                                                         | blocked        | not run | Apache-2.0   |
+| [Official chat](#official-chat)                                                                       | blocked        | not run | Apache-2.0   |
+| [Official controller](#official-controller)                                                           | blocked        | not run | Apache-2.0   |
+| [Official listnames](#official-listnames)                                                             | blocked        | not run | Apache-2.0   |
+| [Official ping](#official-ping)                                                                       | blocked        | not run | Apache-2.0   |
+| [Official pong](#official-pong)                                                                       | blocked        | not run | Apache-2.0   |
+| [Official qtdemo](#official-qtdemo)                                                                   | blocked        | not run | Apache-2.0   |
+| [Official settingseditor](#official-settingseditor)                                                   | implemented    | passed  | Apache-2.0   |
+| [Official standarddialogs](#official-standarddialogs)                                                 | implemented    | passed  | Apache-2.0   |
+| [Official webbrowser](#official-webbrowser)                                                           | blocked        | not run | Apache-2.0   |
+| [QtExamples dbus/pingpong/ping](#qtexamples-dbuspingpongping)                                         | blocked        | not run | GPL-3.0-only |
+| [QtExamples dbus/pingpong/pong](#qtexamples-dbuspingpongpong)                                         | blocked        | not run | GPL-3.0-only |
+| [QtExamples positioning/logfilepositionsource/main](#qtexamples-positioninglogfilepositionsourcemain) | blocked        | not run | GPL-3.0-only |
+| [QtExamples serialport/cenumerator/main](#qtexamples-serialportcenumeratormain)                       | blocked        | not run | GPL-3.0-only |
+| [QtExamples serialport/enumerator/main](#qtexamples-serialportenumeratormain)                         | blocked        | not run | GPL-3.0-only |
 
 ### Official car
 

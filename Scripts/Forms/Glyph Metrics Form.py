@@ -12,6 +12,7 @@ Install fontlab-python-lessons and its fly/App dependencies in FontLab's
 Python3.11 environment. The packaged .ui stays outside the Scripts menu. Its
 known controls, file handles, signal callbacks and window have explicit owners.
 """
+
 from fontlab_python_lessons import launch
 
 if __name__ == "__main__":

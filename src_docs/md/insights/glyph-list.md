@@ -1,9 +1,9 @@
 ---
 this_file: src_docs/md/insights/glyph-list.md
 tags:
-- PythonQt
+  - PythonQt
 categories:
-- Examples
+  - Examples
 ---
 
 # Glyph name list

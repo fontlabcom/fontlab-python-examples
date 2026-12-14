@@ -1,9 +1,9 @@
 ---
 this_file: src_docs/md/insights/compiled-slot-exposure.md
 tags:
-- PythonQt
+  - PythonQt
 categories:
-- Examples
+  - Examples
 ---
 
 # Compiled wrapper and slot exposure

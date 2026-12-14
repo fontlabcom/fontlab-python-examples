@@ -1,9 +1,9 @@
 ---
 this_file: src_docs/md/insights/owned-repl.md
 tags:
-- PythonQt
+  - PythonQt
 categories:
-- Examples
+  - Examples
 ---
 
 # Owned sample-data console

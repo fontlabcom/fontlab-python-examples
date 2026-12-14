@@ -2,6 +2,7 @@
 # Clean-room implementation from clean-room-specs/94ab271d023d1ca3.md
 # this_file: Scripts/Tutorials/Address Collection Stage 5.py
 """Address Collection Stage 5 in a retained modeless FontLab panel. Setup: Lessons and Fly App."""
+
 TITLE = "Address collection — stage 5"
 MAIN = False
 STAGE = 5
@@ -376,7 +377,9 @@ def main():
     """Open through current App ownership without starting an event loop."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_part5-94ab271d023d1ca3', 'Address Collection Stage 5')
+    return launch(
+        build, "restored_part5-94ab271d023d1ca3", "Address Collection Stage 5"
+    )
 
 
 if __name__ == "__main__":

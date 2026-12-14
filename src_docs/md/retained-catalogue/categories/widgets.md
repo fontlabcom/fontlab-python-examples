@@ -6,35 +6,37 @@ this_file: src_docs/md/retained-catalogue/categories/widgets.md
 
 !!! note "Retained catalogue"
 
-    This page comes from the retained catalogue. Its launch instructions and native
-    results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
-    launcher. The documentation build does not rerun these examples.
+```
+This page comes from the retained catalogue. Its launch instructions and native
+results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
+launcher. The documentation build does not rerun these examples.
+```
 
 21 records: 20 implemented, 1 blocked.
 
-| Example | Implementation | Native | Licence |
-| --- | --- | --- | --- |
-| [Official calculator](#official-calculator) | implemented | passed | Apache-2.0 |
-| [Official calendarwidget](#official-calendarwidget) | implemented | passed | Apache-2.0 |
-| [Official digitalclock](#official-digitalclock) | implemented | passed | Apache-2.0 |
-| [Official groupbox](#official-groupbox) | implemented | passed | Apache-2.0 |
-| [Official icons](#official-icons) | implemented | passed | Apache-2.0 |
-| [Official lineedits](#official-lineedits) | implemented | passed | Apache-2.0 |
-| [Official movie](#official-movie) | implemented | passed | Apache-2.0 |
-| [Official sliders](#official-sliders) | implemented | passed | Apache-2.0 |
-| [Official spinboxes](#official-spinboxes) | implemented | passed | Apache-2.0 |
-| [Official styles](#official-styles) | implemented | passed | Apache-2.0 |
-| [Official windowflags](#official-windowflags) | implemented | passed | Apache-2.0 |
-| [PyQt Widgets](#pyqt-widgets) | implemented | passed | BSD-3-Clause |
-| [PyQt6 exe](#pyqt6-exe) | blocked | not run | MIT |
-| [QAbstractTableModel](#qabstracttablemodel) | implemented | passed | MIT |
-| [QLabel](#qlabel) | implemented | passed | MIT |
-| [QListView](#qlistview) | implemented | passed | MIT |
-| [Qt dark theme](#qt-dark-theme) | implemented | passed | MIT |
-| [Qt Text Editor](#qt-text-editor) | implemented | passed | MIT |
-| [QTreeView](#qtreeview) | implemented | passed | MIT |
-| [QVBoxLayout](#qvboxlayout) | implemented | passed | MIT |
-| [Signals and Slots](#signals-and-slots) | implemented | passed | MIT |
+| Example                                             | Implementation | Native  | Licence      |
+| --------------------------------------------------- | -------------- | ------- | ------------ |
+| [Official calculator](#official-calculator)         | implemented    | passed  | Apache-2.0   |
+| [Official calendarwidget](#official-calendarwidget) | implemented    | passed  | Apache-2.0   |
+| [Official digitalclock](#official-digitalclock)     | implemented    | passed  | Apache-2.0   |
+| [Official groupbox](#official-groupbox)             | implemented    | passed  | Apache-2.0   |
+| [Official icons](#official-icons)                   | implemented    | passed  | Apache-2.0   |
+| [Official lineedits](#official-lineedits)           | implemented    | passed  | Apache-2.0   |
+| [Official movie](#official-movie)                   | implemented    | passed  | Apache-2.0   |
+| [Official sliders](#official-sliders)               | implemented    | passed  | Apache-2.0   |
+| [Official spinboxes](#official-spinboxes)           | implemented    | passed  | Apache-2.0   |
+| [Official styles](#official-styles)                 | implemented    | passed  | Apache-2.0   |
+| [Official windowflags](#official-windowflags)       | implemented    | passed  | Apache-2.0   |
+| [PyQt Widgets](#pyqt-widgets)                       | implemented    | passed  | BSD-3-Clause |
+| [PyQt6 exe](#pyqt6-exe)                             | blocked        | not run | MIT          |
+| [QAbstractTableModel](#qabstracttablemodel)         | implemented    | passed  | MIT          |
+| [QLabel](#qlabel)                                   | implemented    | passed  | MIT          |
+| [QListView](#qlistview)                             | implemented    | passed  | MIT          |
+| [Qt dark theme](#qt-dark-theme)                     | implemented    | passed  | MIT          |
+| [Qt Text Editor](#qt-text-editor)                   | implemented    | passed  | MIT          |
+| [QTreeView](#qtreeview)                             | implemented    | passed  | MIT          |
+| [QVBoxLayout](#qvboxlayout)                         | implemented    | passed  | MIT          |
+| [Signals and Slots](#signals-and-slots)             | implemented    | passed  | MIT          |
 
 ### Official calculator
 

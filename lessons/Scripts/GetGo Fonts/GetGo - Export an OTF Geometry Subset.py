@@ -23,7 +23,7 @@ def main() -> Any:
     """Launch this installed lesson once and retain its report window."""
     from fontlab_python_lessons.getgo import launch
 
-    return launch('export_otf')
+    return launch("export_otf")
 
 
 if __name__ == "__main__":

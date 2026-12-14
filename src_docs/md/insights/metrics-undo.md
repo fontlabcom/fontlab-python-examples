@@ -1,9 +1,9 @@
 ---
 this_file: src_docs/md/insights/metrics-undo.md
 tags:
-- PythonQt
+  - PythonQt
 categories:
-- Examples
+  - Examples
 ---
 
 # Undo sample glyph metrics

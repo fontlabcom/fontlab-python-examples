@@ -3,6 +3,7 @@
 # this_file: Scripts/Widgets/Rich Text Component.py
 
 """Show rich text component using FontLab PythonQt; no font data is changed."""
+
 from fontlab_python_lessons import qt_demos as S
 
 
@@ -35,7 +36,7 @@ def main():
     """Open a parented, retained modeless example in FontLab."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_pydemo-bcfa5de0140286d5', 'Rich Text Component')
+    return launch(build, "restored_pydemo-bcfa5de0140286d5", "Rich Text Component")
 
 
 if __name__ == "__main__":

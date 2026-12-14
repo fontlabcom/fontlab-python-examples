@@ -3,6 +3,7 @@
 # this_file: Scripts/Widgets/Digital Clock.py
 
 """Show digital clock using FontLab PythonQt; no font data is changed."""
+
 from fontlab_python_lessons import qt_demos as S
 
 from datetime import datetime
@@ -35,7 +36,7 @@ def main():
     """Open a parented, retained modeless example in FontLab."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_digitalclock-3040b9f6b267a196', 'Digital Clock')
+    return launch(build, "restored_digitalclock-3040b9f6b267a196", "Digital Clock")
 
 
 if __name__ == "__main__":

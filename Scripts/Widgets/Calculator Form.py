@@ -3,6 +3,7 @@
 # this_file: Scripts/Widgets/Calculator Form.py
 
 """Show calculator form using FontLab PythonQt; no font data is changed."""
+
 from fontlab_python_lessons import qt_demos as S
 
 
@@ -30,7 +31,7 @@ def main():
     """Open a parented, retained modeless example in FontLab."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_calculatorform-27bf65f8b059fd96', 'Calculator Form')
+    return launch(build, "restored_calculatorform-27bf65f8b059fd96", "Calculator Form")
 
 
 if __name__ == "__main__":

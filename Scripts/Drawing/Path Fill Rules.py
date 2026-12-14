@@ -8,13 +8,15 @@ No font is required or changed. This is a Qt drawing demonstration.
 
 from typing import Any
 
-TITLE = 'Path Fill Rules'
-KEY = 'drawing_path_fill_rules'
+TITLE = "Path Fill Rules"
+KEY = "drawing_path_fill_rules"
 
 
 def draw(p: Any, core: Any, gui: Any) -> None:
     """Paint the demonstration in a fixed 500 by 350 logical canvas."""
-    for index, (rule, label) in enumerate(((core.Qt.OddEvenFill, "Odd-even"), (core.Qt.WindingFill, "Winding"))):
+    for index, (rule, label) in enumerate(
+        ((core.Qt.OddEvenFill, "Odd-even"), (core.Qt.WindingFill, "Winding"))
+    ):
         path = gui.QPainterPath()
         path.addEllipse(core.QRectF(30.0 + index * 250.0, 55.0, 190.0, 190.0))
         path.addEllipse(core.QRectF(75.0 + index * 250.0, 100.0, 100.0, 100.0))
@@ -25,6 +27,7 @@ def draw(p: Any, core: Any, gui: Any) -> None:
 
 def panel_type(core: Any, gui: Any) -> type:
     """Bind the example to the host Qt without creating an application."""
+
     class Canvas(gui.QWidget):
         def __init__(self, parent: Any) -> None:
             gui.QWidget.__init__(self, parent, core.Qt.Window)
@@ -36,7 +39,9 @@ def panel_type(core: Any, gui: Any) -> type:
         def paintEvent(self, event: Any) -> None:
             painter = gui.QPainter(self)
             try:
-                painter.fillRect(core.QRectF(0.0, 0.0, 500.0, 350.0), gui.QColor("white"))
+                painter.fillRect(
+                    core.QRectF(0.0, 0.0, 500.0, 350.0), gui.QColor("white")
+                )
                 painter.setRenderHint(gui.QPainter.Antialiasing, True)
                 painter.setPen(gui.QColor("#283747"))
                 draw(painter, core, gui)

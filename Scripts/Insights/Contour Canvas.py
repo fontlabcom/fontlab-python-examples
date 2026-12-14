@@ -6,6 +6,7 @@
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 """
+
 from typing import Any
 
 from fontlab_python_lessons.qt_demos import ExampleHandle
@@ -21,7 +22,9 @@ def build(qt: Any) -> ExampleHandle:
         path.cubicTo(60.0, 25.0, 230.0, 25.0, 230.0, 90.0)
         path.lineTo(230.0, 210.0)
         path.closeSubpath()
-        session.state.update(paint_count=0, path_elements=path.elementCount(), synthetic=True)
+        session.state.update(
+            paint_count=0, path_elements=path.elementCount(), synthetic=True
+        )
 
         def paint(painter, width, height):
             painter.drawPath(path)

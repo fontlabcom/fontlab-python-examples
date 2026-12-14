@@ -1,9 +1,9 @@
 ---
 this_file: src_docs/md/insights/contour-canvas.md
 tags:
-- PythonQt
+  - PythonQt
 categories:
-- Examples
+  - Examples
 ---
 
 # Contour canvas

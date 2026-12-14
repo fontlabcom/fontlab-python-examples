@@ -3,6 +3,7 @@
 # this_file: Scripts/Widgets/Animated Checker Player.py
 
 """Show animated checker player using FontLab PythonQt; no font data is changed."""
+
 from fontlab_python_lessons import qt_demos as S
 
 import struct
@@ -117,7 +118,7 @@ def main():
     """Open a parented, retained modeless example in FontLab."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_movie-a3b3cbe51c1506c6', 'Animated Checker Player')
+    return launch(build, "restored_movie-a3b3cbe51c1506c6", "Animated Checker Player")
 
 
 if __name__ == "__main__":

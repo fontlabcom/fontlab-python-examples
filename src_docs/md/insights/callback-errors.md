@@ -1,9 +1,9 @@
 ---
 this_file: src_docs/md/insights/callback-errors.md
 tags:
-- PythonQt
+  - PythonQt
 categories:
-- Examples
+  - Examples
 ---
 
 # Advance input errors

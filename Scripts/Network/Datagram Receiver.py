@@ -2,6 +2,7 @@
 # Clean-room implementation from clean-room-specs/0bba8a80541ab04f.md
 # this_file: Scripts/Network/Datagram Receiver.py
 """Datagram Receiver with an owned local peer; no external server or font needed."""
+
 import socket
 from fontlab_python_lessons import qt_demos as S
 from fontlab_python_lessons.network_demos import (
@@ -11,6 +12,7 @@ from fontlab_python_lessons.network_demos import (
 TITLE = "Local datagrams"
 MAIN = False
 MODE = "receiver"
+
 
 def configure(s):
     gui, core = s.gui, s.core
@@ -68,6 +70,7 @@ def configure(s):
     s.keep("sample_send", sample_send)
     s.keep("poll", poll)
 
+
 def build(qt):
     with Session(qt, TITLE, MAIN) as session:
         configure(session)
@@ -75,7 +78,9 @@ def build(qt):
 
 
 def main():
-    return S.launch(build, 'restored_broadcastreceiver-0bba8a80541ab04f', 'Datagram Receiver')
+    return S.launch(
+        build, "restored_broadcastreceiver-0bba8a80541ab04f", "Datagram Receiver"
+    )
 
 
 if __name__ == "__main__":

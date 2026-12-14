@@ -1,9 +1,9 @@
 ---
 this_file: src_docs/md/collections.md
 tags:
-- Python
+  - Python
 categories:
-- Guides
+  - Guides
 ---
 
 # Choose an example collection

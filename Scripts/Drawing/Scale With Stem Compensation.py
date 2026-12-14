@@ -81,7 +81,9 @@ def checked_name(name: str) -> str:
         or name.casefold().startswith(("mask", "img.", "bw."))
         or any(ord(c) < 32 or c in "\u00a0\u2028\u2029" for c in name)
     ):
-        raise ValueError("Use a nonempty layer name without @, #, |temp| or reserved mask/img./bw. prefixes.")
+        raise ValueError(
+            "Use a nonempty layer name without @, #, |temp| or reserved mask/img./bw. prefixes."
+        )
     return name
 
 
@@ -332,7 +334,12 @@ def apply_plan(plan: dict[str, Any], confirmed: bool) -> dict[str, Any]:
         prepared.append((row, glyph, layer, float(layer.advanceWidth)))
         owners[row["name"]] = glyph
     if not prepared:
-        return {"pending_updates": (), "pending_note": "", "changed": 0, "kept": len(rows)}
+        return {
+            "pending_updates": (),
+            "pending_note": "",
+            "changed": 0,
+            "kept": len(rows),
+        }
     made, failures = [], []
 
     def mutate() -> list[Any]:
@@ -385,7 +392,12 @@ def apply_plan(plan: dict[str, Any], confirmed: bool) -> dict[str, Any]:
         raise RuntimeError(
             "Native changes may remain; use Edit > Undo. " + "; ".join(done.mismatches)
         )
-    return {"pending_note": done.pending_note, "pending_updates": done.pending_updates, "changed": len(prepared), "kept": sum(bool(r["note"]) for r in rows)}
+    return {
+        "pending_note": done.pending_note,
+        "pending_updates": done.pending_updates,
+        "changed": len(prepared),
+        "kept": sum(bool(r["note"]) for r in rows),
+    }
 
 
 def panel_type() -> type:
@@ -542,7 +554,11 @@ def panel_type() -> type:
                 result = apply_plan(self.plan_data, bool(self.confirm_box.isChecked()))
                 self.status.setText(
                     f"Created {result['changed']} layers; kept {result['kept']}. One Undo step."
-                    + (" · " + result["pending_note"] if result.get("pending_note") else "")
+                    + (
+                        " · " + result["pending_note"]
+                        if result.get("pending_note")
+                        else ""
+                    )
                 )
             finally:
                 self.plan_data = None

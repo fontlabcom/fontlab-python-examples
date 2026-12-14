@@ -6,9 +6,11 @@ this_file: src_docs/md/retained-catalogue/recipes/anchors_from_bounds.md
 
 !!! note "Retained catalogue"
 
-    This page comes from the retained catalogue. Its launch instructions and native
-    results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
-    launcher. The documentation build does not rerun these examples.
+```
+This page comes from the retained catalogue. Its launch instructions and native
+results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
+launcher. The documentation build does not rerun these examples.
+```
 
 **Purpose.** Prepare base glyphs for mark attachment: "top" goes above the horizontal
 centre of the outline bounds (`offset` units above the highest point), "bottom" on

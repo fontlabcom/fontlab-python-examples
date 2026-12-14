@@ -8,8 +8,8 @@ No font is required or changed. This is a Qt drawing demonstration.
 
 from typing import Any
 
-TITLE = 'Antialiasing Comparison'
-KEY = 'drawing_antialiasing_comparison'
+TITLE = "Antialiasing Comparison"
+KEY = "drawing_antialiasing_comparison"
 
 
 def draw(p: Any, core: Any, gui: Any) -> None:
@@ -22,12 +22,16 @@ def draw(p: Any, core: Any, gui: Any) -> None:
         for offset in range(0, 90, 9):
             p.drawEllipse(core.QRectF(float(offset), float(offset), 100.0, 100.0))
         p.drawLine(core.QPointF(0.0, 190.0), core.QPointF(180.0, 10.0))
-        p.drawText(core.QPointF(0.0, 230.0), "Antialiasing on" if enabled else "Antialiasing off")
+        p.drawText(
+            core.QPointF(0.0, 230.0),
+            "Antialiasing on" if enabled else "Antialiasing off",
+        )
         p.restore()
 
 
 def panel_type(core: Any, gui: Any) -> type:
     """Bind the example to the host Qt without creating an application."""
+
     class Canvas(gui.QWidget):
         def __init__(self, parent: Any) -> None:
             gui.QWidget.__init__(self, parent, core.Qt.Window)
@@ -39,7 +43,9 @@ def panel_type(core: Any, gui: Any) -> type:
         def paintEvent(self, event: Any) -> None:
             painter = gui.QPainter(self)
             try:
-                painter.fillRect(core.QRectF(0.0, 0.0, 500.0, 350.0), gui.QColor("white"))
+                painter.fillRect(
+                    core.QRectF(0.0, 0.0, 500.0, 350.0), gui.QColor("white")
+                )
                 painter.setRenderHint(gui.QPainter.Antialiasing, True)
                 painter.setPen(gui.QColor("#283747"))
                 draw(painter, core, gui)

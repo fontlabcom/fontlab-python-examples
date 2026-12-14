@@ -20,9 +20,7 @@ def build(qt):
         unplaced = list(range(25))
         rng.shuffle(unplaced)
         board = [None] * 25
-        picture = [
-            g.QImage(250, 250, g.QImage.Format_ARGB32)
-        ]
+        picture = [g.QImage(250, 250, g.QImage.Format_ARGB32)]
         painter = g.QPainter(picture[0])
         try:
             for number in range(25):
@@ -230,7 +228,7 @@ def main():
     """Open this example through the retained App dialog owner."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_puzzle-878fe9f714df3b5e', 'Tile Puzzle')
+    return launch(build, "restored_puzzle-878fe9f714df3b5e", "Tile Puzzle")
 
 
 if __name__ == "__main__":

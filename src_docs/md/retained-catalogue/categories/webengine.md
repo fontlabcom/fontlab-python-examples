@@ -6,32 +6,34 @@ this_file: src_docs/md/retained-catalogue/categories/webengine.md
 
 !!! note "Retained catalogue"
 
-    This page comes from the retained catalogue. Its launch instructions and native
-    results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
-    launcher. The documentation build does not rerun these examples.
+```
+This page comes from the retained catalogue. Its launch instructions and native
+results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
+launcher. The documentation build does not rerun these examples.
+```
 
 18 records: 0 implemented, 18 blocked.
 
-| Example | Implementation | Native | Licence |
-| --- | --- | --- | --- |
-| [QtExamples webengine/customdialogs/main](#qtexamples-webenginecustomdialogsmain) | blocked | not run | GPL-3.0-only |
-| [QtExamples webengine/lifecycle/main](#qtexamples-webenginelifecyclemain) | blocked | not run | GPL-3.0-only |
-| [QtExamples webengine/minimal/main](#qtexamples-webengineminimalmain) | blocked | not run | GPL-3.0-only |
-| [QtExamples webengine/recipebrowser/main](#qtexamples-webenginerecipebrowsermain) | blocked | not run | GPL-3.0-only |
-| [QtExamples webenginewidgets/contentmanipulation/main](#qtexamples-webenginewidgetscontentmanipulationmain) | blocked | not run | GPL-3.0-only |
-| [QtExamples webenginewidgets/cookiebrowser/cookiedialog_ui](#qtexamples-webenginewidgetscookiebrowsercookiedialog_ui) | blocked | not run | GPL-3.0-only |
-| [QtExamples webenginewidgets/cookiebrowser/cookiewidget_ui](#qtexamples-webenginewidgetscookiebrowsercookiewidget_ui) | blocked | not run | GPL-3.0-only |
-| [QtExamples webenginewidgets/cookiebrowser/main](#qtexamples-webenginewidgetscookiebrowsermain) | blocked | not run | GPL-3.0-only |
-| [QtExamples webenginewidgets/cookiebrowser/mainwindow_ui](#qtexamples-webenginewidgetscookiebrowsermainwindow_ui) | blocked | not run | GPL-3.0-only |
-| [QtExamples webenginewidgets/html2pdf/main](#qtexamples-webenginewidgetshtml2pdfmain) | blocked | not run | GPL-3.0-only |
-| [QtExamples webenginewidgets/maps/main](#qtexamples-webenginewidgetsmapsmain) | blocked | not run | GPL-3.0-only |
-| [QtExamples webenginewidgets/markdowneditor/main](#qtexamples-webenginewidgetsmarkdowneditormain) | blocked | not run | GPL-3.0-only |
-| [QtExamples webenginewidgets/markdowneditor/mainwindow_ui](#qtexamples-webenginewidgetsmarkdowneditormainwindow_ui) | blocked | not run | GPL-3.0-only |
-| [QtExamples webenginewidgets/minimal/main](#qtexamples-webenginewidgetsminimalmain) | blocked | not run | GPL-3.0-only |
-| [QtExamples webenginewidgets/notifications/main](#qtexamples-webenginewidgetsnotificationsmain) | blocked | not run | GPL-3.0-only |
-| [QtExamples webenginewidgets/printme/main](#qtexamples-webenginewidgetsprintmemain) | blocked | not run | GPL-3.0-only |
-| [QtExamples webenginewidgets/spellchecker/main](#qtexamples-webenginewidgetsspellcheckermain) | blocked | not run | GPL-3.0-only |
-| [QtExamples webenginewidgets/webui/main](#qtexamples-webenginewidgetswebuimain) | blocked | not run | GPL-3.0-only |
+| Example                                                                                                               | Implementation | Native  | Licence      |
+| --------------------------------------------------------------------------------------------------------------------- | -------------- | ------- | ------------ |
+| [QtExamples webengine/customdialogs/main](#qtexamples-webenginecustomdialogsmain)                                     | blocked        | not run | GPL-3.0-only |
+| [QtExamples webengine/lifecycle/main](#qtexamples-webenginelifecyclemain)                                             | blocked        | not run | GPL-3.0-only |
+| [QtExamples webengine/minimal/main](#qtexamples-webengineminimalmain)                                                 | blocked        | not run | GPL-3.0-only |
+| [QtExamples webengine/recipebrowser/main](#qtexamples-webenginerecipebrowsermain)                                     | blocked        | not run | GPL-3.0-only |
+| [QtExamples webenginewidgets/contentmanipulation/main](#qtexamples-webenginewidgetscontentmanipulationmain)           | blocked        | not run | GPL-3.0-only |
+| [QtExamples webenginewidgets/cookiebrowser/cookiedialog_ui](#qtexamples-webenginewidgetscookiebrowsercookiedialog_ui) | blocked        | not run | GPL-3.0-only |
+| [QtExamples webenginewidgets/cookiebrowser/cookiewidget_ui](#qtexamples-webenginewidgetscookiebrowsercookiewidget_ui) | blocked        | not run | GPL-3.0-only |
+| [QtExamples webenginewidgets/cookiebrowser/main](#qtexamples-webenginewidgetscookiebrowsermain)                       | blocked        | not run | GPL-3.0-only |
+| [QtExamples webenginewidgets/cookiebrowser/mainwindow_ui](#qtexamples-webenginewidgetscookiebrowsermainwindow_ui)     | blocked        | not run | GPL-3.0-only |
+| [QtExamples webenginewidgets/html2pdf/main](#qtexamples-webenginewidgetshtml2pdfmain)                                 | blocked        | not run | GPL-3.0-only |
+| [QtExamples webenginewidgets/maps/main](#qtexamples-webenginewidgetsmapsmain)                                         | blocked        | not run | GPL-3.0-only |
+| [QtExamples webenginewidgets/markdowneditor/main](#qtexamples-webenginewidgetsmarkdowneditormain)                     | blocked        | not run | GPL-3.0-only |
+| [QtExamples webenginewidgets/markdowneditor/mainwindow_ui](#qtexamples-webenginewidgetsmarkdowneditormainwindow_ui)   | blocked        | not run | GPL-3.0-only |
+| [QtExamples webenginewidgets/minimal/main](#qtexamples-webenginewidgetsminimalmain)                                   | blocked        | not run | GPL-3.0-only |
+| [QtExamples webenginewidgets/notifications/main](#qtexamples-webenginewidgetsnotificationsmain)                       | blocked        | not run | GPL-3.0-only |
+| [QtExamples webenginewidgets/printme/main](#qtexamples-webenginewidgetsprintmemain)                                   | blocked        | not run | GPL-3.0-only |
+| [QtExamples webenginewidgets/spellchecker/main](#qtexamples-webenginewidgetsspellcheckermain)                         | blocked        | not run | GPL-3.0-only |
+| [QtExamples webenginewidgets/webui/main](#qtexamples-webenginewidgetswebuimain)                                       | blocked        | not run | GPL-3.0-only |
 
 ### QtExamples webengine/customdialogs/main
 

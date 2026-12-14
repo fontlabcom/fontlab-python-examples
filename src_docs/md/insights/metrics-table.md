@@ -1,9 +1,9 @@
 ---
 this_file: src_docs/md/insights/metrics-table.md
 tags:
-- PythonQt
+  - PythonQt
 categories:
-- Examples
+  - Examples
 ---
 
 # Sample glyph metrics

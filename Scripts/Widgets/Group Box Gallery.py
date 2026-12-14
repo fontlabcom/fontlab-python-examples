@@ -3,6 +3,7 @@
 # this_file: Scripts/Widgets/Group Box Gallery.py
 
 """Show group box gallery using FontLab PythonQt; no font data is changed."""
+
 from fontlab_python_lessons import qt_demos as S
 
 
@@ -53,7 +54,7 @@ def main():
     """Open a parented, retained modeless example in FontLab."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_groupbox-f702b62aa47629ad', 'Group Box Gallery')
+    return launch(build, "restored_groupbox-f702b62aa47629ad", "Group Box Gallery")
 
 
 if __name__ == "__main__":

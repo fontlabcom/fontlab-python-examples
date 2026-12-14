@@ -2,14 +2,21 @@
 # Clean-room implementation from clean-room-specs/409f3d46a9555f23.md
 # this_file: Scripts/Network/Local HTTP Download.py
 """Local HTTP Download with an owned local peer; no external server or font needed."""
+
 from fontlab_python_lessons import qt_demos as S
 from fontlab_python_lessons.qt_demos import value
 from fontlab_python_lessons.network_demos import (
-    Session, http_peer, local_url, network_manager, request_for, retire_reply,
+    Session,
+    http_peer,
+    local_url,
+    network_manager,
+    request_for,
+    retire_reply,
 )
 
 TITLE = "Owned sample download"
 MAIN = False
+
 
 def configure(s):
     peer = http_peer(s)
@@ -133,6 +140,7 @@ def configure(s):
     s.keep("download", download)
     s.keep("cancel", cancel)
 
+
 def build(qt):
     with Session(qt, TITLE, MAIN) as session:
         configure(session)
@@ -140,7 +148,7 @@ def build(qt):
 
 
 def main():
-    return S.launch(build, 'restored_http-409f3d46a9555f23', 'Local HTTP Download')
+    return S.launch(build, "restored_http-409f3d46a9555f23", "Local HTTP Download")
 
 
 if __name__ == "__main__":

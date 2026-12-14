@@ -6,9 +6,11 @@ this_file: src_docs/md/retained-catalogue/recipes/glyphs_tabular_figures.md
 
 !!! note "Retained catalogue"
 
-    This page comes from the retained catalogue. Its launch instructions and native
-    results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
-    launcher. The documentation build does not rerun these examples.
+```
+This page comes from the retained catalogue. Its launch instructions and native
+results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
+launcher. The documentation build does not rerun these examples.
+```
 
 **Purpose.** Give figures one shared advance width and centre each outline in it.
 `tabular_figures.py` is written as an ordinary Glyphs 3 script (in Glyphs it would work

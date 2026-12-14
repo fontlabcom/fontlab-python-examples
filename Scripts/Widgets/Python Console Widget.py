@@ -3,6 +3,7 @@
 # this_file: Scripts/Widgets/Python Console Widget.py
 
 """Show python console widget using FontLab PythonQt; no font data is changed."""
+
 from fontlab_python_lessons import qt_demos as S
 
 
@@ -48,7 +49,9 @@ def main():
     """Open a parented, retained modeless example in FontLab."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_pythonconsolewidget-5125860585e98b3a', 'Python Console Widget')
+    return launch(
+        build, "restored_pythonconsolewidget-5125860585e98b3a", "Python Console Widget"
+    )
 
 
 if __name__ == "__main__":

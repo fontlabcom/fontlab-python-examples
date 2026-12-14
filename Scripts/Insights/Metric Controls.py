@@ -6,6 +6,7 @@
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 """
+
 from typing import Any
 
 from fontlab_python_lessons.qt_demos import ExampleHandle
@@ -14,7 +15,9 @@ from fontlab_python_lessons import qt_demos as S
 
 def build(qt: Any) -> ExampleHandle:
     gui = qt.QtGui
-    with S.Session(qt, "Sample advance — synchronized controls", gui.QWidget()) as session:
+    with S.Session(
+        qt, "Sample advance — synchronized controls", gui.QWidget()
+    ) as session:
         handle = session.h
         window = handle.widget
         spin = gui.QSpinBox(window)

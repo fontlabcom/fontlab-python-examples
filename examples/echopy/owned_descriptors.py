@@ -26,7 +26,9 @@ def main():
     for key, state in sorted(status.items()):
         print(key, "->", state.split(";")[0])
     glyph = fl.flGlyph()  # a detached empty glyph; native flGlyph() takes no name
-    print("layer_names:", call_owned(glyph, "layer_names", "fontlab.flGlyph.layer_names"))
+    print(
+        "layer_names:", call_owned(glyph, "layer_names", "fontlab.flGlyph.layer_names")
+    )
 
 
 if __name__ == "__main__":

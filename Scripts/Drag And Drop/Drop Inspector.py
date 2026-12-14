@@ -3,6 +3,7 @@
 # this_file: Scripts/Drag And Drop/Drop Inspector.py
 
 """Drop Inspector: modeless PythonQt demonstration; no font data is changed."""
+
 TITLE = "Drop inspector"
 MAIN = False
 
@@ -237,7 +238,7 @@ def main():
     """Open this example through the retained App dialog owner."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_dropsite-fa6823667fdb918f', 'Drop Inspector')
+    return launch(build, "restored_dropsite-fa6823667fdb918f", "Drop Inspector")
 
 
 if __name__ == "__main__":

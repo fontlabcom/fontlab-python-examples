@@ -8,13 +8,18 @@ No font is required or changed. This is a Qt drawing demonstration.
 
 from typing import Any
 
-TITLE = 'Bezier Construction'
-KEY = 'drawing_bezier_construction'
+TITLE = "Bezier Construction"
+KEY = "drawing_bezier_construction"
 
 
 def draw(p: Any, core: Any, gui: Any) -> None:
     """Paint the demonstration in a fixed 500 by 350 logical canvas."""
-    points = (core.QPointF(40.0, 270.0), core.QPointF(90.0, 30.0), core.QPointF(400.0, 40.0), core.QPointF(460.0, 270.0))
+    points = (
+        core.QPointF(40.0, 270.0),
+        core.QPointF(90.0, 30.0),
+        core.QPointF(400.0, 40.0),
+        core.QPointF(460.0, 270.0),
+    )
     p.setPen(gui.QPen(gui.QColor("#9aa7b4")))
     for start, end in zip(points, points[1:]):
         p.drawLine(start, end)
@@ -31,6 +36,7 @@ def draw(p: Any, core: Any, gui: Any) -> None:
 
 def panel_type(core: Any, gui: Any) -> type:
     """Bind the example to the host Qt without creating an application."""
+
     class Canvas(gui.QWidget):
         def __init__(self, parent: Any) -> None:
             gui.QWidget.__init__(self, parent, core.Qt.Window)
@@ -42,7 +48,9 @@ def panel_type(core: Any, gui: Any) -> type:
         def paintEvent(self, event: Any) -> None:
             painter = gui.QPainter(self)
             try:
-                painter.fillRect(core.QRectF(0.0, 0.0, 500.0, 350.0), gui.QColor("white"))
+                painter.fillRect(
+                    core.QRectF(0.0, 0.0, 500.0, 350.0), gui.QColor("white")
+                )
                 painter.setRenderHint(gui.QPainter.Antialiasing, True)
                 painter.setPen(gui.QColor("#283747"))
                 draw(painter, core, gui)

@@ -6,20 +6,22 @@ this_file: src_docs/md/retained-catalogue/categories/dialogs.md
 
 !!! note "Retained catalogue"
 
-    This page comes from the retained catalogue. Its launch instructions and native
-    results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
-    launcher. The documentation build does not rerun these examples.
+```
+This page comes from the retained catalogue. Its launch instructions and native
+results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
+launcher. The documentation build does not rerun these examples.
+```
 
 6 records: 6 implemented, 0 blocked.
 
-| Example | Implementation | Native | Licence |
-| --- | --- | --- | --- |
-| [Official classwizard](#official-classwizard) | implemented | passed | Apache-2.0 |
-| [Official configdialog](#official-configdialog) | implemented | passed | Apache-2.0 |
-| [Official extension](#official-extension) | implemented | passed | Apache-2.0 |
-| [Official findfiles](#official-findfiles) | implemented | passed | Apache-2.0 |
-| [Official tabdialog](#official-tabdialog) | implemented | passed | Apache-2.0 |
-| [Official trivialwizard](#official-trivialwizard) | implemented | passed | Apache-2.0 |
+| Example                                           | Implementation | Native | Licence    |
+| ------------------------------------------------- | -------------- | ------ | ---------- |
+| [Official classwizard](#official-classwizard)     | implemented    | passed | Apache-2.0 |
+| [Official configdialog](#official-configdialog)   | implemented    | passed | Apache-2.0 |
+| [Official extension](#official-extension)         | implemented    | passed | Apache-2.0 |
+| [Official findfiles](#official-findfiles)         | implemented    | passed | Apache-2.0 |
+| [Official tabdialog](#official-tabdialog)         | implemented    | passed | Apache-2.0 |
+| [Official trivialwizard](#official-trivialwizard) | implemented    | passed | Apache-2.0 |
 
 ### Official classwizard
 

@@ -1,9 +1,9 @@
 ---
 this_file: src_docs/md/insights/owned-dock.md
 tags:
-- PythonQt
+  - PythonQt
 categories:
-- Examples
+  - Examples
 ---
 
 # Owned metrics dock

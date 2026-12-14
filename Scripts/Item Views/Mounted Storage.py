@@ -70,7 +70,7 @@ def main():
     """Open this example through the retained App dialog owner."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_storageview-cf15c3e91cdd8ded', 'Mounted Storage')
+    return launch(build, "restored_storageview-cf15c3e91cdd8ded", "Mounted Storage")
 
 
 if __name__ == "__main__":

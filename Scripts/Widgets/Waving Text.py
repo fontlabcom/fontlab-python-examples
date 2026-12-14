@@ -3,6 +3,7 @@
 # this_file: Scripts/Widgets/Waving Text.py
 
 """Show waving text using FontLab PythonQt; no font data is changed."""
+
 from fontlab_python_lessons import qt_demos as S
 
 import math
@@ -58,7 +59,7 @@ def main():
     """Open a parented, retained modeless example in FontLab."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_wiggly-509e781f1267967f', 'Waving Text')
+    return launch(build, "restored_wiggly-509e781f1267967f", "Waving Text")
 
 
 if __name__ == "__main__":

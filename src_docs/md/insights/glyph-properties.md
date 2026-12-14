@@ -1,9 +1,9 @@
 ---
 this_file: src_docs/md/insights/glyph-properties.md
 tags:
-- PythonQt
+  - PythonQt
 categories:
-- Examples
+  - Examples
 ---
 
 # Glyph role properties

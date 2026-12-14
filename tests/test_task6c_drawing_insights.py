@@ -17,12 +17,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def launch_canvas(monkeypatch, qt, module):
     """Replace only the FontLab ownership boundary; construct the actual canvas."""
+
     def show(panel, key):
         assert key.startswith("drawing_")
         return panel(None)
 
     install_module(monkeypatch, "PythonQt", qt)
-    install_module(monkeypatch, "fly.ap.core.scripting", SimpleNamespace(show_script_dialog=show))
+    install_module(
+        monkeypatch, "fly.ap.core.scripting", SimpleNamespace(show_script_dialog=show)
+    )
     return module.main()
 
 
@@ -33,7 +36,9 @@ def rendered(qt, widget):
     return image
 
 
-@pytest.mark.parametrize("title", [t for t in DRAWING_TITLES if t != "Image PNG Export"])
+@pytest.mark.parametrize(
+    "title", [t for t in DRAWING_TITLES if t != "Image PNG Export"]
+)
 def test_canvas_menu_renders_coloured_geometry(qt, monkeypatch, title, capsys):
     module = load(ROOT / f"Scripts/Drawing/{title}.py")
     canvas = launch_canvas(monkeypatch, qt, module)
@@ -42,23 +47,32 @@ def test_canvas_menu_renders_coloured_geometry(qt, monkeypatch, title, capsys):
             canvas.timerEvent(qt.QtCore.QTimerEvent(canvas.orbit_timer_id))
         if title == "Mouse Stroke Canvas":
             from PySide6.QtTest import QTest
-            QTest.mousePress(canvas, qt.QtCore.Qt.LeftButton, pos=qt.QtCore.QPoint(40, 40))
+
+            QTest.mousePress(
+                canvas, qt.QtCore.Qt.LeftButton, pos=qt.QtCore.QPoint(40, 40)
+            )
             QTest.mouseMove(canvas, qt.QtCore.QPoint(180, 130))
             QTest.mouseRelease(canvas, qt.QtCore.Qt.LeftButton)
             assert canvas.stroke_path.elementCount() >= 2
             assert not canvas.drawing_stroke
         image = rendered(qt, canvas)
-        colours = {image.pixelColor(x, y).name() for x in range(10, 490, 10)
-                   for y in range(10, 340, 10)}
+        colours = {
+            image.pixelColor(x, y).name()
+            for x in range(10, 490, 10)
+            for y in range(10, 340, 10)
+        }
         assert len(colours) > 1, title
         assert "#ff00ff" not in colours, "canvas must paint the entire background"
-        assert not capsys.readouterr().out, "paint callbacks must finish without contained errors"
+        assert not capsys.readouterr().out, (
+            "paint callbacks must finish without contained errors"
+        )
     finally:
         canvas.close()
 
 
 def test_mouse_canvas_clears_and_contains_bad_input(qt, monkeypatch, capsys):
     from PySide6.QtTest import QTest
+
     module = load(ROOT / "Scripts/Drawing/Mouse Stroke Canvas.py")
     canvas = launch_canvas(monkeypatch, qt, module)
     try:
@@ -84,8 +98,10 @@ def test_orbit_stops_timer_on_callback_failure(qt, monkeypatch, capsys):
     module = load(ROOT / "Scripts/Drawing/Animated Orbit.py")
     canvas = launch_canvas(monkeypatch, qt, module)
     try:
+
         def fail():
             raise RuntimeError("surface deleted")
+
         monkeypatch.setattr(canvas, "update", fail)
         canvas.timerEvent(None)
         assert canvas.orbit_timer_id == 0

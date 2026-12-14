@@ -260,7 +260,9 @@ def apply_edits(
         if str(error).startswith(history.NOT_STORED):
             raise RuntimeError(f"{error} {history.UNDO_HINT}") from error
         raise
-    return ApplyResult(len(edits), kept, current.facts, done["pending_updates"], done["pending_note"])
+    return ApplyResult(
+        len(edits), kept, current.facts, done["pending_updates"], done["pending_note"]
+    )
 
 
 def select_nodes(
@@ -355,7 +357,11 @@ def show(qt: Any, parent: Any) -> Any:
         """Keep cell edits until Apply or Refresh; synchronize selection explicitly."""
 
         def __init__(self) -> None:
-            gui.QWidget.__init__(self, parent, core.Qt.WindowFlags(core.Qt.Tool | core.Qt.WindowStaysOnTopHint))
+            gui.QWidget.__init__(
+                self,
+                parent,
+                core.Qt.WindowFlags(core.Qt.Tool | core.Qt.WindowStaysOnTopHint),
+            )
             self.setWindowTitle(TITLE)
             self.setAttribute(core.Qt.WA_QuitOnClose, False)
             self.resize(800, 560)
@@ -472,7 +478,9 @@ def show(qt: Any, parent: Any) -> Any:
                 self.snapshot_data = None
                 self.node_table.setRowCount(0)
                 message += f" Refresh failed: {error}"
-            self.status_line.setText(message + (" · " + result.pending_note if result.pending_note else ""))
+            self.status_line.setText(
+                message + (" · " + result.pending_note if result.pending_note else "")
+            )
 
         def write_selection(self) -> None:
             """Route table row selection to the active canvas."""

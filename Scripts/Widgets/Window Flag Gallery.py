@@ -3,6 +3,7 @@
 # this_file: Scripts/Widgets/Window Flag Gallery.py
 
 """Show window flag gallery using FontLab PythonQt; no font data is changed."""
+
 from fontlab_python_lessons import qt_demos as S
 
 
@@ -62,7 +63,7 @@ def main():
     """Open a parented, retained modeless example in FontLab."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_windowflags-136c45cc9f97c218', 'Window Flag Gallery')
+    return launch(build, "restored_windowflags-136c45cc9f97c218", "Window Flag Gallery")
 
 
 if __name__ == "__main__":

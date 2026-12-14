@@ -3,7 +3,6 @@
 # this_file: Scripts/Threads/Semaphore Transfer.py
 """Semaphore Transfer. Setup: FontLab 9, Fly App and Lessons; no font needed."""
 
-
 from fontlab_python_lessons import qt_demos as S
 
 
@@ -189,7 +188,7 @@ def build(qt):
 
 def main():
     """Open a retained modeless menu demonstration in FontLab."""
-    return S.launch(build, 'restored_semaphores-b95b687bbc541207', 'Semaphore Transfer')
+    return S.launch(build, "restored_semaphores-b95b687bbc541207", "Semaphore Transfer")
 
 
 if __name__ == "__main__":

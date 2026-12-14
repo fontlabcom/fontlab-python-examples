@@ -13,7 +13,7 @@ How: Capture once on the UI thread with a glyph-count-scaled deadline and a
 Scanning label (at most 120 seconds). Build the namespace once. No worker or conversion timer is used.
 Why: Test report expressions without giving the query namespace native handles.
 Usage: Capture, enter Python, then Run or press Return. For example,
-[g['name'] for g in glyphs if not g['unicode']]. The unicode field is a string
+\[g['name'] for g in glyphs if not g['unicode']\]. The unicode field is a string
 such as "U+0041 U+00C1"; modified is "yyyy-MM-dd HH:mm:ss", or empty if unset.
 Select output and copy to a script or report. Capture resets local variables.
 Choose the query deadline: 5 seconds by default, at most 60 seconds. A Python

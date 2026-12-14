@@ -3,7 +3,6 @@
 # this_file: Scripts/Threads/Mandelbrot Explorer.py
 """Mandelbrot Explorer. Setup: FontLab 9, Fly App and Lessons; no font needed."""
 
-
 from fontlab_python_lessons import qt_demos as S
 
 
@@ -210,7 +209,9 @@ def build(qt):
 
 def main():
     """Open a retained modeless menu demonstration in FontLab."""
-    return S.launch(build, 'restored_mandelbrot-0788354954c8e613', 'Mandelbrot Explorer')
+    return S.launch(
+        build, "restored_mandelbrot-0788354954c8e613", "Mandelbrot Explorer"
+    )
 
 
 if __name__ == "__main__":

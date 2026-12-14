@@ -3,6 +3,7 @@
 # this_file: Scripts/Drag And Drop/Draggable Icons.py
 
 """Draggable Icons: modeless PythonQt demonstration; no font data is changed."""
+
 TITLE = "Drag tiles"
 MAIN = False
 KIND = "pictures"
@@ -405,7 +406,7 @@ def main():
     """Open this example through the retained App dialog owner."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_draggableicons-5781fa4ba55c884f', 'Draggable Icons')
+    return launch(build, "restored_draggableicons-5781fa4ba55c884f", "Draggable Icons")
 
 
 if __name__ == "__main__":

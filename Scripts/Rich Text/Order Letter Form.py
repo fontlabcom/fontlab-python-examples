@@ -246,7 +246,7 @@ def main():
     """Open through current App ownership without starting an event loop."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_orderform-c997677a2bdb4f34', 'Order Letter Form')
+    return launch(build, "restored_orderform-c997677a2bdb4f34", "Order Letter Form")
 
 
 if __name__ == "__main__":

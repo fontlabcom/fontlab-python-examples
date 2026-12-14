@@ -32,7 +32,9 @@ def rows(font: Any) -> list[tuple[str, int, float]]:
     result = []
     for glyph in read(font, "glyphs"):
         advance = float(read(glyph, "width"))
-        result.append((str(read(glyph, "name")), len(list(read(glyph, "layers") or ())), advance))
+        result.append(
+            (str(read(glyph, "name")), len(list(read(glyph, "layers") or ())), advance)
+        )
     return result
 
 
@@ -61,7 +63,9 @@ def build(parent: Any) -> Any:
             items.append(item)
         model.appendRow(items)
 
-    proxy = gui.QSortFilterProxyModel(panel)  # Sorting/filtering without touching the model.
+    proxy = gui.QSortFilterProxyModel(
+        panel
+    )  # Sorting/filtering without touching the model.
     proxy.setSourceModel(model)
     proxy.setFilterKeyColumn(0)
     proxy.setFilterCaseSensitivity(core.Qt.CaseInsensitive)

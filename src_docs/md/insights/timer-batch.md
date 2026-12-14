@@ -1,9 +1,9 @@
 ---
 this_file: src_docs/md/insights/timer-batch.md
 tags:
-- PythonQt
+  - PythonQt
 categories:
-- Examples
+  - Examples
 ---
 
 # Incremental glyph audit

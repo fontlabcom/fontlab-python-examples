@@ -12,7 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _load(name):
-    spec = importlib.util.spec_from_file_location(f"echopy_example_{name}", ROOT / "examples/echopy" / f"{name}.py")
+    spec = importlib.util.spec_from_file_location(
+        f"echopy_example_{name}", ROOT / "examples/echopy" / f"{name}.py"
+    )
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -68,12 +70,18 @@ def _fake_echopy(monkeypatch, status):
         def __init__(self):
             pass
 
-    fl = types.SimpleNamespace(flGlyph=Glyph, flNode=Plain, flLayer=Plain, flPackage=Plain)
+    fl = types.SimpleNamespace(
+        flGlyph=Glyph, flNode=Plain, flLayer=Plain, flPackage=Plain
+    )
     monkeypatch.setitem(sys.modules, "fly", types.SimpleNamespace(fl=fl))
     ext = types.ModuleType("fontlab_echopy.extensions")
     ext.install_extensions = lambda: status
-    ext.get_extension = lambda key, specs=None: (specs or {key: lambda g: ["from-spec"]})[key]
-    monkeypatch.setitem(sys.modules, "fontlab_echopy", types.ModuleType("fontlab_echopy"))
+    ext.get_extension = lambda key, specs=None: (
+        specs or {key: lambda g: ["from-spec"]}
+    )[key]
+    monkeypatch.setitem(
+        sys.modules, "fontlab_echopy", types.ModuleType("fontlab_echopy")
+    )
     monkeypatch.setitem(sys.modules, "fontlab_echopy.extensions", ext)
     return Glyph
 
@@ -86,12 +94,25 @@ def test_call_owned_when_attribute_exists_then_uses_it(monkeypatch):
 
 def test_call_owned_when_attribute_missing_then_uses_extension_function(monkeypatch):
     _fake_echopy(monkeypatch, {})
-    assert owned.call_owned(types.SimpleNamespace(), "layer_names", "k") == ["from-spec"]
-    assert owned.call_owned(types.SimpleNamespace(), "m", "s", 2, specs={"s": lambda o, n: n * 2}) == 4
+    assert owned.call_owned(types.SimpleNamespace(), "layer_names", "k") == [
+        "from-spec"
+    ]
+    assert (
+        owned.call_owned(
+            types.SimpleNamespace(), "m", "s", 2, specs={"s": lambda o, n: n * 2}
+        )
+        == 4
+    )
 
 
 def test_main_when_fake_host_then_prints_status_and_signatures(monkeypatch, capsys):
-    _fake_echopy(monkeypatch, {"fontlab.flGlyph.layer_names": "immutable; use get_extension", "a.b": "installed"})
+    _fake_echopy(
+        monkeypatch,
+        {
+            "fontlab.flGlyph.layer_names": "immutable; use get_extension",
+            "a.b": "installed",
+        },
+    )
     owned.main()
     sigs.main()
     out = capsys.readouterr().out
@@ -101,9 +122,13 @@ def test_main_when_fake_host_then_prints_status_and_signatures(monkeypatch, caps
 
 
 @pytest.mark.parametrize("name", ["owned_descriptors", "signature_reading"])
-def test_example_when_executed_as_script_then_uses_fly_native_alias(monkeypatch, capsys, name):
+def test_example_when_executed_as_script_then_uses_fly_native_alias(
+    monkeypatch, capsys, name
+):
     import runpy
 
-    _fake_echopy(monkeypatch, {"fontlab.flGlyph.layer_names": "immutable; use get_extension"})
+    _fake_echopy(
+        monkeypatch, {"fontlab.flGlyph.layer_names": "immutable; use get_extension"}
+    )
     runpy.run_path(str(ROOT / "examples/echopy" / f"{name}.py"), run_name="__main__")
     assert capsys.readouterr().out

@@ -64,7 +64,9 @@ def build(parent: Any) -> Any:
         try:
             if state.tick():
                 # singleShot(0, ...) runs after the current slot returns.
-                core.QTimer.singleShot(0, lambda: status.setText("Done: 5 seconds counted"))
+                core.QTimer.singleShot(
+                    0, lambda: status.setText("Done: 5 seconds counted")
+                )
             display.setText(state.text())
         except Exception as error:  # noqa: BLE001 - Qt callback boundary
             status.setText(f"Error: {error}")
@@ -80,9 +82,13 @@ def build(parent: Any) -> Any:
         state.ticks = 0
         display.setText(state.text())
 
-    timer.timeout.connect(on_tick)            # Style 1: attribute signal, callable slot.
-    start.connect("clicked()", on_start)      # Style 2: signature string; extra args are dropped.
-    reset.clicked.connect(on_reset)           # Style 1 again; the bool `checked` arrives in *args.
+    timer.timeout.connect(on_tick)  # Style 1: attribute signal, callable slot.
+    start.connect(
+        "clicked()", on_start
+    )  # Style 2: signature string; extra args are dropped.
+    reset.clicked.connect(
+        on_reset
+    )  # Style 1 again; the bool `checked` arrives in *args.
 
     def teardown(*args: Any) -> None:
         # Best effort: by now Qt may already have deleted the children, and PythonQt

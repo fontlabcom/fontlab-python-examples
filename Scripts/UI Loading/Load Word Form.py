@@ -3,7 +3,6 @@
 # this_file: Scripts/UI Loading/Load Word Form.py
 """Load Word Form. Setup: FontLab 9, Fly App and Lessons; no font needed."""
 
-
 from fontlab_python_lessons import qt_demos as S
 
 
@@ -47,7 +46,7 @@ def build(qt):
 
 def main():
     """Open a retained modeless menu demonstration in FontLab."""
-    return S.launch(build, 'restored_load-ui1-b7db02f540cc7559', 'Load Word Form')
+    return S.launch(build, "restored_load-ui1-b7db02f540cc7559", "Load Word Form")
 
 
 if __name__ == "__main__":

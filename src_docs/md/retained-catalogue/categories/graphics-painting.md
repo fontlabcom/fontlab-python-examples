@@ -6,70 +6,72 @@ this_file: src_docs/md/retained-catalogue/categories/graphics-painting.md
 
 !!! note "Retained catalogue"
 
-    This page comes from the retained catalogue. Its launch instructions and native
-    results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
-    launcher. The documentation build does not rerun these examples.
+```
+This page comes from the retained catalogue. Its launch instructions and native
+results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
+launcher. The documentation build does not rerun these examples.
+```
 
 56 records: 42 implemented, 14 blocked.
 
-| Example | Implementation | Native | Licence |
-| --- | --- | --- | --- |
-| [Official 2dpainting](#official-2dpainting) | implemented | passed | Apache-2.0 |
-| [Official analogclock](#official-analogclock) | implemented | passed | Apache-2.0 |
-| [Official anchorlayout](#official-anchorlayout) | implemented | passed | Apache-2.0 |
-| [Official animatedtiles](#official-animatedtiles) | implemented | passed | Apache-2.0 |
-| [Official appchooser](#official-appchooser) | implemented | passed | Apache-2.0 |
-| [Official basicdrawing](#official-basicdrawing) | implemented | passed | Apache-2.0 |
-| [Official bubbleswidget](#official-bubbleswidget) | implemented | passed | Apache-2.0 |
-| [Official chart](#official-chart) | implemented | passed | Apache-2.0 |
-| [Official collidingmice](#official-collidingmice) | implemented | passed | Apache-2.0 |
-| [Official concentriccircles](#official-concentriccircles) | implemented | passed | Apache-2.0 |
-| [Official counterlabel](#official-counterlabel) | implemented | passed | Apache-2.0 |
-| [Official delayedencoding](#official-delayedencoding) | implemented | passed | Apache-2.0 |
-| [Official designer analogclock](#official-designer-analogclock) | implemented | passed | Apache-2.0 |
-| [Official diagramscene](#official-diagramscene) | implemented | passed | Apache-2.0 |
-| [Official draganddrop puzzle](#official-draganddrop-puzzle) | implemented | passed | Apache-2.0 |
-| [Official dragdroprobot](#official-dragdroprobot) | implemented | passed | Apache-2.0 |
-| [Official draggableicons](#official-draggableicons) | implemented | passed | Apache-2.0 |
-| [Official easing](#official-easing) | implemented | passed | Apache-2.0 |
-| [Official elasticnodes](#official-elasticnodes) | implemented | passed | Apache-2.0 |
-| [Official embeddeddialogs](#official-embeddeddialogs) | implemented | passed | Apache-2.0 |
-| [Official framecapture](#official-framecapture) | blocked | not run | Apache-2.0 |
-| [Official fridgemagnets](#official-fridgemagnets) | implemented | passed | Apache-2.0 |
-| [Official grabber](#official-grabber) | blocked | not run | Apache-2.0 |
-| [Official hellogl](#official-hellogl) | blocked | not run | Apache-2.0 |
-| [Official helloglwidget](#official-helloglwidget) | blocked | not run | Apache-2.0 |
-| [Official imageviewer](#official-imageviewer) | implemented | passed | Apache-2.0 |
-| [Official itemviews puzzle](#official-itemviews-puzzle) | implemented | passed | Apache-2.0 |
-| [Official lighting](#official-lighting) | implemented | passed | Apache-2.0 |
-| [Official mandelbrot](#official-mandelbrot) | implemented | passed | Apache-2.0 |
-| [Official moveblocks](#official-moveblocks) | implemented | passed | Apache-2.0 |
-| [Official openglwindow](#official-openglwindow) | blocked | not run | Apache-2.0 |
-| [Official overpainting](#official-overpainting) | blocked | not run | Apache-2.0 |
-| [Official padnavigator](#official-padnavigator) | implemented | passed | Apache-2.0 |
-| [Official painterpaths](#official-painterpaths) | implemented | passed | Apache-2.0 |
-| [Official pixelator](#official-pixelator) | implemented | passed | Apache-2.0 |
-| [Official polygonwidget](#official-polygonwidget) | implemented | passed | Apache-2.0 |
-| [Official scribble](#official-scribble) | implemented | passed | Apache-2.0 |
-| [Official shapedclock](#official-shapedclock) | implemented | passed | Apache-2.0 |
-| [Official spreadsheet](#official-spreadsheet) | implemented | passed | Apache-2.0 |
-| [Official stardelegate](#official-stardelegate) | implemented | passed | Apache-2.0 |
-| [Official states](#official-states) | implemented | passed | Apache-2.0 |
-| [Official stickman](#official-stickman) | implemented | passed | Apache-2.0 |
-| [Official svgviewer](#official-svgviewer) | implemented | passed | Apache-2.0 |
-| [Official tetrix](#official-tetrix) | implemented | passed | Apache-2.0 |
-| [Official textobject](#official-textobject) | blocked | not run | Apache-2.0 |
-| [Official textures](#official-textures) | blocked | not run | Apache-2.0 |
-| [Official tooltips](#official-tooltips) | implemented | passed | Apache-2.0 |
-| [Official transformations](#official-transformations) | implemented | passed | Apache-2.0 |
-| [Official wiggly](#official-wiggly) | implemented | passed | Apache-2.0 |
-| [QtExamples charts/areachart/main](#qtexamples-chartsareachartmain) | blocked | not run | GPL-3.0-only |
-| [QtExamples charts/barchart/main](#qtexamples-chartsbarchartmain) | blocked | not run | GPL-3.0-only |
-| [QtExamples charts/boxplotchart/main](#qtexamples-chartsboxplotchartmain) | blocked | not run | GPL-3.0-only |
-| [QtExamples charts/candlestickchart/main](#qtexamples-chartscandlestickchartmain) | blocked | not run | GPL-3.0-only |
-| [QtExamples gui/rasterwindow/main](#qtexamples-guirasterwindowmain) | blocked | not run | GPL-3.0-only |
-| [QtExamples qpa/qrasterwindow/main](#qtexamples-qpaqrasterwindowmain) | blocked | not run | GPL-3.0-only |
-| [QtExamples qpa/windows/main](#qtexamples-qpawindowsmain) | implemented | passed | GPL-3.0-only |
+| Example                                                                           | Implementation | Native  | Licence      |
+| --------------------------------------------------------------------------------- | -------------- | ------- | ------------ |
+| [Official 2dpainting](#official-2dpainting)                                       | implemented    | passed  | Apache-2.0   |
+| [Official analogclock](#official-analogclock)                                     | implemented    | passed  | Apache-2.0   |
+| [Official anchorlayout](#official-anchorlayout)                                   | implemented    | passed  | Apache-2.0   |
+| [Official animatedtiles](#official-animatedtiles)                                 | implemented    | passed  | Apache-2.0   |
+| [Official appchooser](#official-appchooser)                                       | implemented    | passed  | Apache-2.0   |
+| [Official basicdrawing](#official-basicdrawing)                                   | implemented    | passed  | Apache-2.0   |
+| [Official bubbleswidget](#official-bubbleswidget)                                 | implemented    | passed  | Apache-2.0   |
+| [Official chart](#official-chart)                                                 | implemented    | passed  | Apache-2.0   |
+| [Official collidingmice](#official-collidingmice)                                 | implemented    | passed  | Apache-2.0   |
+| [Official concentriccircles](#official-concentriccircles)                         | implemented    | passed  | Apache-2.0   |
+| [Official counterlabel](#official-counterlabel)                                   | implemented    | passed  | Apache-2.0   |
+| [Official delayedencoding](#official-delayedencoding)                             | implemented    | passed  | Apache-2.0   |
+| [Official designer analogclock](#official-designer-analogclock)                   | implemented    | passed  | Apache-2.0   |
+| [Official diagramscene](#official-diagramscene)                                   | implemented    | passed  | Apache-2.0   |
+| [Official draganddrop puzzle](#official-draganddrop-puzzle)                       | implemented    | passed  | Apache-2.0   |
+| [Official dragdroprobot](#official-dragdroprobot)                                 | implemented    | passed  | Apache-2.0   |
+| [Official draggableicons](#official-draggableicons)                               | implemented    | passed  | Apache-2.0   |
+| [Official easing](#official-easing)                                               | implemented    | passed  | Apache-2.0   |
+| [Official elasticnodes](#official-elasticnodes)                                   | implemented    | passed  | Apache-2.0   |
+| [Official embeddeddialogs](#official-embeddeddialogs)                             | implemented    | passed  | Apache-2.0   |
+| [Official framecapture](#official-framecapture)                                   | blocked        | not run | Apache-2.0   |
+| [Official fridgemagnets](#official-fridgemagnets)                                 | implemented    | passed  | Apache-2.0   |
+| [Official grabber](#official-grabber)                                             | blocked        | not run | Apache-2.0   |
+| [Official hellogl](#official-hellogl)                                             | blocked        | not run | Apache-2.0   |
+| [Official helloglwidget](#official-helloglwidget)                                 | blocked        | not run | Apache-2.0   |
+| [Official imageviewer](#official-imageviewer)                                     | implemented    | passed  | Apache-2.0   |
+| [Official itemviews puzzle](#official-itemviews-puzzle)                           | implemented    | passed  | Apache-2.0   |
+| [Official lighting](#official-lighting)                                           | implemented    | passed  | Apache-2.0   |
+| [Official mandelbrot](#official-mandelbrot)                                       | implemented    | passed  | Apache-2.0   |
+| [Official moveblocks](#official-moveblocks)                                       | implemented    | passed  | Apache-2.0   |
+| [Official openglwindow](#official-openglwindow)                                   | blocked        | not run | Apache-2.0   |
+| [Official overpainting](#official-overpainting)                                   | blocked        | not run | Apache-2.0   |
+| [Official padnavigator](#official-padnavigator)                                   | implemented    | passed  | Apache-2.0   |
+| [Official painterpaths](#official-painterpaths)                                   | implemented    | passed  | Apache-2.0   |
+| [Official pixelator](#official-pixelator)                                         | implemented    | passed  | Apache-2.0   |
+| [Official polygonwidget](#official-polygonwidget)                                 | implemented    | passed  | Apache-2.0   |
+| [Official scribble](#official-scribble)                                           | implemented    | passed  | Apache-2.0   |
+| [Official shapedclock](#official-shapedclock)                                     | implemented    | passed  | Apache-2.0   |
+| [Official spreadsheet](#official-spreadsheet)                                     | implemented    | passed  | Apache-2.0   |
+| [Official stardelegate](#official-stardelegate)                                   | implemented    | passed  | Apache-2.0   |
+| [Official states](#official-states)                                               | implemented    | passed  | Apache-2.0   |
+| [Official stickman](#official-stickman)                                           | implemented    | passed  | Apache-2.0   |
+| [Official svgviewer](#official-svgviewer)                                         | implemented    | passed  | Apache-2.0   |
+| [Official tetrix](#official-tetrix)                                               | implemented    | passed  | Apache-2.0   |
+| [Official textobject](#official-textobject)                                       | blocked        | not run | Apache-2.0   |
+| [Official textures](#official-textures)                                           | blocked        | not run | Apache-2.0   |
+| [Official tooltips](#official-tooltips)                                           | implemented    | passed  | Apache-2.0   |
+| [Official transformations](#official-transformations)                             | implemented    | passed  | Apache-2.0   |
+| [Official wiggly](#official-wiggly)                                               | implemented    | passed  | Apache-2.0   |
+| [QtExamples charts/areachart/main](#qtexamples-chartsareachartmain)               | blocked        | not run | GPL-3.0-only |
+| [QtExamples charts/barchart/main](#qtexamples-chartsbarchartmain)                 | blocked        | not run | GPL-3.0-only |
+| [QtExamples charts/boxplotchart/main](#qtexamples-chartsboxplotchartmain)         | blocked        | not run | GPL-3.0-only |
+| [QtExamples charts/candlestickchart/main](#qtexamples-chartscandlestickchartmain) | blocked        | not run | GPL-3.0-only |
+| [QtExamples gui/rasterwindow/main](#qtexamples-guirasterwindowmain)               | blocked        | not run | GPL-3.0-only |
+| [QtExamples qpa/qrasterwindow/main](#qtexamples-qpaqrasterwindowmain)             | blocked        | not run | GPL-3.0-only |
+| [QtExamples qpa/windows/main](#qtexamples-qpawindowsmain)                         | implemented    | passed  | GPL-3.0-only |
 
 ### Official 2dpainting
 

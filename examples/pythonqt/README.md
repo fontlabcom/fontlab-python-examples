@@ -14,14 +14,14 @@ FontLab 9 embeds MeVisLab PythonQt on Qt 5. Widgets and item models are in
 so the examples read them through a small helper. Signals connect with
 `signal.connect(callable)`, or with `obj.connect("signal()", callable)`.
 
-| Script | Shows |
-|---|---|
-| `live_glyph_panel.py` | Modeless tool panel; QTimer watching the current glyph |
-| `glyph_table_model.py` | QStandardItemModel, QSortFilterProxyModel, QTableView |
+| Script                        | Shows                                                                         |
+| ----------------------------- | ----------------------------------------------------------------------------- |
+| `live_glyph_panel.py`         | Modeless tool panel; QTimer watching the current glyph                        |
+| `glyph_table_model.py`        | QStandardItemModel, QSortFilterProxyModel, QTableView                         |
 | `canvas_overlay_with_menu.py` | `flCanvas.appendPythonPainter`; menu QAction with a shortcut via `OwnedMenus` |
-| `signals_and_timer.py` | Three signal styles, single-shot timers, teardown |
-| `saved_settings.py` | QSettings in an own namespace, typed defaults, status check |
-| `batch_with_progress.py` | QProgressDialog, chunked work on a copy, cancel |
+| `signals_and_timer.py`        | Three signal styles, single-shot timers, teardown                             |
+| `saved_settings.py`           | QSettings in an own namespace, typed defaults, status check                   |
+| `batch_with_progress.py`      | QProgressDialog, chunked work on a copy, cancel                               |
 
 None writes to a font. Offline tests (`tests/test_pythonqt_examples.py`) prove
 compilation, import without FontLab and the pure logic only. They are not native

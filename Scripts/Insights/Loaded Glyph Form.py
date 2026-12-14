@@ -6,6 +6,7 @@
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 """
+
 from typing import Any
 
 from fontlab_python_lessons.qt_demos import ExampleHandle
@@ -53,7 +54,10 @@ def build(qt: Any) -> ExampleHandle:
         state = {"glyph_name": "A", "advance": 600}
 
         def preview() -> None:
-            state.update(glyph_name=str(S.value(glyph, "text")), advance=int(S.value(advance, "value")))
+            state.update(
+                glyph_name=str(S.value(glyph, "text")),
+                advance=int(S.value(advance, "value")),
+            )
             result.setText(f"{state['glyph_name']}: advance {state['advance']}")
 
         handle.connect_old(apply, "clicked()", preview)

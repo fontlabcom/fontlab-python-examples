@@ -57,7 +57,9 @@ def overlay_off() -> None:
     canvas, token = _STATE["canvas"], _STATE["token"]
     _STATE["canvas"] = _STATE["token"] = None
     if canvas is not None and token is not None and not canvas.isNull:
-        canvas.removePythonPainter(token)  # Pass the token appendPythonPainter returned.
+        canvas.removePythonPainter(
+            token
+        )  # Pass the token appendPythonPainter returned.
         canvas.update()
 
 
@@ -90,7 +92,9 @@ def install() -> Any:
     menus = OwnedMenus(qt, fl, error_sink=report)
     token = menus.add_action(MENU, ACTION_TEXT, toggle)
     menus.action(token).setShortcut(qt.QtGui.QKeySequence(SHORTCUT))
-    menus.add_action(MENU, "Remove Overlay Menu Items", uninstall)  # OwnedMenus defers self-removal.
+    menus.add_action(
+        MENU, "Remove Overlay Menu Items", uninstall
+    )  # OwnedMenus defers self-removal.
     _STATE["menus"] = menus
     return menus
 

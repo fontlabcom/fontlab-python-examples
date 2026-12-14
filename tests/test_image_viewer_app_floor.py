@@ -23,7 +23,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 APP_SOURCE = os.environ.get("EXAMPLES_APP_SOURCE")
-APP = Path(APP_SOURCE).resolve().parents[1] if APP_SOURCE else ROOT.parent / "fontlab-fontlabapp"
+APP = (
+    Path(APP_SOURCE).resolve().parents[1]
+    if APP_SOURCE
+    else ROOT.parent / "fontlab-fontlabapp"
+)
 VIEWERS = (
     "Scripts/Tools/Font Reference Image Viewer.py",
     "Scripts/Tools/Font Reference Image Viewer - Bounded Zoom.py",

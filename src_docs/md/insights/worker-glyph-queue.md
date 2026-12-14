@@ -1,9 +1,9 @@
 ---
 this_file: src_docs/md/insights/worker-glyph-queue.md
 tags:
-- PythonQt
+  - PythonQt
 categories:
-- Examples
+  - Examples
 ---
 
 # Worker glyph audit queue

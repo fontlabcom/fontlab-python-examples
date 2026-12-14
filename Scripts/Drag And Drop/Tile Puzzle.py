@@ -3,6 +3,7 @@
 # this_file: Scripts/Drag And Drop/Tile Puzzle.py
 
 """Tile Puzzle: modeless PythonQt demonstration; no font data is changed."""
+
 TITLE = "Picture assembly"
 MAIN = True
 
@@ -388,7 +389,7 @@ def main():
     """Open this example through the retained App dialog owner."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_puzzle-c5b4e385cc921da4', 'Tile Puzzle')
+    return launch(build, "restored_puzzle-c5b4e385cc921da4", "Tile Puzzle")
 
 
 if __name__ == "__main__":

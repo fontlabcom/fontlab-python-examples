@@ -3,7 +3,6 @@
 # this_file: Scripts/Threads/Condition Variable Transfer.py
 """Condition Variable Transfer. Setup: FontLab 9, Fly App and Lessons; no font needed."""
 
-
 from fontlab_python_lessons import qt_demos as S
 
 
@@ -189,7 +188,9 @@ def build(qt):
 
 def main():
     """Open a retained modeless menu demonstration in FontLab."""
-    return S.launch(build, 'restored_waitconditions-27709a02d37b9ba9', 'Condition Variable Transfer')
+    return S.launch(
+        build, "restored_waitconditions-27709a02d37b9ba9", "Condition Variable Transfer"
+    )
 
 
 if __name__ == "__main__":

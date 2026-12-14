@@ -6,45 +6,47 @@ this_file: src_docs/md/retained-catalogue/categories/matplotlib.md
 
 !!! note "Retained catalogue"
 
-    This page comes from the retained catalogue. Its launch instructions and native
-    results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
-    launcher. The documentation build does not rerun these examples.
+```
+This page comes from the retained catalogue. Its launch instructions and native
+results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
+launcher. The documentation build does not rerun these examples.
+```
 
 31 records: 0 implemented, 31 blocked.
 
-| Example | Implementation | Native | Licence |
-| --- | --- | --- | --- |
-| [QtExamples matplotlib/barchart_demo](#qtexamples-matplotlibbarchart_demo) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/date](#qtexamples-matplotlibdate) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/ellipse_demo](#qtexamples-matplotlibellipse_demo) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/fill](#qtexamples-matplotlibfill) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/histogram_features](#qtexamples-matplotlibhistogram_features) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/image_demo](#qtexamples-matplotlibimage_demo) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/legend](#qtexamples-matplotliblegend) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/log_demo](#qtexamples-matplotliblog_demo) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/main](#qtexamples-matplotlibmain) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/path_patch](#qtexamples-matplotlibpath_patch) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/pcolormesh_levels](#qtexamples-matplotlibpcolormesh_levels) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/pie_features](#qtexamples-matplotlibpie_features) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/plot_streamplot](#qtexamples-matplotlibplot_streamplot) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/polar_demo](#qtexamples-matplotlibpolar_demo) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/scatter_demo2](#qtexamples-matplotlibscatter_demo2) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/simple_plot](#qtexamples-matplotlibsimple_plot) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/subplot](#qtexamples-matplotlibsubplot) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/Subplot](#qtexamples-matplotlibsubplot_1) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/surface3d](#qtexamples-matplotlibsurface3d) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/table_demo](#qtexamples-matplotlibtable_demo) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/tex_demo](#qtexamples-matplotlibtex_demo) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/widgets/buttons](#qtexamples-matplotlibwidgetsbuttons) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/widgets/check_buttons](#qtexamples-matplotlibwidgetscheck_buttons) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/widgets/cursor](#qtexamples-matplotlibwidgetscursor) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/widgets/lasso_selector_demo](#qtexamples-matplotlibwidgetslasso_selector_demo) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/widgets/menu](#qtexamples-matplotlibwidgetsmenu) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/widgets/multicursor](#qtexamples-matplotlibwidgetsmulticursor) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/widgets/radio_buttons](#qtexamples-matplotlibwidgetsradio_buttons) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/widgets/rectangle_selector](#qtexamples-matplotlibwidgetsrectangle_selector) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/widgets/slider_demo](#qtexamples-matplotlibwidgetsslider_demo) | blocked | not run | GPL-3.0-only |
-| [QtExamples matplotlib/widgets/span_selector](#qtexamples-matplotlibwidgetsspan_selector) | blocked | not run | GPL-3.0-only |
+| Example                                                                                               | Implementation | Native  | Licence      |
+| ----------------------------------------------------------------------------------------------------- | -------------- | ------- | ------------ |
+| [QtExamples matplotlib/barchart_demo](#qtexamples-matplotlibbarchart_demo)                            | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/date](#qtexamples-matplotlibdate)                                              | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/ellipse_demo](#qtexamples-matplotlibellipse_demo)                              | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/fill](#qtexamples-matplotlibfill)                                              | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/histogram_features](#qtexamples-matplotlibhistogram_features)                  | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/image_demo](#qtexamples-matplotlibimage_demo)                                  | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/legend](#qtexamples-matplotliblegend)                                          | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/log_demo](#qtexamples-matplotliblog_demo)                                      | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/main](#qtexamples-matplotlibmain)                                              | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/path_patch](#qtexamples-matplotlibpath_patch)                                  | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/pcolormesh_levels](#qtexamples-matplotlibpcolormesh_levels)                    | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/pie_features](#qtexamples-matplotlibpie_features)                              | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/plot_streamplot](#qtexamples-matplotlibplot_streamplot)                        | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/polar_demo](#qtexamples-matplotlibpolar_demo)                                  | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/scatter_demo2](#qtexamples-matplotlibscatter_demo2)                            | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/simple_plot](#qtexamples-matplotlibsimple_plot)                                | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/subplot](#qtexamples-matplotlibsubplot)                                        | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/Subplot](#qtexamples-matplotlibsubplot_1)                                      | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/surface3d](#qtexamples-matplotlibsurface3d)                                    | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/table_demo](#qtexamples-matplotlibtable_demo)                                  | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/tex_demo](#qtexamples-matplotlibtex_demo)                                      | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/widgets/buttons](#qtexamples-matplotlibwidgetsbuttons)                         | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/widgets/check_buttons](#qtexamples-matplotlibwidgetscheck_buttons)             | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/widgets/cursor](#qtexamples-matplotlibwidgetscursor)                           | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/widgets/lasso_selector_demo](#qtexamples-matplotlibwidgetslasso_selector_demo) | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/widgets/menu](#qtexamples-matplotlibwidgetsmenu)                               | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/widgets/multicursor](#qtexamples-matplotlibwidgetsmulticursor)                 | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/widgets/radio_buttons](#qtexamples-matplotlibwidgetsradio_buttons)             | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/widgets/rectangle_selector](#qtexamples-matplotlibwidgetsrectangle_selector)   | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/widgets/slider_demo](#qtexamples-matplotlibwidgetsslider_demo)                 | blocked        | not run | GPL-3.0-only |
+| [QtExamples matplotlib/widgets/span_selector](#qtexamples-matplotlibwidgetsspan_selector)             | blocked        | not run | GPL-3.0-only |
 
 ### QtExamples matplotlib/barchart_demo
 

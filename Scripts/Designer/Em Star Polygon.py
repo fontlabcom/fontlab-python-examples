@@ -141,7 +141,14 @@ def layer_geometry(layer: Any, qt: Any) -> tuple:
     return tuple(shapes)
 
 
-def draw_current(tips: int, outer: float, inner: float, rotation: float, *, disclosure: dict[str, Any] | None = None) -> None:
+def draw_current(
+    tips: int,
+    outer: float,
+    inner: float,
+    rotation: float,
+    *,
+    disclosure: dict[str, Any] | None = None,
+) -> None:
     """Append one closed contour, fence context and check attached node geometry."""
     import fly.ap.core.history.glyphs as history  # noqa: PLR0402 - Fly module import
     import fly.ap.masters.inspect.model as masters  # noqa: PLR0402 - Fly module import
@@ -246,6 +253,7 @@ def draw_current(tips: int, outer: float, inner: float, rotation: float, *, disc
         read_back=read_back,
     )
     import fly.ap.core.edit_guards as _guards
+
     _guards.disclose(result, disclosure)
     if result.mismatches:
         raise RuntimeError(" ".join(result.mismatches) + " " + history.UNDO_HINT)
@@ -338,11 +346,15 @@ def main() -> Any:
         def draw_polygon(self) -> None:
             """Add one contour or show the shared refusal/recovery message."""
             import fly.ap.core.edit_guards as result_guards
+
             disclosure = {"pending_updates": (), "pending_note": ""}
             try:
                 draw_current(*self.parameters(), disclosure=disclosure)
                 self.status.setText(
-                    result_guards.append_note("Drawn one closed contour. Edit > Undo removes this action.", disclosure)
+                    result_guards.append_note(
+                        "Drawn one closed contour. Edit > Undo removes this action.",
+                        disclosure,
+                    )
                 )
             except (ValueError, RuntimeError, TimeoutError) as error:
                 self.status.setText(result_guards.append_note(str(error), disclosure))

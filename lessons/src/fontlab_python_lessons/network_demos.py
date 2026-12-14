@@ -2,6 +2,7 @@
 # Clean-room implementations retained from the licensed network ports.
 # this_file: lessons/src/fontlab_python_lessons/network_demos.py
 """Owned local peers and lifecycle support for standalone network examples."""
+
 import queue
 import socket
 import struct
@@ -21,6 +22,7 @@ class Session(S.Session):
         if not hasattr(qt, "QtNetwork"):
             from PythonQt import QtNetwork
             from types import SimpleNamespace
+
             qt = SimpleNamespace(QtCore=qt.QtCore, QtGui=qt.QtGui, QtNetwork=QtNetwork)
         super().__init__(qt, title)
         self.gui, self.core = self.g, self.c
@@ -59,6 +61,7 @@ class Session(S.Session):
     def finish(self):
         return self.handle
 
+
 class Listener:
     """Bounded serial loopback peer; no native object crosses the thread boundary."""
 
@@ -77,9 +80,7 @@ class Listener:
             raise
         self.host, self.port = self.socket.getsockname()
         self.serve = serve
-        self.thread = threading.Thread(
-            target=self.run, name="owned-loopback-peer", daemon=True
-        )
+        self.thread = threading.Thread(target=self.run, name="owned-loopback-peer", daemon=True)
 
     def publish(self, item):
         try:
@@ -137,12 +138,14 @@ class Listener:
             if self.thread.is_alive():
                 raise RuntimeError("The owned peer has not stopped")
 
+
 def fortune_frame(text):
     encoded = text.encode("utf-16-be")
     body = struct.pack("!I", len(encoded)) + encoded
     if len(body) > 65535:
         raise ValueError("Fortune is too large")
     return struct.pack("!H", len(body)) + body
+
 
 def take_frame(buffer):
     if len(buffer) < 2:
@@ -160,6 +163,7 @@ def take_frame(buffer):
     del buffer[: length + 2]
     return text
 
+
 def attach_peer(s, serve):
     peer = Listener(serve)
     s.handle.cleanup.append(peer.close)
@@ -168,6 +172,7 @@ def attach_peer(s, serve):
     s.state["endpoint"] = [peer.host, peer.port]
     return peer
 
+
 def tile_png(x, y):
     width = height = 128
     raw = bytearray()
@@ -175,11 +180,7 @@ def tile_png(x, y):
         raw.append(0)
         for column in range(width):
             road = column in range(56, 64) or row in range(76, 84)
-            raw.extend(
-                (225, 207, 154)
-                if road
-                else (170 + (x % 4) * 12, 200 + (y % 3) * 10, 180)
-            )
+            raw.extend((225, 207, 154) if road else (170 + (x % 4) * 12, 200 + (y % 3) * 10, 180))
 
     def chunk(kind, data):
         return (
@@ -195,6 +196,7 @@ def tile_png(x, y):
         + chunk(b"IDAT", zlib.compress(bytes(raw)))
         + chunk(b"IEND", b"")
     )
+
 
 def http_peer(s):
     def serve(connection, stop, publish):
@@ -253,6 +255,7 @@ def http_peer(s):
 
     return attach_peer(s, serve)
 
+
 def local_url(text, peer):
     url = urlsplit(str(text))
     if (
@@ -266,15 +269,18 @@ def local_url(text, peer):
         raise ValueError("Use this example's numeric HTTP endpoint")
     return url
 
+
 def network_manager(s):
     manager = s.qt.QtNetwork.QNetworkAccessManager(s.window)
     manager.setProxy(s.qt.QtNetwork.QNetworkProxy(s.qt.QtNetwork.QNetworkProxy.NoProxy))
     return s.keep("network_manager", manager)
 
+
 def request_for(s, text):
     request = s.qt.QtNetwork.QNetworkRequest(s.core.QUrl(text))
     request.setAttribute(s.qt.QtNetwork.QNetworkRequest.FollowRedirectsAttribute, False)
     return request
+
 
 def retire_reply(s, reply):
     for obj, signature, slot in list(s.handle.connections):
@@ -282,6 +288,7 @@ def retire_reply(s, reply):
             obj.disconnect(signature, slot)
             s.handle.connections.remove((obj, signature, slot))
     reply.deleteLater()
+
 
 def mercator(latitude, longitude, zoom):
     latitude = max(-85.05112878, min(85.05112878, float(latitude)))
@@ -382,9 +389,7 @@ FORTUNES = (
     "One small revision is still progress. 🌿",
 )
 
-FIXTURE = ("An owned local sample.\nNo outside service is contacted.\n" * 96).encode(
-    "utf-8"
-)
+FIXTURE = ("An owned local sample.\nNo outside service is contacted.\n" * 96).encode("utf-8")
 
 TOTAL = 50 * 1024 * 1024
 

@@ -1,9 +1,9 @@
 ---
 this_file: src_docs/md/insights/metric-controls.md
 tags:
-- PythonQt
+  - PythonQt
 categories:
-- Examples
+  - Examples
 ---
 
 # Synchronized advance controls

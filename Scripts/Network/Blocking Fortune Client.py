@@ -2,6 +2,7 @@
 # Clean-room implementation from clean-room-specs/79f3a23172968ad2.md
 # this_file: Scripts/Network/Blocking Fortune Client.py
 """Blocking Fortune Client with an owned local peer; no external server or font needed."""
+
 import queue
 import socket
 import threading
@@ -9,12 +10,17 @@ import time
 from fontlab_python_lessons import qt_demos as S
 from fontlab_python_lessons.qt_demos import value
 from fontlab_python_lessons.network_demos import (
-    Session, FORTUNES, fortune_frame, take_frame, attach_peer,
+    Session,
+    FORTUNES,
+    fortune_frame,
+    take_frame,
+    attach_peer,
 )
 
 TITLE = "Loopback fortunes"
 MAIN = False
 MODE = "blocking"
+
 
 def configure(s):
     import random
@@ -197,6 +203,7 @@ def configure(s):
     s.keep("poll", poll)
     s.keep("cancel", cancel)
 
+
 def build(qt):
     with Session(qt, TITLE, MAIN) as session:
         configure(session)
@@ -204,7 +211,11 @@ def build(qt):
 
 
 def main():
-    return S.launch(build, 'restored_blockingfortuneclient-79f3a23172968ad2', 'Blocking Fortune Client')
+    return S.launch(
+        build,
+        "restored_blockingfortuneclient-79f3a23172968ad2",
+        "Blocking Fortune Client",
+    )
 
 
 if __name__ == "__main__":

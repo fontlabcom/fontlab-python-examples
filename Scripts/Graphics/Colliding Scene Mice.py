@@ -2,6 +2,7 @@
 # Clean-room implementation from clean-room-specs/fcfaf9667206bbd6.md
 # this_file: Scripts/Graphics/Colliding Scene Mice.py
 """Show colliding scene mice using FontLab PythonQt; no font data is changed."""
+
 TITLE = "Moving scene"
 MAIN = False
 KIND = "mice"
@@ -381,7 +382,9 @@ def main():
     """Open a parented, retained modeless example in FontLab."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_collidingmice-fcfaf9667206bbd6', 'Colliding Scene Mice')
+    return launch(
+        build, "restored_collidingmice-fcfaf9667206bbd6", "Colliding Scene Mice"
+    )
 
 
 if __name__ == "__main__":

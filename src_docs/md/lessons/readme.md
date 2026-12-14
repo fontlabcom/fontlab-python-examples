@@ -2,7 +2,6 @@
 this_file: src_docs/md/lessons/readme.md
 ---
 
-
 # Learn FontLab models, forms and real-font workflows
 
 Sixteen Python3.11 menu entries cover current-font Qt models/forms and thirteen
@@ -12,24 +11,24 @@ The distribution is `fontlab-python-lessons`; import `fontlab_python_lessons`.
 
 ## Choose a lesson
 
-| FontLab menu | Result |
-| --- | --- |
-| Models > Glyph Name Filter | Filter real glyph names by prefix; explicitly select chosen rows. |
-| Models > Glyph Metrics Model | Read selected names, advances and left sidebearings in font order. |
-| Forms > Glyph Metrics Form | Load a Designer form; compare a hypothetical advance with a real glyph. |
-| GetGo Fonts > GetGo - Audit a Real Font | Report fixture metrics, encoding collisions and anchor policy. |
-| GetGo Fonts > GetGo - Arabic Text Coverage | Compare a text's Unicode scalars with actual encoding. This does not shape Arabic. |
-| GetGo Fonts > GetGo - Outline Pens and Intersections | Inspect contour bounds, areas, points and boundary intersections. |
-| GetGo Fonts > GetGo - Name a Disposable Derivative | Rename only the owned fixture copy; retain its license. |
-| GetGo Fonts > GetGo - Kerning and Classes Report | Read typed pairs, zero values and native class members. |
-| GetGo Fonts > GetGo - Masters Axes and Instances | Report designspace coordinates without changing the active master. |
-| GetGo Fonts > GetGo - Compare Master Topology | Compare contour/node types across the fixture's masters. |
-| GetGo Fonts > GetGo - Sidebearings from H | Give I the sidebearings of H on the owned copy. |
-| GetGo Fonts > GetGo - Widen Two Glyphs | Scale A/V nodes, anchors and advances on the owned copy. |
-| GetGo Fonts > GetGo - Export a TTF Geometry Subset | Write and reopen a new TrueType geometry subset. |
-| GetGo Fonts > GetGo - Export an OTF Geometry Subset | Write and reopen a new CFF geometry subset. |
-| GetGo Fonts > GetGo - Font Info Mini Tool | Show a detached information snapshot after closing its fixture. |
-| GetGo Fonts > GetGo - Compare Two Real Fonts | Compare names and widths using each font's own UPM. |
+| FontLab menu                                         | Result                                                                             |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Models > Glyph Name Filter                           | Filter real glyph names by prefix; explicitly select chosen rows.                  |
+| Models > Glyph Metrics Model                         | Read selected names, advances and left sidebearings in font order.                 |
+| Forms > Glyph Metrics Form                           | Load a Designer form; compare a hypothetical advance with a real glyph.            |
+| GetGo Fonts > GetGo - Audit a Real Font              | Report fixture metrics, encoding collisions and anchor policy.                     |
+| GetGo Fonts > GetGo - Arabic Text Coverage           | Compare a text's Unicode scalars with actual encoding. This does not shape Arabic. |
+| GetGo Fonts > GetGo - Outline Pens and Intersections | Inspect contour bounds, areas, points and boundary intersections.                  |
+| GetGo Fonts > GetGo - Name a Disposable Derivative   | Rename only the owned fixture copy; retain its license.                            |
+| GetGo Fonts > GetGo - Kerning and Classes Report     | Read typed pairs, zero values and native class members.                            |
+| GetGo Fonts > GetGo - Masters Axes and Instances     | Report designspace coordinates without changing the active master.                 |
+| GetGo Fonts > GetGo - Compare Master Topology        | Compare contour/node types across the fixture's masters.                           |
+| GetGo Fonts > GetGo - Sidebearings from H            | Give I the sidebearings of H on the owned copy.                                    |
+| GetGo Fonts > GetGo - Widen Two Glyphs               | Scale A/V nodes, anchors and advances on the owned copy.                           |
+| GetGo Fonts > GetGo - Export a TTF Geometry Subset   | Write and reopen a new TrueType geometry subset.                                   |
+| GetGo Fonts > GetGo - Export an OTF Geometry Subset  | Write and reopen a new CFF geometry subset.                                        |
+| GetGo Fonts > GetGo - Font Info Mini Tool            | Show a detached information snapshot after closing its fixture.                    |
+| GetGo Fonts > GetGo - Compare Two Real Fonts         | Compare names and widths using each font's own UPM.                                |
 
 The three model/form lessons use the current font. GetGo lessons use packaged
 fixtures, not the current font. All99licensed fonts, the source manifest and

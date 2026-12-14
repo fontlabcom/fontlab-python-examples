@@ -97,9 +97,20 @@ class Widget:
 class Event:
     """Close/drop/mouse event double recording accept and ignore."""
 
-    def __init__(self, mime: Any = None, *, point: tuple[int, int] = (0, 0),
-                 button: int = 1, buttons: int = 1) -> None:
-        self.mime, self.point, self._button, self._buttons = mime, point, button, buttons
+    def __init__(
+        self,
+        mime: Any = None,
+        *,
+        point: tuple[int, int] = (0, 0),
+        button: int = 1,
+        buttons: int = 1,
+    ) -> None:
+        self.mime, self.point, self._button, self._buttons = (
+            mime,
+            point,
+            button,
+            buttons,
+        )
         self.accepted = self.ignored = False
         self.action: Any = None
 
@@ -201,20 +212,47 @@ def make_qt(widget: type = Widget) -> NS:
             self.value = text
 
     gui = NS(
-        QWidget=widget, QListWidget=widget, QLabel=widget, QLineEdit=widget,
-        QPlainTextEdit=widget, QPushButton=widget, QComboBox=widget,
-        QVBoxLayout=widget, QHBoxLayout=widget, QDoubleSpinBox=widget,
-        QAbstractItemView=NS(ExtendedSelection=3), QApplication=Application, QDrag=Drag,
+        QWidget=widget,
+        QListWidget=widget,
+        QLabel=widget,
+        QLineEdit=widget,
+        QPlainTextEdit=widget,
+        QPushButton=widget,
+        QComboBox=widget,
+        QVBoxLayout=widget,
+        QHBoxLayout=widget,
+        QDoubleSpinBox=widget,
+        QAbstractItemView=NS(ExtendedSelection=3),
+        QApplication=Application,
+        QDrag=Drag,
     )
-    core = NS(Qt=NS(CopyAction=1, Window=2, WA_QuitOnClose=3, LeftButton=1,
-                    Tool=4, WindowStaysOnTopHint=0x40000, PlainText=5, WindowFlags=int), QMimeData=MimeData)
+    core = NS(
+        Qt=NS(
+            CopyAction=1,
+            Window=2,
+            WA_QuitOnClose=3,
+            LeftButton=1,
+            Tool=4,
+            WindowStaysOnTopHint=0x40000,
+            PlainText=5,
+            WindowFlags=int,
+        ),
+        QMimeData=MimeData,
+    )
     return NS(QtGui=gui, QtCore=core, clipboard=clipboard, drags=drags, Drag=Drag)
 
 
 def install_fly(monkeypatch: Any, qt: NS) -> NS:
     """Replace the ``fly`` package with doubles; return handles tests can tune."""
-    names = ("fly", "fly.ap", "fly.ap.core.signals.scope", "fly.ap.qt.properties",
-             "fly.ap.glyphs.character_map.capture", "fly.ap.core.scripting", "fly.ap.glyphs.catalog.model")
+    names = (
+        "fly",
+        "fly.ap",
+        "fly.ap.core.signals.scope",
+        "fly.ap.qt.properties",
+        "fly.ap.glyphs.character_map.capture",
+        "fly.ap.core.scripting",
+        "fly.ap.glyphs.catalog.model",
+    )
     modules = {name: ModuleType(name) for name in names}
     for name, module in modules.items():
         install_module(monkeypatch, name, module)
@@ -224,6 +262,9 @@ def install_fly(monkeypatch: Any, qt: NS) -> NS:
     modules["fly.ap.core.signals.scope"].Scope = Scope
     modules["fly.ap.qt.properties"].value = read_property
     modules["fly.ap.qt.properties"].start_drag_distance = drag_distance
-    return NS(root=root, scripting=modules["fly.ap.core.scripting"],
-              catalog=modules["fly.ap.glyphs.catalog.model"],
-              capture_module=modules["fly.ap.glyphs.character_map.capture"])
+    return NS(
+        root=root,
+        scripting=modules["fly.ap.core.scripting"],
+        catalog=modules["fly.ap.glyphs.catalog.model"],
+        capture_module=modules["fly.ap.glyphs.character_map.capture"],
+    )

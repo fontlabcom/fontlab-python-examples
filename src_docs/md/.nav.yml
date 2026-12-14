@@ -1,13 +1,13 @@
 nav:
-- index.md
-- collections.md
-- Current Scripts: current
-- spacing-worksheets.md
-- glyph-pattern-lab.md
-- elastic-component-graphs.md
-- Insights: insights
-- tags.md
-- topics.md
-- contribute.md
-- plugins.md
-- licenses.md
+  - index.md
+  - collections.md
+  - Current Scripts: current
+  - spacing-worksheets.md
+  - glyph-pattern-lab.md
+  - elastic-component-graphs.md
+  - Insights: insights
+  - tags.md
+  - topics.md
+  - contribute.md
+  - plugins.md
+  - licenses.md

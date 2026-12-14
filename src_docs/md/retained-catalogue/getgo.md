@@ -6,9 +6,11 @@ this_file: src_docs/md/retained-catalogue/getgo.md
 
 !!! note "Retained catalogue"
 
-    This page comes from the retained catalogue. Its launch instructions and native
-    results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
-    launcher. The documentation build does not rerun these examples.
+```
+This page comes from the retained catalogue. Its launch instructions and native
+results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
+launcher. The documentation build does not rerun these examples.
+```
 
 Thirteen original Apache-2.0 examples for FontLab 9. Each entry verifies a
 fixture SHA-256, copies its VFJ to a new temporary directory, opens that copy
@@ -194,8 +196,7 @@ request, keeping `run_python` calls to short setup/enqueue/poll operations. Pres
 a detached result/error receipt and poll it; a client timeout is not a native pass.
 
 Manifest `expected` entries are machine assertions (`path` plus exactly one of
-`equals`, `len`, `contains`, `gt`), executed by `_checks.assert_expected(result,
-row["expected"])`. Paths include dictionary keys, list indices and UI handle
+`equals`, `len`, `contains`, `gt`), executed by `_checks.assert_expected(result, row["expected"])`. Paths include dictionary keys, list indices and UI handle
 attributes. UI cleanup is explicitly `handle.close`. The manifest's
 `native_followups` retain save-prompt, metadata-renormalization, refreshed-bounds,
 segment-pen and Scripting-panel UI checks for the native worker.

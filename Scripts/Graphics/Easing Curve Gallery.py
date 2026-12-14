@@ -3,6 +3,7 @@
 # this_file: Scripts/Graphics/Easing Curve Gallery.py
 
 """Show easing curve gallery using FontLab PythonQt; no font data is changed."""
+
 from contextlib import contextmanager
 
 from fontlab_python_lessons.qt_demos import ExampleHandle
@@ -199,7 +200,7 @@ def main():
     """Open a parented, retained modeless example in FontLab."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_easing-bd6c8feb783ba845', 'Easing Curve Gallery')
+    return launch(build, "restored_easing-bd6c8feb783ba845", "Easing Curve Gallery")
 
 
 if __name__ == "__main__":

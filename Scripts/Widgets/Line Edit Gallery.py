@@ -3,6 +3,7 @@
 # this_file: Scripts/Widgets/Line Edit Gallery.py
 
 """Show line edit gallery using FontLab PythonQt; no font data is changed."""
+
 from fontlab_python_lessons import qt_demos as S
 
 
@@ -57,7 +58,7 @@ def main():
     """Open a parented, retained modeless example in FontLab."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_lineedits-84cb59e07adfae2c', 'Line Edit Gallery')
+    return launch(build, "restored_lineedits-84cb59e07adfae2c", "Line Edit Gallery")
 
 
 if __name__ == "__main__":

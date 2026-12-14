@@ -6,18 +6,20 @@ this_file: src_docs/md/retained-catalogue/categories/threads-processes.md
 
 !!! note "Retained catalogue"
 
-    This page comes from the retained catalogue. Its launch instructions and native
-    results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
-    launcher. The documentation build does not rerun these examples.
+```
+This page comes from the retained catalogue. Its launch instructions and native
+results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
+launcher. The documentation build does not rerun these examples.
+```
 
 4 records: 2 implemented, 2 blocked.
 
-| Example | Implementation | Native | Licence |
-| --- | --- | --- | --- |
-| [Official plugins](#official-plugins) | blocked | not run | Apache-2.0 |
-| [Official semaphores](#official-semaphores) | implemented | passed | Apache-2.0 |
-| [Official waitconditions](#official-waitconditions) | implemented | passed | Apache-2.0 |
-| [QtExamples main](#qtexamples-main) | blocked | not run | GPL-3.0-only |
+| Example                                             | Implementation | Native  | Licence      |
+| --------------------------------------------------- | -------------- | ------- | ------------ |
+| [Official plugins](#official-plugins)               | blocked        | not run | Apache-2.0   |
+| [Official semaphores](#official-semaphores)         | implemented    | passed  | Apache-2.0   |
+| [Official waitconditions](#official-waitconditions) | implemented    | passed  | Apache-2.0   |
+| [QtExamples main](#qtexamples-main)                 | blocked        | not run | GPL-3.0-only |
 
 ### Official plugins
 

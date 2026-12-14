@@ -1,9 +1,9 @@
 ---
 this_file: src_docs/md/insights/contour-scene.md
 tags:
-- PythonQt
+  - PythonQt
 categories:
-- Examples
+  - Examples
 ---
 
 # Contour graphics scene

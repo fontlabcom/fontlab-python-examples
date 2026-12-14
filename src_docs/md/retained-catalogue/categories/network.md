@@ -6,38 +6,40 @@ this_file: src_docs/md/retained-catalogue/categories/network.md
 
 !!! note "Retained catalogue"
 
-    This page comes from the retained catalogue. Its launch instructions and native
-    results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
-    launcher. The documentation build does not rerun these examples.
+```
+This page comes from the retained catalogue. Its launch instructions and native
+results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
+launcher. The documentation build does not rerun these examples.
+```
 
 24 records: 17 implemented, 7 blocked.
 
-| Example | Implementation | Native | Licence |
-| --- | --- | --- | --- |
-| [Official blockingfortuneclient](#official-blockingfortuneclient) | implemented | passed | Apache-2.0 |
-| [Official broadcastreceiver](#official-broadcastreceiver) | implemented | passed | Apache-2.0 |
-| [Official broadcastsender](#official-broadcastsender) | implemented | passed | Apache-2.0 |
-| [Official domtraversal](#official-domtraversal) | blocked | not run | Apache-2.0 |
-| [Official fancybrowser](#official-fancybrowser) | blocked | not run | Apache-2.0 |
-| [Official fortuneclient](#official-fortuneclient) | implemented | passed | Apache-2.0 |
-| [Official fortuneserver](#official-fortuneserver) | implemented | passed | Apache-2.0 |
-| [Official http](#official-http) | implemented | passed | Apache-2.0 |
-| [Official lightmaps](#official-lightmaps) | implemented | passed | Apache-2.0 |
-| [Official localfortuneclient](#official-localfortuneclient) | implemented | passed | Apache-2.0 |
-| [Official localfortuneserver](#official-localfortuneserver) | implemented | passed | Apache-2.0 |
-| [Official loopback](#official-loopback) | implemented | passed | Apache-2.0 |
-| [Official previewer](#official-previewer) | blocked | not run | Apache-2.0 |
-| [Official simpleselector](#official-simpleselector) | blocked | not run | Apache-2.0 |
-| [Official stylesheet](#official-stylesheet) | implemented | passed | Apache-2.0 |
-| [Official threadedfortuneserver](#official-threadedfortuneserver) | implemented | passed | Apache-2.0 |
-| [PyQt Thread 01_single_threaded](#pyqt-thread-01_single_threaded) | implemented | passed | MIT |
-| [PyQt Thread 02_multithreaded](#pyqt-thread-02_multithreaded) | implemented | passed | MIT |
-| [PyQt Thread 03_with_threadutil](#pyqt-thread-03_with_threadutil) | implemented | passed | MIT |
-| [QtExamples customcompleter/google_search](#qtexamples-customcompletergoogle_search) | implemented | passed | GPL-3.0-only |
-| [QtExamples multimedia/audiodevices/audiodevicesbase_ui](#qtexamples-multimediaaudiodevicesaudiodevicesbase_ui) | blocked | not run | GPL-3.0-only |
-| [QtExamples network/googlesuggest/main](#qtexamples-networkgooglesuggestmain) | blocked | not run | GPL-3.0-only |
-| [QtExamples network/loopback/main](#qtexamples-networkloopbackmain) | implemented | passed | GPL-3.0-only |
-| [QtExamples websockets/sslechoserver/main](#qtexamples-websocketssslechoservermain) | blocked | not run | GPL-3.0-only |
+| Example                                                                                                         | Implementation | Native  | Licence      |
+| --------------------------------------------------------------------------------------------------------------- | -------------- | ------- | ------------ |
+| [Official blockingfortuneclient](#official-blockingfortuneclient)                                               | implemented    | passed  | Apache-2.0   |
+| [Official broadcastreceiver](#official-broadcastreceiver)                                                       | implemented    | passed  | Apache-2.0   |
+| [Official broadcastsender](#official-broadcastsender)                                                           | implemented    | passed  | Apache-2.0   |
+| [Official domtraversal](#official-domtraversal)                                                                 | blocked        | not run | Apache-2.0   |
+| [Official fancybrowser](#official-fancybrowser)                                                                 | blocked        | not run | Apache-2.0   |
+| [Official fortuneclient](#official-fortuneclient)                                                               | implemented    | passed  | Apache-2.0   |
+| [Official fortuneserver](#official-fortuneserver)                                                               | implemented    | passed  | Apache-2.0   |
+| [Official http](#official-http)                                                                                 | implemented    | passed  | Apache-2.0   |
+| [Official lightmaps](#official-lightmaps)                                                                       | implemented    | passed  | Apache-2.0   |
+| [Official localfortuneclient](#official-localfortuneclient)                                                     | implemented    | passed  | Apache-2.0   |
+| [Official localfortuneserver](#official-localfortuneserver)                                                     | implemented    | passed  | Apache-2.0   |
+| [Official loopback](#official-loopback)                                                                         | implemented    | passed  | Apache-2.0   |
+| [Official previewer](#official-previewer)                                                                       | blocked        | not run | Apache-2.0   |
+| [Official simpleselector](#official-simpleselector)                                                             | blocked        | not run | Apache-2.0   |
+| [Official stylesheet](#official-stylesheet)                                                                     | implemented    | passed  | Apache-2.0   |
+| [Official threadedfortuneserver](#official-threadedfortuneserver)                                               | implemented    | passed  | Apache-2.0   |
+| [PyQt Thread 01_single_threaded](#pyqt-thread-01_single_threaded)                                               | implemented    | passed  | MIT          |
+| [PyQt Thread 02_multithreaded](#pyqt-thread-02_multithreaded)                                                   | implemented    | passed  | MIT          |
+| [PyQt Thread 03_with_threadutil](#pyqt-thread-03_with_threadutil)                                               | implemented    | passed  | MIT          |
+| [QtExamples customcompleter/google_search](#qtexamples-customcompletergoogle_search)                            | implemented    | passed  | GPL-3.0-only |
+| [QtExamples multimedia/audiodevices/audiodevicesbase_ui](#qtexamples-multimediaaudiodevicesaudiodevicesbase_ui) | blocked        | not run | GPL-3.0-only |
+| [QtExamples network/googlesuggest/main](#qtexamples-networkgooglesuggestmain)                                   | blocked        | not run | GPL-3.0-only |
+| [QtExamples network/loopback/main](#qtexamples-networkloopbackmain)                                             | implemented    | passed  | GPL-3.0-only |
+| [QtExamples websockets/sslechoserver/main](#qtexamples-websocketssslechoservermain)                             | blocked        | not run | GPL-3.0-only |
 
 ### Official blockingfortuneclient
 

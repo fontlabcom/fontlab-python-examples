@@ -10,13 +10,27 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 DRAWING_TITLES = (
-    "Linear Gradient Swatches", "Radial Gradient Light", "Conical Gradient Wheel",
-    "Pen Dash Gallery", "Stroke Join Gallery", "Bezier Construction",
-    "Path Boolean Gallery", "Text Along A Curve", "Painter Transform Gallery",
-    "Path Clipping", "Composition Gallery", "Hatch Pattern Gallery",
-    "Antialiasing Comparison", "Painter Opacity Layers", "Path Fill Rules",
-    "Path Stroke Outline", "Rounded Label Drawing", "Picture Recording",
-    "Image PNG Export", "Mouse Stroke Canvas", "Animated Orbit",
+    "Linear Gradient Swatches",
+    "Radial Gradient Light",
+    "Conical Gradient Wheel",
+    "Pen Dash Gallery",
+    "Stroke Join Gallery",
+    "Bezier Construction",
+    "Path Boolean Gallery",
+    "Text Along A Curve",
+    "Painter Transform Gallery",
+    "Path Clipping",
+    "Composition Gallery",
+    "Hatch Pattern Gallery",
+    "Antialiasing Comparison",
+    "Painter Opacity Layers",
+    "Path Fill Rules",
+    "Path Stroke Outline",
+    "Rounded Label Drawing",
+    "Picture Recording",
+    "Image PNG Export",
+    "Mouse Stroke Canvas",
+    "Animated Orbit",
 )
 PATHS = [ROOT / "Scripts/Drawing" / f"{title}.py" for title in DRAWING_TITLES]
 PATHS.append(ROOT / "Scripts/Graphics/Graphics Scene Shapes.py")
@@ -56,7 +70,9 @@ def test_png_when_encoder_fails_then_partial_file_removed(tmp_path, monkeypatch)
     assert list(tmp_path.iterdir()) == []
 
 
-def test_png_when_encoder_succeeds_then_return_existing_unique_path(tmp_path, monkeypatch):
+def test_png_when_encoder_succeeds_then_return_existing_unique_path(
+    tmp_path, monkeypatch
+):
     module = load(ROOT / "Scripts/Drawing/Image PNG Export.py")
     monkeypatch.setattr(module.tempfile, "tempdir", str(tmp_path))
     image = SimpleNamespace(save=lambda *args: True)
@@ -104,7 +120,11 @@ def test_paint_when_drawing_raises_then_painter_ended(path, monkeypatch, capsys)
     assert "drawing failed" in capsys.readouterr().out
 
 
-@pytest.mark.parametrize("path", [p for p in PATHS if p.stem not in {"Image PNG Export", "Graphics Scene Shapes"}], ids=lambda path: path.stem)
+@pytest.mark.parametrize(
+    "path",
+    [p for p in PATHS if p.stem not in {"Image PNG Export", "Graphics Scene Shapes"}],
+    ids=lambda path: path.stem,
+)
 def test_canvas_when_constructed_then_close_deletes_native_widget(path):
     attributes = {}
 
@@ -136,7 +156,9 @@ def test_canvas_when_constructed_then_close_deletes_native_widget(path):
 def test_animation_when_closed_then_timer_stops_before_accept():
     module = load(ROOT / "Scripts/Drawing/Animated Orbit.py")
     calls = []
-    owner = SimpleNamespace(orbit_timer_id=17, killTimer=lambda value: calls.append(value))
+    owner = SimpleNamespace(
+        orbit_timer_id=17, killTimer=lambda value: calls.append(value)
+    )
     event = SimpleNamespace(accept=lambda: calls.append("accepted"))
     panel = module.panel_type(None, SimpleNamespace(QWidget=object))
     panel.closeEvent(owner, event)
@@ -154,6 +176,12 @@ def test_stem_blend_when_native_snaps_to_integers_then_outline_matches():
 def test_stem_blend_when_point_moves_or_kind_changes_then_outline_differs():
     module = load(ROOT / "Scripts/Drawing/Stem Blend.py")
     wanted = [(True, [(152.391, 0.0, True)], False)]
-    assert not module.stored_outline_matches([(True, [(153.0, 0.0, True)], False)], wanted)
-    assert not module.stored_outline_matches([(True, [(152.2, 0.0, True)], False)], wanted)
-    assert not module.stored_outline_matches([(True, [(152.0, 0.0, False)], False)], wanted)
+    assert not module.stored_outline_matches(
+        [(True, [(153.0, 0.0, True)], False)], wanted
+    )
+    assert not module.stored_outline_matches(
+        [(True, [(152.2, 0.0, True)], False)], wanted
+    )
+    assert not module.stored_outline_matches(
+        [(True, [(152.0, 0.0, False)], False)], wanted
+    )

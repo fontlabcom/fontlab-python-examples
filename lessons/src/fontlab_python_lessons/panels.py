@@ -1,6 +1,7 @@
 # this_file: lessons/src/fontlab_python_lessons/panels.py
 # SPDX-License-Identifier: Apache-2.0
 """Teach native list/table models using real current-font data and safe actions."""
+
 from typing import Any
 
 from fly import qt
@@ -16,7 +17,9 @@ class GlyphNameFilter(LessonDialog):
 
     def __init__(self, parent: Any = None) -> None:
         LessonDialog.__init__(self, parent, "Glyph Name Filter", "glyph-name-filter")
-        self.subtitle.setText("Filter names in font order. Select changes only Font window selection.")
+        self.subtitle.setText(
+            "Filter names in font order. Select changes only Font window selection."
+        )
         self.start(self.build)
 
     def build(self) -> None:
@@ -47,7 +50,9 @@ class GlyphNameFilter(LessonDialog):
         self.visible_names = filtered(scanned.names, str(self.query.text))
         self.set_model(qt.QtGui.QStringListModel(list(self.visible_names), self))
         self.select_button.setEnabled(bool(self.visible_names))
-        self.status.setText(f"{len(self.visible_names)} of {len(scanned.names)} glyphs · {scanned.master}")
+        self.status.setText(
+            f"{len(self.visible_names)} of {len(scanned.names)} glyphs · {scanned.master}"
+        )
 
     def select(self) -> None:
         """Select chosen visible rows; refuse stale source before any selection edit."""
@@ -66,7 +71,9 @@ class GlyphMetricsModel(LessonDialog):
 
     def __init__(self, parent: Any = None) -> None:
         LessonDialog.__init__(self, parent, "Glyph Metrics Model", "glyph-metrics-model")
-        self.subtitle.setText("Read-only table model. Refresh adopts the current selection and master. — means unavailable.")
+        self.subtitle.setText(
+            "Read-only table model. Refresh adopts the current selection and master. — means unavailable."
+        )
         self.start(self.build)
 
     def build(self) -> None:
@@ -83,4 +90,6 @@ class GlyphMetricsModel(LessonDialog):
         self.set_model(metrics_model(qt, scanned.rows, self))
         self.view.resizeColumnsToContents()
         self.snapshot = scanned
-        self.status.setText(f"{len(scanned.rows)} selected glyphs · {scanned.master}. Refresh after edits.")
+        self.status.setText(
+            f"{len(scanned.rows)} selected glyphs · {scanned.master}. Refresh after edits."
+        )

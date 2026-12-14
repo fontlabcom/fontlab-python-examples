@@ -3,6 +3,7 @@
 # this_file: Scripts/Widgets/Date And Time Editor.py
 
 """Show date and time editor using FontLab PythonQt; no font data is changed."""
+
 from fontlab_python_lessons import qt_demos as S
 
 
@@ -43,7 +44,9 @@ def main():
     """Open a parented, retained modeless example in FontLab."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_datetimeedit-7ba49e67588b1329', 'Date And Time Editor')
+    return launch(
+        build, "restored_datetimeedit-7ba49e67588b1329", "Date And Time Editor"
+    )
 
 
 if __name__ == "__main__":

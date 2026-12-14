@@ -6,17 +6,19 @@ this_file: src_docs/md/retained-catalogue/categories/richtext.md
 
 !!! note "Retained catalogue"
 
-    This page comes from the retained catalogue. Its launch instructions and native
-    results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
-    launcher. The documentation build does not rerun these examples.
+```
+This page comes from the retained catalogue. Its launch instructions and native
+results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
+launcher. The documentation build does not rerun these examples.
+```
 
 3 records: 3 implemented, 0 blocked.
 
-| Example | Implementation | Native | Licence |
-| --- | --- | --- | --- |
-| [Official calendar](#official-calendar) | implemented | passed | Apache-2.0 |
-| [Official orderform](#official-orderform) | implemented | passed | Apache-2.0 |
-| [Official syntaxhighlighter](#official-syntaxhighlighter) | implemented | passed | Apache-2.0 |
+| Example                                                   | Implementation | Native | Licence    |
+| --------------------------------------------------------- | -------------- | ------ | ---------- |
+| [Official calendar](#official-calendar)                   | implemented    | passed | Apache-2.0 |
+| [Official orderform](#official-orderform)                 | implemented    | passed | Apache-2.0 |
+| [Official syntaxhighlighter](#official-syntaxhighlighter) | implemented    | passed | Apache-2.0 |
 
 ### Official calendar
 

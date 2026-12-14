@@ -42,7 +42,10 @@ def coerce(name: str, raw: Any) -> Any:
 
 
 def load(settings: Any) -> dict[str, Any]:
-    return {name: coerce(name, settings.value(name, default)) for name, default in DEFAULTS.items()}
+    return {
+        name: coerce(name, settings.value(name, default))
+        for name, default in DEFAULTS.items()
+    }
 
 
 def save(settings: Any, values: dict[str, Any]) -> None:
@@ -90,8 +93,11 @@ def build(parent: Any) -> Any:
 
     def current() -> dict[str, Any]:
         # Qt properties may come back as values or as bound methods; accept both.
-        return {"sample": str(read(sample, "text")), "size": int(read(size, "value")),
-                "uppercase": bool(read(upper, "checked"))}
+        return {
+            "sample": str(read(sample, "text")),
+            "size": int(read(size, "value")),
+            "uppercase": bool(read(upper, "checked")),
+        }
 
     def do_save(*args: Any) -> None:
         try:

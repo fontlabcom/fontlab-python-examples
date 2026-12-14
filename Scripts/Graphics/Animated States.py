@@ -3,6 +3,7 @@
 # this_file: Scripts/Graphics/Animated States.py
 
 """Show animated states using FontLab PythonQt; no font data is changed."""
+
 from contextlib import contextmanager
 
 from fontlab_python_lessons.qt_demos import ExampleHandle
@@ -166,7 +167,7 @@ def main():
     """Open a parented, retained modeless example in FontLab."""
     from fontlab_python_lessons.qt_demos import launch
 
-    return launch(build, 'restored_states-29f6a7d0a3bb6813', 'Animated States')
+    return launch(build, "restored_states-29f6a7d0a3bb6813", "Animated States")
 
 
 if __name__ == "__main__":
