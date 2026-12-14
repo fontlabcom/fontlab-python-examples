@@ -66,7 +66,7 @@
       
     
     
-      <link rel="stylesheet" href="../stylesheets/local.css?v=ca82e07c27">
+      <link rel="stylesheet" href="../stylesheets/local.css?v=d00f12f749">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -11272,10 +11272,11 @@
 <h1 id="real-getgo-fonts-disposable-working-copies">Real GetGo fonts, disposable working copies</h1>
 <div class="admonition note">
 <p class="admonition-title">Retained catalogue</p>
-<p>This page comes from the retained catalogue. Its launch instructions and native
-results describe the earlier tree, archived externally with historical prefix <code>rescued/part2</code>, rather than the current
-launcher. The documentation build does not rerun these examples.</p>
 </div>
+<div class="highlight"><pre><span></span><code>This page comes from the retained catalogue. Its launch instructions and native
+results describe the earlier tree, archived externally with historical prefix `rescued/part2`, rather than the current
+launcher. The documentation build does not rerun these examples.
+</code></pre></div>
 <p>Thirteen original Apache-2.0 examples for FontLab 9. Each entry verifies a
 fixture SHA-256, copies its VFJ to a new temporary directory, opens that copy
 and closes exactly that package in <code>finally</code>. Copy paths are resolved before opening
@@ -11422,8 +11423,7 @@ can exceed it. Use the Scripting panel or an event-loop callback outside the
 request, keeping <code>run_python</code> calls to short setup/enqueue/poll operations. Preserve
 a detached result/error receipt and poll it; a client timeout is not a native pass.</p>
 <p>Manifest <code>expected</code> entries are machine assertions (<code>path</code> plus exactly one of
-<code>equals</code>, <code>len</code>, <code>contains</code>, <code>gt</code>), executed by <code>_checks.assert_expected(result,
-row["expected"])</code>. Paths include dictionary keys, list indices and UI handle
+<code>equals</code>, <code>len</code>, <code>contains</code>, <code>gt</code>), executed by <code>_checks.assert_expected(result, row["expected"])</code>. Paths include dictionary keys, list indices and UI handle
 attributes. UI cleanup is explicitly <code>handle.close</code>. The manifest's
 <code>native_followups</code> retain save-prompt, metadata-renormalization, refreshed-bounds,
 segment-pen and Scripting-panel UI checks for the native worker.</p>
