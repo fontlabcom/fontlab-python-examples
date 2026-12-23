@@ -14,10 +14,12 @@ this_file: TODO.md
 - [ ] Verify standalone Node Table refresh after native Undo/Redo, selection side effects, exact rows and save/reopen on glyph b.
 - [ ] Qualify fractional coordinate rounding for both stem writers across Apply/Undo/Redo and save/reopen, including ordinary-layer roles and topology.
 - [ ] Qualify remaining metadata, contour, kerning and layer writers against complete fonts and unchanged cross-font sources.
+- [ ] Verify Copy Layers From Font Mask mode in installed FontLab 9.2, including refusal of service masks, foreground preservation, Undo/Redo and save/reopen.
 - [ ] Add targeted App auto-layer refusal for kerning imports and check that repeated whole-font scans are gone.
 - [ ] Qualify the App route-A zone writer on the current tuple, including all-master history, refusals, tags/locks and saved/reopened font preservation.
 - [ ] Rerun the exact Task 6b uv gate and current core, Lessons, dependent and per-module coverage checks on the reviewed tuple, including refusal reporting and ordinary wheel/sdist installs.
-- [ ] Reconcile the inventories for fly-january 0.4.0 or later (remote theme assets), pass the strict build and docs suite, and verify the generated catalogue and immutable source links.
-- [ ] Complete independent privacy, notices, transitive licence and source-availability review, then qualify accessibility, main CI, Pages settings and live routes when authorized.
+- [ ] Reconcile the asset inventories with the docs lock, including the mismatched lock digest, pass the strict build and docs suite, and verify the generated catalogue and immutable source links.
+- [ ] Correct the Scriptmix Open Contours path in the Path Problem Report source description and check that it survives catalogue generation.
+- [ ] Complete independent privacy, notices, transitive licence and source-availability review, then qualify accessibility, light theme, main CI, Pages settings and live routes when authorized.
 - [ ] Reconcile concurrent changes and consumers, obtain independent review, run the applicable delivery gates and verify the remote head and CI.
 - [ ] After qualified main integration, inventory branches and files, preserve unique work and remove only proven stale items.

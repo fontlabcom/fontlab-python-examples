@@ -17,21 +17,24 @@ repository's documentation site, not the runtime package.
 ## Install
 
 Open `install.vfpy` in FontLab 9 by double-clicking or dropping it onto FontLab.
-The stub uses [fontlab-instamix](https://github.com/fontlabcom/fontlab-python-instamix)
-to install the packages and menu scripts; it installs Instamix first if needed.
+The stub uses [fontlab-python-instamix](https://github.com/fontlabcom/fontlab-python-instamix)
+to install the packages and menu scripts. It installs or updates Instamix
+when the required installer APIs are missing.
 Restart FontLab after installation.
 
 If you also use [Scriptmix](https://github.com/fontlabcom/fontlab-python-scriptmix),
 update Scriptmix first and Examples second. Some scripts moved from Scriptmix
-to Examples. In the wrong order this installer stops and changes none of these
-scripts. Update Scriptmix, then open this `install.vfpy` again.
+to Examples. If the installer reports a conflict with Scriptmix, update
+Scriptmix and open this `install.vfpy` again.
 
-Use FontLab's embedded Python 3.11 arm64 and supplied PythonQt, with
-`fontlab-fly`, `fontlab-fontlabapp>=1.2.44` and `fontlab-python-lessons` installed.
+Use FontLab's embedded Python 3.11 and supplied PythonQt. For the full menu,
+install `fontlab-fly>=1.3.0`, `fontlab-fontlabapp>=1.2.44` and
+`fontlab-python-lessons`.
 Copy Layers From Font uses App’s Mask mode to copy outlines into embedded
 masks while preserving the foreground, anchors and width.
-Each script's Setup text states any additional requirements. The Lessons
-`fonttools` extra is needed for pen and export lessons.
+Each script's Setup text states its requirements. Both Font Reference Image
+Viewers can run with App 1.2.28. The Lessons `fonttools` extra installs
+fontTools 4.59 or later for the GetGo outline pen and binary export lessons.
 
 For manual menu installation, copy the desired category folders from `Scripts/`
 into a FontLab Scripts location. Keep one category level and one copy of each
@@ -44,8 +47,8 @@ Use Refresh after switching fonts or layers when the panel offers it.
 
 ## Menu categories
 
-The catalogue contains **216 standalone menu scripts in 35 categories**, including 66 restored
-in Task 6b. Each restoration retains its original licence and attribution.
+The catalogue contains **216 standalone menu scripts in 35 categories**.
+Restored examples retain their original licences and credits.
 
 - **Components:** paint badges with component and contour counts.
 - **Contours:** nodes, slopes, handles and the TGlyph editor.
@@ -87,22 +90,29 @@ in Task 6b. Each restoration retains its original licence and attribution.
 
 ## Development
 
-Compile and test without importing FontLab's native modules:
+Run the menu tests outside FontLab. On Apple silicon, use arm64 Python 3.11,
+full PySide6 and reviewed sibling App and Fly checkouts. Use a disposable clone
+for this suite because the catalogue test regenerates Markdown.
 
 ```sh
-QT_QPA_PLATFORM=offscreen PYTHONPATH="../fontlab-fontlabapp/src:../fontlab-fly/src" \
-  uv run --no-project --python cpython-3.11-macos-aarch64-none --with pytest --with PySide6 python -m pytest -q tests
-./build.sh
+EXAMPLES_APP_SOURCE="$PWD/../fontlab-fontlabapp/src/fontlabapp" \
+  QT_QPA_PLATFORM=offscreen PYTHONPATH="../fontlab-fontlabapp/src:../fontlab-fly/src" \
+  PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
+  uv run --no-project --python cpython-3.11-macos-aarch64-none \
+  --with pytest --with PySide6 python -B -m pytest -q -p no:cacheprovider tests
 ```
 
-Some tests require the reviewed App/Fly source checkouts or optional Qt test
-bindings. For a non-sibling App checkout, set `EXAMPLES_APP_SOURCE` to its
-`src/fontlabapp` directory and add its `src` directory to `PYTHONPATH`.
-The build creates a Python 3.13 environment from the [docs hash lock](src_docs/requirements.txt)
-and runs ProperDocs in strict mode with [src_docs/mkdocs.yml](src_docs/mkdocs.yml).
-The site uses fly-january 0.4.0 or later (remote theme assets) with the FontLab menu and footer. Once the
-dependencies are cached, use `./build.sh --offline` to rebuild `docs/`. Offline tests and builds
-do not verify native FontLab behaviour.
+The App checkout needs its reachable release tags for the viewer floor check.
+For an App checkout elsewhere, adjust `EXAMPLES_APP_SOURCE` and `PYTHONPATH`.
+
+Run `./build.sh` to regenerate the menu catalogue and build `docs/`.
+It creates a Python 3.13 environment, installs the
+[hash-locked dependencies](src_docs/requirements.txt), including fly-january
+0.4.0, and runs ProperDocs in strict mode with
+[src_docs/mkdocs.yml](src_docs/mkdocs.yml). Use `./build.sh --offline` when
+Python 3.13 and the packages are cached. The site uses remote theme assets.
+Use `./build.sh --serve` for a local preview. These checks cover source and
+docs. Native FontLab behaviour requires a separate check.
 
 ## Licence
 

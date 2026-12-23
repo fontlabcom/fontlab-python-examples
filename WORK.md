@@ -2,6 +2,24 @@
 this_file: WORK.md
 ---
 
+## 2026-12-23 — Release 1.2.14 preparation
+
+Updated the install and test instructions, consolidated the release notes and
+reviewed the remaining acceptance checks. The branch adds 28 menu examples,
+uses App's Mask mode for Copy Layers From Font, restores pinned GetGo files
+and fixes Event Log startup.
+
+Earlier records show 108 focused menu checks, ten Copy Layers and App floor
+checks, and ten docs source snapshot checks passed. The earlier full
+offscreen run had 565 passes and 14 GetGo failures before the pinned GetGo
+files were restored. The release documentation review verified the current
+26 GetGo menu hashes, 104 fixture resource hashes, 216 menu source links and
+313 retained source targets directly. The docs inventory lists the correct
+package versions, but its recorded lock digest differs from the current lock.
+
+Rerun the full suites and strict docs build on the reviewed release set.
+Installed and native checks, Windows, light theme, CI and publication are open.
+
 ## 2026-12-23 — Issue 280 T14b
 
 Checked all 216 menu scripts for `getMaskLayer`, `removeLayer` and
@@ -75,7 +93,7 @@ installation or native FontLab run. Refresh immutable links after commit.
 | `Scripts/Utilities/Reference Image Viewer App.py` | `Scripts/Tools/Font Reference Image Viewer.py` |
 | `Scripts/Utilities/Text Holder.py` | `Scripts/Utilities/Text Holder.py` |
 
-## 2026-11-24 — Current checkout
+## 2026-11-24 — Earlier checkout
 
 The v1.2.12 GitHub release contains the Issue 271 installer update. Documentation CI passed on `66cc665`. Native installer checks on macOS and Windows remain open.
 

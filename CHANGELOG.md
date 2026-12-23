@@ -2,7 +2,9 @@
 this_file: CHANGELOG.md
 ---
 
-## 2026-12-23 — Issue 280 T56 — Event Log and catalogue links
+## 1.2.14 — 2026-12-23
+
+### 2026-12-23 — Issue 280 T56 — Event Log and catalogue links
 
 - **Reports > Event Log** opens in a new FontLab session. It used the App
   dialog helpers without importing them, so it failed unless another script had
@@ -13,15 +15,22 @@ this_file: CHANGELOG.md
   They now point to commit `15243e6`, the last one with these files. Four other
   links named files that were never written; they are plain text now.
 - The README says to update Scriptmix first and Examples second.
+- The Event Log regression uses a simulated host (`382ce00`). The catalogue
+  and site were rebuilt in `c49a264`.
+- Updated the Scriptmix Open Contours path in the catalogue (`d1f1dfe`).
+  The rebuild restored the old path from the script's docstring. The
+  corrected path appears in [the collections guide](src_docs/md/collections.md).
 
-## 2026-12-23 — Issue 280 T52 — Pinned GetGo files restored
+### 2026-12-23 — Issue 280 T52 — Pinned GetGo files restored
 
 - v1.2.13 reformatted 26 GetGo menu scripts and the packaged GetGo
   `manifest.json`, so they no longer matched the recorded SHA-256 values. The
   recorded bytes are in Git history (`cd149b5`, `26f4579`, `c0f9223`) and are
   restored. Only quotes and indentation differed. Do not format these files.
 
-## 2026-12-23 — Issue 280 T14b — Copy Layers From Font
+Restoration: `f2f05e2`.
+
+### 2026-12-23 — Issue 280 T14b — Copy Layers From Font
 
 - Mask mode now uses App's shared panel for FontLab 9.2 embedded masks.
   Copying outlines preserves the destination foreground, anchors and width.
@@ -29,7 +38,9 @@ this_file: CHANGELOG.md
 - Raised the menu installer requirement to App 1.2.44. Ten focused checks
   passed. The [full suite](WORK.md) retained its 14 known failures.
 
-## 2026-12-23 — Scriptmix teaching examples
+Mask mode and installer floor: `20bf6fd`.
+
+### 2026-12-23 — Scriptmix teaching examples
 
 - Added 28 scripts including 18 Font UI Lab examples. The catalogue now lists
   216 scripts in 35 categories. The existing Tools finder and viewer cover
@@ -40,6 +51,12 @@ this_file: CHANGELOG.md
 - Updated both Font Reference Image Viewer Setup lines to App>=1.2.28.
   All four viewer floor tests passed against the sibling App release tags,
   including the shortcut fix and both viewer entry points.
+
+Scriptmix menu import and viewer Setup changes: `8c6f264`.
+
+### 2026-12-14 — Documentation output
+
+- Rebuilt the generated site after v1.2.13 (`0da5194`).
 
 ## 2026-11-19 — Viewer App release history
 

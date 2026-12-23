@@ -26,6 +26,8 @@ launcher is archived; the current checkout does not install that package.
 
 For ready-to-use type design tools, see
 [Scriptmix](https://fontlabcom.github.io/fontlab-python-scriptmix/).
+For a master-wide open contour check in Scriptmix, choose
+**Reports → Geometry Audit → Open Contours**, then **Refresh** and **Select glyphs**.
 To study how those widgets work together, try [Font UI Lab](current/font-ui-lab/index.md).
 Keep an archived example's resources beside its source when inspecting it.
 The archive is retained for migration and recovery; it is not installed by this site.
@@ -42,8 +44,6 @@ Each workflow has one canonical menu entry; consolidated workflows are reached
 through their Lab menus. Historical catalogues remain available for reference,
 but their archived launchers and export provider are not installed.
 
-The matching Lessons package source now lives in the repository's `lessons/`
-folder. It includes all sixteen packaged menu entries, the form resource and99
-licensed GetGo fonts with provenance. Root documentation dependencies remain
-separate from that Python3.11 runtime package. No live FontLab install is changed
-by building or verifying either project.
+The Lessons package in `lessons/` includes sixteen menu entries, a form and
+99 licensed GetGo fonts with provenance. Lessons runs on FontLab's Python 3.11.
+The documentation build uses a separate Python environment.

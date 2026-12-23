@@ -2,11 +2,11 @@
 this_file: AGENTS.md
 ---
 
-## Current scope — 2026-11-05
+## Current scope
 
-Issue 230 documentation reconciliation is current. Issue 123 remains paused. The qualified Issue 207 isolated candidate is separate from canonical source, installed artifacts, native acceptance and publication. Reconcile that candidate with later work before integration. Issue 210 specifies future architecture; Issue 211 retains unfinished follow-up checks. Retained dated receipts describe their original source and acceptance surface only.
+Issue 280 prepares the 1.2.14 release. Issue 123 remains paused. The qualified Issue 207 isolated candidate is separate from canonical source, installed artifacts, native acceptance and publication. Reconcile that candidate with later work before integration. Issue 210 specifies future architecture; Issue 211 retains unfinished follow-up checks. Retained dated receipts describe their original source and acceptance surface only.
 
-Canonical source inspected for this proposal: `7de2bf9120af`. This is a dated source observation, not an installed or native acceptance claim.
+The 2026-11-05 documentation review inspected `7de2bf9120af`. This is a dated source observation, not an installed or native acceptance claim.
 
 Keep all lesson, original-source and destination-hash contracts while updating examples for reviewed App/provider migrations.
 
@@ -14,9 +14,15 @@ Qualify the installed cohort, actual owned native workflows, whole-font/history,
 
 ## Organization and checks
 
-`Scripts/` contains examples; `lessons/` is a separate runtime distribution with candidate tests; `tests/` checks menus/provenance; `src_docs/` and `tests_docs/` own the catalogue website.
+`Scripts/` contains menu examples. `examples/` contains standalone examples.
+`lessons/` is a separate runtime distribution with candidate tests. `tests/`
+covers menus, provenance and behaviour. The site uses `src_docs/` and
+`tests_docs/`. The catalogue generator rewrites `src_docs/md/current/` and
+updates the menu count in `src_docs/md/index.md`. The rendered site is in `docs/`.
 
-Use README Tests and lint for separate arm64 Python 3.11 core/TypeRig-derived checks and offscreen lessons tests. Prepare the separate Python 3.13 hash-locked docs environment following README before `tests_docs`. Use real reviewed App artifact versions, never pretend build metadata.
+See README Development and the commands below for the arm64 Python 3.11 menu
+and offscreen Lessons tests. Prepare the separate Python 3.13 hash-locked docs
+environment before running `tests_docs`. Use real reviewed App artifact versions, never pretend build metadata.
 
 # FontLab Python examples
 
@@ -54,33 +60,37 @@ Provide useful FontLab menu examples and a separately packaged Lessons runtime.
 - General UI and native FontLab helpers belong in `fontlabapp`. `fontport` is fontParts/UFO only; `glyport` is Glyphs.app compatibility only. Scripts use App through `fly.ap`.
 - Teach canonical domain imports, such as `fly.ap.core.scripting` and
   `fly.ap.glyphs.catalog.model`. Fontport editors live in `fly.ap.fontui`.
-- `python -B tools/migrate_app_paths.py --check` audits API path migration against
-  the sibling App alias table; migration fixtures intentionally retain old inputs.
+- Check API path migrations against the reviewed App alias table.
 - The root project is documentation-only and requires Python 3.12+. Runtime packaging is in `lessons/pyproject.toml`.
 
 ## Checks
 
-Run from the root. Use reviewed sibling App, Fly and Scriptmix checkouts. Set
-`FONTLAB_REFERENCE_ROOT` to the reviewed workspace with Echopy Qt stubs and API
-docs. uv needs a writable package cache. Core and TypeRig-derived tests require
-separate processes because they use different App/Fly loading arrangements.
+Run from the root with a writable uv cache. Use reviewed App and Fly checkouts
+for tests that load their sources, and retain the App release tags for the
+viewer minimum check. Use a reviewed Scriptmix checkout for migration
+compatibility checks. Use a disposable clone for tests that regenerate the
+catalogue. Run the menu, Lessons and docs suites in separate environments.
 
 ```sh
 export PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
-uv run --no-project --python cpython-3.11-macos-aarch64-none --with pytest python -B -m pytest -q -p no:cacheprovider tests --ignore-glob='tests/test_issue122_R*.py'
-PYTHONPATH="$PWD/../fontlab-fly/src" uv run --no-project --python cpython-3.11-macos-aarch64-none --with pytest --with "$EXAMPLES_APP_WHEEL" python -B -m pytest -q -p no:cacheprovider tests/test_issue122_R*.py
-uv run --no-project --python cpython-3.11-macos-aarch64-none --with ruff ruff check --no-cache Scripts
 export EXAMPLES_APP_SOURCE="$PWD/../fontlab-fontlabapp/src/fontlabapp"
+QT_QPA_PLATFORM=offscreen PYTHONPATH="../fontlab-fontlabapp/src:../fontlab-fly/src" \
+  uv run --no-project --python cpython-3.11-macos-aarch64-none --with pytest --with PySide6 \
+  python -B -m pytest -q -p no:cacheprovider tests
+uv run --no-project --python cpython-3.11-macos-aarch64-none --with ruff ruff check --no-cache Scripts
 export EXAMPLES_LEGACY_API_SOURCE="$PWD/../legacy-api-28bc505"
 QT_QPA_PLATFORM=offscreen uv run --no-project --python cpython-3.11-macos-aarch64-none --with PySide6-Essentials --with pytest --with pytest-cov --with fonttools python -B -m pytest -p pytest_cov --confcutdir lessons/candidate_tests/models_candidate -q -p no:cacheprovider lessons/candidate_tests/models_candidate --cov=lessons/src/fontlab_python_lessons --cov-branch --cov-fail-under=80
-PATH="/opt/homebrew/bin:$PATH" .docs-venv/bin/python -B -m pytest -q -p no:cacheprovider tests_docs
+PATH="$PWD/.docs-venv/bin:$PATH" .docs-venv/bin/python -B -m unittest discover -s tests_docs -p 'test_pipeline_*.py' -v
+PATH="$PWD/.docs-venv/bin:$PATH" .docs-venv/bin/python -B -m pytest -q -p no:cacheprovider tests_docs
 ```
 
-Docs pipeline tests use the prepared Python 3.13 `.docs-venv` and exact `src_docs/requirements.txt`; legacy pytest checks additionally require pytest.
+Docs pipeline tests use the prepared Python 3.13 `.docs-venv` and exact
+`src_docs/requirements.txt`. The full `tests_docs` command also requires pytest.
 Lessons namespace tests need the reviewed read-only legacy API checkout.
 Use external `--basetemp` and `COVERAGE_FILE` paths for disposable output.
-The lint command covers menu scripts only. Archive-byte audits are opt-in;
-see README for their failure rules. Current-file checks must remain mandatory.
+The lint command covers menu scripts only. Historical source archive audits
+are opt-in. The docs pipeline checks current legal files and generated asset
+bytes in a disposable Git fixture. Current-file checks must remain mandatory.
 
 ## Applicable host limits
 
