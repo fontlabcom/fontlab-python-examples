@@ -319,12 +319,18 @@ def test_panel_when_driven_then_build_create_copy_export_and_close(
     assert [value(box, "currentText") for box in panel.fields[:2]] == ["Light", "Bold"]
     panel.apply_result()
     assert texts() == "Build the blend first." and written == []
+    panel.copy_result()
+    assert texts() == "Build the blend first."
     for index, text in ((2, "50 100"), (3, "40 80"), (4, "75 60")):
         panel.fields[index].setText(text)
     panel.build_result()
     assert "New layer: Stem 75x60" in texts() and panel.content == "<svg/>"
+    panel.copy_result()
+    assert host.qt.QtGui.QApplication.clipboard().text() == panel.content
+    assert "SVG copied" in texts()
     panel.fields[-1].setText(str(tmp_path / "blend.svg"))
     panel.save_result()
+    assert "SVG exported" in texts()
     assert (tmp_path / "blend.svg").read_text() == "<svg/>"
     panel.save_result()
     assert "partial file" in texts(), "an existing file is not overwritten"
@@ -335,8 +341,46 @@ def test_panel_when_driven_then_build_create_copy_export_and_close(
     panel.fields[2].setText("x")
     panel.build_result()
     assert texts() == "Use space-separated numbers."
+    refused = (NS(disconnect=lambda slot: False), None)
+    panel.connections.append(refused)
+    panel.close_button.click()
+    assert "disconnect refused" in texts() and script["_PANELS"] == [panel]
+    panel.connections.remove(refused)
+    panel.close_button.click()
+    assert script["_PANELS"] == [], "a later Close releases it"
+
+
+def test_refresh_when_layers_and_angle_were_chosen_then_they_stay(host: NS) -> None:
+    script = load("Drawing/Stem Blend")
+    font = NS(layers=["Light", "Bold", "Black"], angle=8.0)
+    names = script["show"].__globals__
+    names["source_options"] = lambda: (list(font.layers), font.angle)
+    panel = script["show"](host.qt, None)
+    chosen = lambda: [value(box, "currentText") for box in panel.fields[:2]]
+    angle = lambda: value(panel.fields[6], "text")
+    assert chosen() == ["Light", "Bold"] and angle() == "8"
+    font.angle = 10.0
+    panel.refresh_button.click()
+    assert angle() == "10", "an angle that the user did not type follows the font"
+    panel.fields[0].setCurrentIndex(1)
+    panel.fields[1].setCurrentIndex(2)
+    panel.fields[6].setText("12.5")
+    font.layers, font.angle = ["Thin", "Light", "Bold", "Black"], 9.0
+    panel.refresh_button.click()
+    assert chosen() == ["Bold", "Black"] and angle() == "12.5", "the choice stays"
+    font.layers = ["Thin", "Light"]
+    panel.fields[6].setText("")
+    panel.refresh_button.click()
+    assert angle() == "9", "an empty field gets the font angle"
+    assert chosen() == ["Thin", "Light"], "a layer that is gone gives the default"
+
+    def no_font() -> None:
+        raise ValueError("Open a font and a glyph first.")
+
+    names["source_options"] = no_font
+    panel.refresh_button.click()
+    assert value(panel.status, "text") == "Open a font and a glyph first."
     panel.close()
-    assert script["_PANELS"] == []
 
 
 def test_show_and_main_when_show_fails_then_released_and_reported(

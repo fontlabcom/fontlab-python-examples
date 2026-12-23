@@ -15,7 +15,8 @@ active layer.
 Benefit: Keep native font-unit geometry without an artwork import transform.
 
 The angle starts at minus the current master's italic angle; positive means
-that the top moves right. Refresh Sources reloads layer choices and the angle.
+that the top moves right. Refresh reads the layers and the angle again and
+keeps the layers that you chose and an angle that you typed.
 Targets divided by scale must lie between the measured source stems. Equal
 stems, components, shape transforms and incompatible paths are refused.
 TrueType off-curves stay quadratic, including implied on-curve midpoints.
@@ -464,6 +465,7 @@ def show(qt: Any, parent: Any) -> Any:
             self.fields: list[Any] = []
             self.plan_data: dict[str, Any] | None = None
             self.content = ""
+            self.font_angle = "0"  # the last angle that the script filled in
             for label, help_text in (
                 ("First layer", "The layer with the first measured stems."),
                 ("Second layer", "The layer with the second measured stems."),
@@ -523,11 +525,15 @@ def show(qt: Any, parent: Any) -> Any:
             try:
                 choices, angle = source_options()
                 for index, field in enumerate(self.fields[:2]):
+                    chosen = str(value(field, "currentText"))
                     field.clear()
                     field.addItems(choices)
                     if choices:
-                        field.setCurrentIndex(min(index, len(choices) - 1))
-                self.fields[6].setText(f"{angle:g}")
+                        kept = choices.index(chosen) if chosen in choices else index
+                        field.setCurrentIndex(min(kept, len(choices) - 1))
+                if str(value(self.fields[6], "text")) in ("", self.font_angle):
+                    self.font_angle = f"{angle:g}"
+                    self.fields[6].setText(self.font_angle)
             except (ValueError, RuntimeError, TimeoutError) as error:
                 self.set_status(str(error))
 

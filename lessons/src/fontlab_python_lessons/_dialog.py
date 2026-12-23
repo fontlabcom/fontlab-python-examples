@@ -10,9 +10,9 @@ from collections.abc import Callable
 from typing import Any
 
 import fly.ap.core.scripting as api
+from fly.ap.fontui.hosting import host_fly, open_fly
 from fly.ap.ui import TText
 
-from ._hosting import host_fly, open_fly
 from .domain import Snapshot
 
 PREVIEW_GLYPHS = 100  # more would only make the preview slow
@@ -31,7 +31,7 @@ class LessonDialog(BaseDialog):
         self.opened = False
         self.preview_id: int | None = None  # the package that the preview shows
         self.setMinimumWidth(0)
-        self.fly = host_fly(self, title, self.PREVIEW)
+        self.fly = host_fly(self, title, self.PREVIEW, big=False)
         self.page = self.fly.add_page(title)
         self.content = self.page.process
         self.root.removeWidget(self.subtitle)

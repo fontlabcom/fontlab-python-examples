@@ -24,7 +24,7 @@ SVG is secondary output for an external vector editor. Generate Preview, then
 copy the SVG text or Save New SVG to a new absolute .svg path. SVG uses a
 Y-down em square and contains no font metrics, anchors or hints.
 Setup: FontLab 9, Python 3.11, Fly and fontlabapp. Modeless panel.
-The App panel owns signals and completion. No painter or plugin is needed.
+No painter or plugin is needed.
 
 Independent rewrite of the Qt polygonwidget example idea, David Boddie and
 Trolltech ASA. Based on the author's own FontLab sample, Apache-2.0.

@@ -9,7 +9,7 @@ Benefit: Copy a complete font inventory without changing glyph metadata.
 All windows are modeless. Preview text can be selected and copied with Cmd+C.
 Each Refresh captures fresh input; results are observations, not a live monitor.
 No font, selection, preferences, clipboard or history writer is called.
-The App Names panel owns signals, Escape and Close. UI imports are lazy.
+Escape or Close closes the window. UI imports are lazy.
 
 Independent behaviour rewrite of the Qt/Riverbank tabdialog dialog family.
 Original idea: Qt examples / Riverbank Computing Limited; Nokia Corporation.

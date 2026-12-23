@@ -46,7 +46,8 @@ class GlyphNameFilter(LessonDialog):
         row.addWidget(self.filter_button)
         self.content.addLayout(row)
         self.content.addWidget(self.view, 1)
-        self.set_actions(self.select_button, primary=self.select_button)
+        # Return in the field filters; it must never change the selection.
+        self.set_actions(self.select_button, primary=self.filter_button)
         self._connect(self.view.clicked, lambda index, *args: self.highlight(index.row()))
         self._connect(self.filter_button.clicked, lambda *args: self.apply_filter())
         self._connect(self.select_button.clicked, lambda *args: self.select())

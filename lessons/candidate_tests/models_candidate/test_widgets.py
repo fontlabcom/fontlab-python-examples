@@ -15,7 +15,7 @@ from types import ModuleType
 from types import SimpleNamespace as NS
 
 import pytest
-from PySide6 import QtCore, QtGui, QtUiTools, QtWidgets
+from PySide6 import QtCore, QtGui, QtTest, QtUiTools, QtWidgets
 from test_domain import Source
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -104,6 +104,7 @@ def host(monkeypatch, application):
     before = set(sys.modules)
     layout = importlib.import_module("fontlabapp.fontui.fly")
     windows = importlib.import_module("fontlabapp.fontui.fly_windows")
+    hosting = importlib.import_module("fontlabapp.fontui.hosting")
     help_module = importlib.import_module("fontlabapp.qt.help")
     monkeypatch.setattr(windows, "_main_window", lambda: None)
     host_font = NS(current=None)
@@ -138,12 +139,14 @@ def host(monkeypatch, application):
     ui = ModuleType("fly.ap.ui")
     ui.FlyWidget, ui.TText = layout.FlyWidget, Preview
     fontui = ModuleType("fly.ap.fontui")
-    fontui.fly_windows = windows
+    fontui.__path__ = []
+    fontui.hosting = hosting
     ap_qt = ModuleType("fly.ap.qt")
     ap_qt.__path__ = []
     for name, module in (
         ("fly.ap.ui", ui),
         ("fly.ap.fontui", fontui),
+        ("fly.ap.fontui.hosting", hosting),
         ("fly.ap.qt", ap_qt),
         ("fly.ap.qt.help", help_module),
     ):
@@ -151,7 +154,6 @@ def host(monkeypatch, application):
     for name in list(sys.modules):
         if name.startswith("fontlab_python_lessons.") and name.rsplit(".", 1)[-1] in {
             "_dialog",
-            "_hosting",
             "panels",
             "form_dialog",
             "ui",
@@ -205,6 +207,18 @@ def test_name_filter_when_prefix_select_and_refresh_then_uses_real_ordered_names
     assert "Refresh" in dialog.status.text
     dialog.refresh_button.click()
     assert dialog.model.stringList() == ["A", "Aacute", "a.new"]
+
+
+def test_filter_when_return_is_pressed_then_filters_and_never_selects(host):
+    dialog = host.make("glyph-name-filter")
+    dialog.query.setText("a")
+    QtTest.QTest.keyClick(dialog.query, QtCore.Qt.Key_Return)
+    assert dialog.model.stringList() == ["A", "Aacute"], "Return applies the prefix"
+    assert host.source.calls == [] and dialog.snapshot is not None
+    index = dialog.model.index(1, 0)
+    dialog.view.selectionModel().select(index, QtCore.QItemSelectionModel.Select)
+    QtTest.QTest.keyClick(dialog.view, QtCore.Qt.Key_Return)
+    assert host.source.calls == [], "Return never changes the selection in the Font window"
 
 
 def test_filter_when_no_rows_selected_or_no_matches_then_no_selection_write(host):
@@ -394,7 +408,7 @@ def _inside(part):
 @pytest.mark.parametrize(
     ("name", "main"),
     [
-        ("glyph-name-filter", "Select Chosen Rows"),
+        ("glyph-name-filter", "Apply Prefix"),
         ("glyph-metrics-model", "Refresh"),
         ("glyph-metrics-form", "Preview Difference"),
     ],

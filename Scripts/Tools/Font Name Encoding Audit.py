@@ -5,7 +5,7 @@ How: Read the package fields and master twice. Test ASCII, Windows-1252 and
 Mac Roman; include a UTF-16-BE byte dump. Report each unencodable code point.
 PostScript font names are ASCII-required. Only the current master is read.
 Why: Silent replacement characters damage legacy name-table exports.
-Usage: Open a font, Refresh Current Font, inspect the JSON and Export New.
+Usage: Open a font, Refresh, inspect the JSON and Export New.
 Benefit: Give font build scripts a reproducible encoding report.
 The fields are source metadata, not the compiled binary name table.
 

@@ -180,7 +180,7 @@ def show(qt: Any, parent: Any) -> Any:
 
         def close(self) -> None:
             if not all([scope.finish() for scope in getattr(self, "target_scopes", [])]):
-                raise RuntimeError("A widget signal is still connected; close again.")
+                raise RuntimeError("A widget signal is still connected")
             super().close()
             if self in _PANELS:
                 _PANELS.remove(self)

@@ -8,6 +8,10 @@ this_file: CHANGELOG.md
 - Node Slope And Handles asks for a preview before it applies.
 - Em Star draws in the current layer again.
 - Copy Layers From Font lists fonts by file name and previews the glyph that will change.
+- Escape closes the script windows; a draft that is not exported stays open.
+- Return in Glyph Name Filter filters the list. It never changes the selection in the Font window.
+- Refresh in Stem Blend keeps the layers and the angle that you chose. Refresh in Node Table keeps edited cells; Revert Edits drops them.
+- The Scaffold Wizard clears its source when you change a name. Event Log stops the old log before a new one starts. Path Problem Report stops its scan after any error.
 
 ## 1.2.14 — 2026-12-23
 

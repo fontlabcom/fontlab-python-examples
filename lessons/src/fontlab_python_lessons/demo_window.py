@@ -10,11 +10,11 @@ action bar. The rest of the demo stays as it was built.
 
 from typing import Any
 
+from fly.ap.fontui.hosting import host_fly, open_fly
 from fly.ap.qt.help import set_help
 from fly.ap.qt.properties import value
 from PythonQt import QtCore, QtGui
 
-from ._hosting import host_fly, open_fly
 from .qt_demos import FlyLayout
 
 QUIT_KEYS = ("quit", "Quit")  # the action bar has Close
@@ -75,7 +75,7 @@ class DemoWindow(QtGui.QWidget):
 
     def _fill(self, title: str, text: str) -> None:
         plan = self.plan
-        self.fly = fly = host_fly(self, title, "glyph" if plan.picture else None)
+        self.fly = fly = host_fly(self, title, "glyph" if plan.picture else None, big=False)
         self.page = page = fly.add_page(title)
         if text:
             note = QtGui.QLabel(text, page.widget)

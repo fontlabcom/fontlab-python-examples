@@ -9,7 +9,7 @@ Benefit: Start a runnable font-reading script without editing a live font.
 All windows are modeless. Preview text can be selected and copied with Cmd+C.
 Each Preview captures fresh input; results are observations, not a live monitor.
 No font, selection, preferences, clipboard or history writer is called.
-The App Names panel owns signals, Escape and Close. UI imports are lazy.
+A new name or title clears the old source. Escape or Close closes the window. UI imports are lazy.
 
 Independent behaviour rewrite of the Qt/Riverbank classwizard dialog family.
 Original idea: Qt examples / Riverbank Computing Limited; Nokia Corporation.
@@ -83,11 +83,18 @@ def main() -> Any:
             self.output = g.QPlainTextEdit()
             self.output.setReadOnly(True)
             set_help(self.output, "Python", "Copy this source into your own script.")
+            for field in (self.class_name, self.title_edit):
+                self.connect(field.textChanged, lambda *args: self.clear_source())
             page.process.addWidget(self.output, 1)
             self.set_actions(
                 page, preview=self.preview_source, primary="preview"
             )
             self.preview_source()
+
+        def clear_source(self) -> None:
+            """The shown source has the old names; do not let the user copy it."""
+            self.output.setPlainText("")
+            self.set_status("Press Preview to make the source.")
 
         def preview_source(self) -> None:
             """Clear old output first; publish complete source or the reason."""

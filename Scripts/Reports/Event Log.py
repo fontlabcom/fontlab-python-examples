@@ -177,6 +177,15 @@ def event_log_type() -> type:
             self.timer.setSingleShot(True)
             self.timer.setInterval(SETTLE_MS)
             self.connect(self.timer.timeout, lambda *a: self.check())
+            try:
+                self._start()
+            except BaseException:
+                self._release()  # FontLab must not call a window that did not open
+                raise
+            self.widget.setMinimumWidth(320)
+            self.set_status("Logging.")
+
+        def _start(self) -> None:
             items = fontlab.flItems.instance().qobject
             for name in STATE_SIGNALS:
                 self._listen(items, name, self._state_changed(name))
@@ -184,8 +193,6 @@ def event_log_type() -> type:
                 self._listen(items, name, lambda *a, m=message: self.say(m(*a)))
             self.say(f"{TITLE} started")
             self.check()
-            self.widget.setMinimumWidth(320)
-            self.set_status("Logging.")
 
         def _listen(self, items: Any, name: str, slot: Any) -> None:
             signal = getattr(items, name, None)
@@ -222,7 +229,10 @@ def event_log_type() -> type:
             """Stop logging and release every connection."""
             if not self.closed:
                 self.say(f"{TITLE} stopped")
-                self.timer.stop()
+            self._release()
+
+        def _release(self) -> None:
+            self.timer.stop()
             super().close()
 
     return EventLog
@@ -230,10 +240,11 @@ def event_log_type() -> type:
 
 def main() -> Any:
     """Show the logging panel; closing it stops the log."""
-    from fontlab_python_lessons.script_window import show_window
+    from fontlab_python_lessons.script_window import close_window, show_window
 
+    close_window(KEY)  # first, or both windows log for a moment
     window = event_log_type()()
-    show_window(window, "report_event_log")
+    show_window(window, KEY)
     return window
 
 

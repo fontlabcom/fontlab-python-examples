@@ -118,7 +118,7 @@ def show_draft(qt: Any, title: str, populate: Callable[..., Any], panels: list) 
         def close(self) -> None:
             if getattr(self, "dirty", False) and not self.destroying:
                 self.set_status("Unsaved draft. Export, or use Discard and Close.")
-                raise RuntimeError("Unsaved draft. Export, or use Discard and Close.")
+                raise RuntimeError("Unsaved draft. Export, or use Discard and Close")
             if getattr(self, "highlighter", None) is not None:
                 self.highlighter.setDocument(None)
                 self.highlighter = None

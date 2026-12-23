@@ -286,6 +286,12 @@ def test_run_query_when_code_fails_or_deadline_invalid_then_error_text_and_hint(
     panel.query_entry.setText("1 / 0")
     panel.run_query()
     assert panel.output_box.toPlainText() == "ZeroDivisionError: division by zero"
+    panel.query_entry.setText("1")
+    panel.deadline_control.setRange(0, 60)  # the control itself does not offer 0
+    panel.deadline_control.setValue(0)
+    panel.buttons[2].click()
+    assert panel.output_box.toPlainText().startswith("ValueError: Choose a query deadline")
+    panel.deadline_control.setValue(5)
 
     def refuse(source: str, namespace: Any, seconds: float) -> str:
         raise ValueError(f"deadline {seconds:g}")
@@ -306,8 +312,11 @@ def test_clear_snapshot_when_clicked_then_namespace_dropped_and_run_refused(
     )
     panel = build(module, host)
     panel.buttons[1].click()
+    panel.output_box.setPlainText("old")
     panel.buttons[0].click()
     assert panel.query_namespace is None, "the snapshot is dropped"
+    assert panel.output_box.toPlainText() == "", "output is cleared"
+    assert panel.status.text() == "Snapshot cleared. Capture again before Run."
     panel.run_query()
     assert panel.output_box.toPlainText() == "ValueError: Capture before Run."
     panel.close()

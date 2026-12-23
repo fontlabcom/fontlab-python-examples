@@ -294,7 +294,7 @@ def show(qt: Any, parent: Any) -> Any:
                 self.set_status(
                     f"{result['master']}: {count} findings; {result['glyphs_scanned']} glyphs scanned."
                 )
-            except (ValueError, RuntimeError, TimeoutError) as error:
+            except Exception as error:  # noqa: BLE001 - the timer would repeat any error
                 self.cancel_scan()
                 self.set_status(str(error))
 

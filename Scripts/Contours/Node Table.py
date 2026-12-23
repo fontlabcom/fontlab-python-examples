@@ -346,6 +346,11 @@ def select_nodes(
     return failures
 
 
+def shown(number: float | None) -> str:
+    """The text of a coordinate cell; a component row has none."""
+    return "" if number is None else repr(number)
+
+
 def show(qt: Any, parent: Any) -> Any:
     """Open the retained node table; ``parent`` stays for the original signature."""
     from fontlab_python_lessons.script_window import show_window
@@ -379,15 +384,32 @@ def show(qt: Any, parent: Any) -> Any:
             read = gui.QPushButton("Read Canvas Selection", self.widget)
             set_help(read, "Read Canvas Selection", "Selects the rows of the selected nodes.")
             self.connect(read.clicked, lambda *args: self.read_selection())
+            self.revert = gui.QPushButton("Revert Edits", self.widget)
+            set_help(
+                self.revert,
+                "Revert Edits",
+                "Drops the edited X and Y cells and reads the nodes again.",
+            )
+            self.connect(self.revert.clicked, lambda *args: self.refresh_nodes())
+            self.connect(self.node_table.itemChanged, lambda *args: self.update_actions())
             self.set_actions(
                 page,
                 refresh=self.refresh_nodes,
+                dirty=self.edited,
                 apply=self.write_cells,
                 ready=lambda: self.snapshot_data is not None,
                 apply_label="Apply",
-                more=[read],
+                more=[read, (self.revert, self.edited)],
             )
             self.refresh_nodes()
+
+        def edited(self) -> bool:
+            """Whether an X or Y cell differs from the node that it shows."""
+            return self.snapshot_data is not None and any(
+                str(value(self.node_table.item(index, column), "text")) != shown(number)
+                for index, row in enumerate(self.snapshot_data.rows)
+                for column, number in ((3, row.x), (4, row.y))
+            )
 
         def fill_nodes(self, snapshot: Snapshot, kept: dict[Key, str]) -> None:
             """Publish every row; only safe coordinate cells are editable."""
@@ -397,8 +419,8 @@ def show(qt: Any, parent: Any) -> Any:
                 for index, row in enumerate(snapshot.rows):
                     texts = [
                         *(str(i) for i in row.key),
-                        "" if row.x is None else repr(row.x),
-                        "" if row.y is None else repr(row.y),
+                        shown(row.x),
+                        shown(row.y),
                         row.kind,
                         "Kept: " + (kept.get(row.key) or row.kept)
                         if kept.get(row.key) or row.kept

@@ -174,10 +174,10 @@ def show(qt: Any, parent: Any) -> Any:
             )
             for field in (self.family_field, self.style_field, self.language_field):
                 self.connect(field.textChanged, self.mark_edited)
-            self.preview = gui.QPlainTextEdit(page.widget)
-            self.preview.setReadOnly(True)
-            set_help(self.preview, "Report", HELP)
-            page.process.addWidget(self.preview, 1)
+            self.report_box = gui.QPlainTextEdit(page.widget)
+            self.report_box.setReadOnly(True)
+            set_help(self.report_box, "Report", HELP)
+            page.process.addWidget(self.report_box, 1)
             self.destination = page.add_row(
                 page.process,
                 "New output file",
@@ -221,7 +221,7 @@ def show(qt: Any, parent: Any) -> Any:
                 self.info = capture_info()
             except (ValueError, RuntimeError, TimeoutError) as error:
                 self.info = None
-                self.preview.setPlainText("")
+                self.report_box.setPlainText("")
                 self.set_status(str(error))
                 return
             names = self.info[1]
@@ -233,10 +233,10 @@ def show(qt: Any, parent: Any) -> Any:
             )
             self.unsaved = False
             try:
-                self.preview.setPlainText(self.build_output())
+                self.report_box.setPlainText(self.build_output())
                 self.set_status(f"Current master: {self.info[0]}")
             except (ValueError, RuntimeError, TimeoutError) as error:
-                self.preview.setPlainText("")
+                self.report_box.setPlainText("")
                 self.set_status(str(error))
 
         def build_output(self) -> str:
@@ -255,7 +255,7 @@ def show(qt: Any, parent: Any) -> Any:
             try:
                 content = checked(self.build_output())
                 export_new(str(value(self.destination, "text")), content)
-                self.preview.setPlainText(content)
+                self.report_box.setPlainText(content)
                 self.saved()
                 self.set_status("Output exported. Existing files are never overwritten.")
             except (ValueError, RuntimeError, OSError) as error:
@@ -268,12 +268,15 @@ def show(qt: Any, parent: Any) -> Any:
         def discard_close(self) -> None:
             """Explicitly discard local translations, then close normally."""
             self.unsaved = False
-            self.close()
+            try:
+                self.close()
+            except Exception as error:  # noqa: BLE001 - it must not leave a native slot
+                self.set_status(f"Close incomplete: {error}. Retry Close.")
 
         def close(self) -> None:
             if getattr(self, "unsaved", False) and not self.destroying:
                 self.set_status("Export or discard the translation first.")
-                raise RuntimeError("Export or discard the translation first.")
+                raise RuntimeError("Export or discard the translation first")
             super().close()
             if self in _PANELS:
                 _PANELS.remove(self)

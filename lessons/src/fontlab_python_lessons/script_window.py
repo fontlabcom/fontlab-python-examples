@@ -9,27 +9,45 @@ Used by the script windows and ``draft_window``.
 """
 
 import sys
+from contextlib import suppress
 from typing import Any
 
 
+def close_window(key: str) -> None:
+    """Close the window of an earlier run; one that refuses (unsaved work) stays known."""
+    registry = sys.__dict__.setdefault("_fontlab_samples", {})
+    old = registry.get(key)
+    if old is not None:
+        old.close()
+        registry.pop(key, None)
+
+
 def show_window(window: Any, key: str | None = None) -> Any:
-    """Show ``window`` and return it; with ``key``, one window at a time."""
+    """Show ``window`` and return it; with ``key``, one window at a time.
+
+    Escape closes the window. A closed window is forgotten.
+    """
     from fly.ap.ui import FlyPalette
 
     registry = sys.__dict__.setdefault("_fontlab_samples", {})
     try:
         if key is not None:
-            old = registry.get(key)
-            if old is not None and old is not window:
-                old.close()  # a refusal (unsaved work) keeps the old window
+            if registry.get(key) is not window:
+                close_window(key)
             registry[key] = window
-        FlyPalette(window).show()
+            window.on_closed = lambda: _forget(key, window)
+        FlyPalette(window, escape=True).show()
     except BaseException:
-        if key is not None and registry.get(key) is window:
-            registry.pop(key)
-        window.close()
+        with suppress(Exception):  # the first error matters; a refused window stays known
+            window.close()
         raise
     return window
+
+
+def _forget(key: str, window: Any) -> None:
+    registry = sys.__dict__.get("_fontlab_samples", {})
+    if registry.get(key) is window:
+        registry.pop(key)
 
 
 def show_task(dialog_type: Any, key: str, title: str, **route: Any) -> Any:
@@ -41,9 +59,7 @@ def show_task(dialog_type: Any, key: str, title: str, **route: Any) -> Any:
     from fontlabapp.fontui import identity_tools
 
     registry = sys.__dict__.setdefault("_fontlab_samples", {})
-    old = registry.pop(key + ".window", None)
-    if old is not None:
-        old.close()
+    close_window(key + ".window")
     made: list[Any] = []
 
     def build(parent: Any) -> Any:
@@ -53,6 +69,12 @@ def show_task(dialog_type: Any, key: str, title: str, **route: Any) -> Any:
     shell = identity_tools.show(title, [identity_tools.Route(title, build, **route)], check_font=True)
     dialog = made[-1]
     registry[key], registry[key + ".window"] = dialog, shell
+
+    def closed() -> None:
+        _forget(key, dialog)
+        _forget(key + ".window", shell)
+
+    shell.on_closed = closed
     label = getattr(dialog, "status", None)
     if label is not None:
         _status_to_bar(dialog, label, shell.route_panels[0].say)

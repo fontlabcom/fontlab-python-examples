@@ -216,10 +216,10 @@ def show(qt: Any, parent: Any) -> Any:
                 "An absolute path to an earlier export, for Compare Saved.",
                 stretch=True,
             )
-            self.preview = gui.QPlainTextEdit(page.widget)
-            self.preview.setReadOnly(True)
-            set_help(self.preview, "Report", HELP)
-            page.process.addWidget(self.preview, 1)
+            self.report_box = gui.QPlainTextEdit(page.widget)
+            self.report_box.setReadOnly(True)
+            set_help(self.report_box, "Report", HELP)
+            page.process.addWidget(self.report_box, 1)
             self.destination = page.add_row(
                 page.process,
                 "New output file",
@@ -249,11 +249,11 @@ def show(qt: Any, parent: Any) -> Any:
             """Read current font names; clear the result when capture fails."""
             try:
                 self.info = capture_info()
-                self.preview.setPlainText(self.build_output())
+                self.report_box.setPlainText(self.build_output())
                 self.set_status(f"Current master: {self.info[0]}")
             except (ValueError, RuntimeError, TimeoutError) as error:
                 self.info = None
-                self.preview.setPlainText("")
+                self.report_box.setPlainText("")
                 self.set_status(str(error))
 
         def build_output(self) -> str:
@@ -267,7 +267,7 @@ def show(qt: Any, parent: Any) -> Any:
             try:
                 content = checked(self.build_output())
                 export_new(str(value(self.destination, "text")), content)
-                self.preview.setPlainText(content)
+                self.report_box.setPlainText(content)
                 self.saved()
                 self.set_status("Output exported. Existing files are never overwritten.")
             except (ValueError, RuntimeError, OSError) as error:
@@ -283,13 +283,13 @@ def show(qt: Any, parent: Any) -> Any:
                     str(value(self.reference_field, "text"))
                 )
                 self.info = capture_info()
-                self.preview.setPlainText(compare_info(saved, self.info))
+                self.report_box.setPlainText(compare_info(saved, self.info))
                 self.set_status(
                     "Comparison shown. Export New saves the current snapshot."
                     + (" " + "; ".join(conversions) + "." if conversions else "")
                 )
             except (ValueError, RuntimeError, OSError) as error:
-                self.preview.setPlainText("")
+                self.report_box.setPlainText("")
                 self.set_status(str(error))
 
         def close(self) -> None:
