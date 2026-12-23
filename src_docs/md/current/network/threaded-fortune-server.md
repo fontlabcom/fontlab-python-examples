@@ -18,4 +18,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `4e284b1c7e7e59dd38da99d8fa2dc37ee9cb5722ac7c55fedf9398614bf70e0a`
 
-Local source: `Scripts/Network/Threaded Fortune Server.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Network/Threaded%20Fortune%20Server.py)

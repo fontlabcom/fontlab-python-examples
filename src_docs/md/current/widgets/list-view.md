@@ -18,4 +18,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `6aaaf445a52a92b76eaaef4ae05605472b896f0f03dfa10020d7582099b4118c`
 
-Local source: `Scripts/Widgets/List View.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Widgets/List%20View.py)

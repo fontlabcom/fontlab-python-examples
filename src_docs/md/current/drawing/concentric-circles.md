@@ -19,4 +19,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `421bc1b212a76993a0ce760f4d6f2e43d29719172a58eef75f7dbbd753e0896f`
 
-Local source: `Scripts/Drawing/Concentric Circles.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Drawing/Concentric%20Circles.py)

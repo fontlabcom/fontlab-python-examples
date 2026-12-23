@@ -18,4 +18,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `0591b44eddff004980c0fb94496ce4c6be1781138ef5e64170757456ba179b4c`
 
-Local source: `Scripts/Widgets/Scientist Table.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Widgets/Scientist%20Table.py)

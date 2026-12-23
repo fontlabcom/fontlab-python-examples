@@ -47,4 +47,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `263f8fbe24adb660d8ec91cb695de0092af38f664827fa21b3b91be299157120`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Contours/TGlyph%20Window.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Contours/TGlyph%20Window.py)

@@ -18,4 +18,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `bfa2b913774eda0843a23e2559310fd67badce84d4c04eaf098d4e5ec2483155`
 
-Local source: `Scripts/Graphics/Scene Lighting Effect.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Graphics/Scene%20Lighting%20Effect.py)

@@ -38,6 +38,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `6f99705802a416000edf3406563e33557ff03801ba92e815fdd5130d0f3cfbfb`
+SHA256: `e758c3516184ff22560abfa60c078b5740e355ab9aaffb4a6beeecd6ce95142f`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Contours/Node%20Table.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Contours/Node%20Table.py)

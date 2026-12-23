@@ -9,13 +9,13 @@ categories: ["Dialogs"]
 Generate a small Python class which reads the current font.
 
 Setup: Use FontLab 9 with Python 3.11, Fly and fontlabapp.
-Choose a class name and a title. Use Next to inspect valid Python source. Copy text from the preview into your own script; this tool writes no file.
+Choose a class name and a title. Press Preview to see valid Python source. Copy the text into your own script; this tool writes no file.
 Why: Generate code as text and quote user titles as data.
 Benefit: Start a runnable font-reading script without editing a live font.
 All windows are modeless. Preview text can be selected and copied with Cmd+C.
 Each Preview captures fresh input; results are observations, not a live monitor.
 No font, selection, preferences, clipboard or history writer is called.
-The App Names panel owns signals, Escape and Close. UI imports are lazy.
+A new name or title clears the old source. Escape or Close closes the window. UI imports are lazy.
 
 Independent behaviour rewrite of the Qt/Riverbank classwizard dialog family.
 Original idea: Qt examples / Riverbank Computing Limited; Nokia Corporation.
@@ -34,6 +34,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `f0cc432f0694ac574ec941432a229a79a97a5eb14cf0d2af2db47f47f890c417`
+SHA256: `bb8e41aa31f57a76962299b5ea56c9452421888ec9a06dd9c23b2d01d84c86fa`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Dialogs/FontLab%20Script%20Scaffold%20Wizard.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Dialogs/FontLab%20Script%20Scaffold%20Wizard.py)

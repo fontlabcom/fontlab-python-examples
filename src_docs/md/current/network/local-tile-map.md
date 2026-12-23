@@ -18,4 +18,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `28d7067de1cd35020de1ca88dac50a631e6121e8ecc665c76a18d2958ddab27c`
 
-Local source: `Scripts/Network/Local Tile Map.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Network/Local%20Tile%20Map.py)

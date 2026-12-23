@@ -19,4 +19,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `b6023221f32c228e2738c5988e5ab487931b951f57a674c9f08b1649d07bfd77`
 
-Local source: `Scripts/Widgets/Widget Gallery.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Widgets/Widget%20Gallery.py)

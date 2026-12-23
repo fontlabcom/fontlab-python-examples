@@ -31,6 +31,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `a3a92d0680f1a1cb81203245d1c2d09e252a576d75488af49e348a37a9b54b30`
+SHA256: `1241eda84da9e1df1779aefd49ae4e903a477f0b63aafdbae21160c3f8249595`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Tools/Layer%20Metric%20Comparison.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Tools/Layer%20Metric%20Comparison.py)

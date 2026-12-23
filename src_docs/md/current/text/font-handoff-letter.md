@@ -30,6 +30,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `d488002b9c799de931626bacf23f4ce49bd99ee97083b3a2ab292d1361e1a855`
+SHA256: `b195838ef4464e1cde573898fb32cbc2eb11dc29ed70b1df85712559cb374f4a`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Text/Font%20Handoff%20Letter.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Text/Font%20Handoff%20Letter.py)

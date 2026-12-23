@@ -30,6 +30,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `3d83e7e47be0e8c1a9faaa25df0194939a6f12311f63abf58d39941aba24862e`
+SHA256: `079c6f748e9870a7306251d9f3b11d8075cbb94217d284126f56d4675922feb5`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Tools/Symbol%20Tag%20Search.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Tools/Symbol%20Tag%20Search.py)

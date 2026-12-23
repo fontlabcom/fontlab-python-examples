@@ -20,4 +20,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `e2639bbb715f2e5719926c24b2cf6a2a2dde4d875f489a7c884fa7c99b7608b1`
 
-Local source: `Scripts/Insights/Signal Lifetime.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Insights/Signal%20Lifetime.py)

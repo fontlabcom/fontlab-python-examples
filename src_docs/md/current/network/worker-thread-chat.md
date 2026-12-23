@@ -18,4 +18,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `d655a784bfc3038cfad559fa6db25455e18d5ae624b65e157b5a584b12436dc1`
 
-Local source: `Scripts/Network/Worker Thread Chat.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Network/Worker%20Thread%20Chat.py)

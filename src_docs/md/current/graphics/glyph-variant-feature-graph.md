@@ -31,6 +31,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `d9a142913ec14bea53254d7835bce4b474c01064a47ae74b1f3afc0650b01681`
+SHA256: `1459c08f36711a28fe7c97e96ec98a2053381c5e47d5ca7c55ab3d9c790c72b7`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Graphics/Glyph%20Variant%20Feature%20Graph.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Graphics/Glyph%20Variant%20Feature%20Graph.py)

@@ -19,4 +19,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `8681ff5190311ba27135795be204f7d544c7b81adbcbb4fc55d6808990072e69`
 
-Local source: `Scripts/Threads/Condition Variable Transfer.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Threads/Condition%20Variable%20Transfer.py)

@@ -30,6 +30,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `8411e650253aa79bd74b432e9fceb74bc921f745714acddad7ca63277f727171`
+SHA256: `0c698fc2e7a6b2cfa9b3b2f1e41bd9288a2c10f65636caab11e34267f8b96ffe`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Drawing/Glyph%20Outline%20SVG.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Drawing/Glyph%20Outline%20SVG.py)

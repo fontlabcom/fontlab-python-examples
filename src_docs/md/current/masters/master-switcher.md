@@ -41,6 +41,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `c37c79c99701818639ec2e3804156429b166e951bbb4e6cefc9589d30273e430`
+SHA256: `262a7a2e06d7660f11914b67fed7ecf575085414dbea1270c8a8a28c6c3e08d9`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Masters/Master%20Switcher.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Masters/Master%20Switcher.py)

@@ -33,4 +33,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `af1193cedab190f6f258ec23f28ce85f2ed249f16cf1ea605033eca9ffcb67a7`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Tools/Font%20Reference%20Image%20Viewer%20-%20Bounded%20Zoom.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Tools/Font%20Reference%20Image%20Viewer%20-%20Bounded%20Zoom.py)

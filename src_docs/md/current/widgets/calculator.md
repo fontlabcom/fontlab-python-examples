@@ -18,4 +18,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `6008fd115d90f2e490890baa0c4e5d501aec07bc785e29c218cf25f99f2bec60`
 
-Local source: `Scripts/Widgets/Calculator.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Widgets/Calculator.py)

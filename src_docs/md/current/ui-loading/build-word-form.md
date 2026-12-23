@@ -19,4 +19,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `1cbdfa1291a89a04bdb88c7cd053a2605245443704f4b4c02e1c64fe823b3fbc`
 
-Local source: `Scripts/UI Loading/Build Word Form.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/UI%20Loading/Build%20Word%20Form.py)

@@ -19,4 +19,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `5d1ba76d5d96ee62c95e14d9f46800c742aa98fa2d14f20330b0dac1253feb5c`
 
-Local source: `Scripts/Widgets/Clock Component.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Widgets/Clock%20Component.py)

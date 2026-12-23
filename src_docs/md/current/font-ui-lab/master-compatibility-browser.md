@@ -31,4 +31,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `5d73bece9a0ab88f1e6c983d705c348ee3ce8f9be78776d0e8148ce62be7078e`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Font%20UI%20Lab/Master%20Compatibility%20Browser.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Font%20UI%20Lab/Master%20Compatibility%20Browser.py)

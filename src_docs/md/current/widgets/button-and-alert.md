@@ -18,4 +18,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `1717eea35afcb0f9b6d931554da8e347cbe3ff939b826ec4d2674605b3cb9e0a`
 
-Local source: `Scripts/Widgets/Button And Alert.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Widgets/Button%20And%20Alert.py)

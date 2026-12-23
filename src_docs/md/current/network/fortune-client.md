@@ -19,4 +19,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `c929453ab1e88abaf192d38e3f26ee794f3dbe9623e31018474db08eed533066`
 
-Local source: `Scripts/Network/Fortune Client.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Network/Fortune%20Client.py)

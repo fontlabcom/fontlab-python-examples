@@ -28,4 +28,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `4846f5e832802099895201f92cbe802141cdfe297e3877ed9de191efad7d2c0c`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Tools/Find%20Font%20Source%20Files.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Tools/Find%20Font%20Source%20Files.py)

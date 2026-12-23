@@ -30,6 +30,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `7f1c7dddc498c960edb24db72d72f22ec2941f2d528701c79061d5c47aff4815`
+SHA256: `2a9c3c8ae156b77232acd46621b9405817c86334b9075e62a52013afad322b34`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Widgets/Glyph%20Sketch%20Pad.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Widgets/Glyph%20Sketch%20Pad.py)

@@ -33,6 +33,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `66721499f18e1b1353cff3832ce6a1ac8cd361e653a735127986a8ca9ab2effd`
+SHA256: `cf253c481230afd684a7e477c975504a4c0374fc435b01b567f5bcfb0abcb90a`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Tools/Path%20Problem%20Report.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Tools/Path%20Problem%20Report.py)

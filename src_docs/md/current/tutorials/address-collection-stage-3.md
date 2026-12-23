@@ -18,4 +18,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `0ee653139dac6a0d78ff566edabc66af62a6d5a7341111e5f1c56103cc5824dc`
 
-Local source: `Scripts/Tutorials/Address Collection Stage 3.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Tutorials/Address%20Collection%20Stage%203.py)

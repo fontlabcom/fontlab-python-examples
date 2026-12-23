@@ -21,4 +21,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `fcf5a8b4550aa7ed7f6d89c24bf16a747e61eec6e8b7c53bacbb2b101df2a167`
 
-Local source: `Scripts/Insights/Metric Controls.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Insights/Metric%20Controls.py)

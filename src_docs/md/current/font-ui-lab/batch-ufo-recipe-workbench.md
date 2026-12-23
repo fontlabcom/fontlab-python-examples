@@ -39,4 +39,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `cddbd50fc499c3c87d25e037e85c864a17f1f4cea088fd26b2d0b0a884fa68f4`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Font%20UI%20Lab/Batch%20UFO%20Recipe%20Workbench.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Font%20UI%20Lab/Batch%20UFO%20Recipe%20Workbench.py)

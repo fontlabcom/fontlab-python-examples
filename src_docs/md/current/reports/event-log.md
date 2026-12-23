@@ -43,6 +43,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `0a643de96603c8375b9d5e119cbddd77ea754113e8afaf1771b12f901ecf695c`
+SHA256: `c36e1918ddf70ab05cf52d71f11628a2f32feef636072a1b47297d0310dd7960`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Reports/Event%20Log.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Reports/Event%20Log.py)

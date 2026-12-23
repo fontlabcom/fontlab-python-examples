@@ -19,4 +19,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `a13efbd0e4aa93234909e5594bc3316b7561f810aec5c1ea55d858b6db09092a`
 
-Local source: `Scripts/Multimedia/Painted Text Editor.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Multimedia/Painted%20Text%20Editor.py)

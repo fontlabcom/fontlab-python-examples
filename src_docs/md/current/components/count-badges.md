@@ -40,6 +40,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `4096a45669daaba19d210ba90166090d2c366e2611cd7f2db3b9a24d07f52260`
+SHA256: `e7b3f9aa3f7c744f4fdd389f7fe6ccee120322b73ad17a632941358fa54f49bb`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Components/Count%20Badges.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Components/Count%20Badges.py)

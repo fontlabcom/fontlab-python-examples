@@ -18,4 +18,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `f4038350efbf2069a088972f7b45fb0ca51b0b871024cd6f07718db9f50ca744`
 
-Local source: `Scripts/Widgets/Date And Time Editor.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Widgets/Date%20And%20Time%20Editor.py)

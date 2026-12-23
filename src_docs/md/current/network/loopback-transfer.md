@@ -18,4 +18,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `ee4dc967587ec11414eb7bd456151155da20b1fb3d44572c4cbbc43a813cc0cc`
 
-Local source: `Scripts/Network/Loopback Transfer.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Network/Loopback%20Transfer.py)

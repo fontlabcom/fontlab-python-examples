@@ -38,6 +38,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `188ced1ace9f81d5f3305ae7a60dcf63aaca0c218f5792e406885b935827ebba`
+SHA256: `2102dfe44c01ab17cf581d8a4dabf72083e372dc6992395990e4859976f43bd0`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Tools/Kerning%20Copy%20Rules.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Tools/Kerning%20Copy%20Rules.py)

@@ -20,4 +20,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `b6f4261a6b821d59953279c791474dd8859e359ae72a6cf82d121e68da81efd5`
 
-Local source: `Scripts/Insights/Loaded Glyph Form.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Insights/Loaded%20Glyph%20Form.py)

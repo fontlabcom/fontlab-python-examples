@@ -18,4 +18,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `09f630e27503368d7cb3853338518b2ba85fa9c99da31cdfa9ae6d93951fc711`
 
-Local source: `Scripts/Graphics/Animated App Chooser.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Graphics/Animated%20App%20Chooser.py)

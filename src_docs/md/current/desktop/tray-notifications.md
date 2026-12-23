@@ -18,4 +18,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `86009ea7e966afd3cbb02d018cf31cce8f24bb26532642c5eb74c50e82d1e974`
 
-Local source: `Scripts/Desktop/Tray Notifications.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Desktop/Tray%20Notifications.py)

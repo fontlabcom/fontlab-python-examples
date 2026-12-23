@@ -19,4 +19,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `980a76321586dc556bc4209f410399c058dc439a6ffdb4b640c10bdb74e1d4a2`
 
-Local source: `Scripts/Item Views/Synchronized Lazy Views.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Item%20Views/Synchronized%20Lazy%20Views.py)

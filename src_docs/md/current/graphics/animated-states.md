@@ -19,4 +19,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `2654d3bc344bb9fb2517e9a54b25b79fceb803c56569243d4bf01d8a48efc4a0`
 
-Local source: `Scripts/Graphics/Animated States.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Graphics/Animated%20States.py)

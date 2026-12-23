@@ -20,4 +20,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `54f7089d0c6bfab31e80d42c0c5db9e2d47c8138311b7a2ef656c73c3a00e89a`
 
-Local source: `Scripts/Insights/Worker Glyph Queue.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Insights/Worker%20Glyph%20Queue.py)

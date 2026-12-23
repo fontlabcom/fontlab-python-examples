@@ -18,4 +18,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `a90e5fef7a57ab23638c50162156c54ddf55e4d2ebc8eb7e592070157a377eb0`
 
-Local source: `Scripts/Network/Datagram Receiver.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Network/Datagram%20Receiver.py)

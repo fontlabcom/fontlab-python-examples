@@ -18,4 +18,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `31f490d9075d2a423c158bfae826aa08e456d8a18cda77ce9a5d27ee7a3606f5`
 
-Local source: `Scripts/Item Views/Frozen Column.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Item%20Views/Frozen%20Column.py)

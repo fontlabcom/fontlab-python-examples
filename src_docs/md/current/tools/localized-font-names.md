@@ -36,6 +36,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `af6e69723d6cd99c57bdc689381f3ba3c99376d1b2d027a1a57059c46bec4484`
+SHA256: `f74150170eae36e910fbef66900c825d81e1f8798f8a94b9e164cbbd39cc24f9`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Tools/Localized%20Font%20Names.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Tools/Localized%20Font%20Names.py)

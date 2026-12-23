@@ -31,6 +31,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `b66f63065a49fe5d005c5a0b236b006db5de28a0851f4117e72d2b6884888e9a`
+SHA256: `d44383c931f1175cd1c387cd47d9d9306454d88cfc4cb41a418806ed7b879e38`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Tools/Import%20Kerning%20Pair%20List.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Tools/Import%20Kerning%20Pair%20List.py)

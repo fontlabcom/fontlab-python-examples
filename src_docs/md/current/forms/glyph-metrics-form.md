@@ -26,4 +26,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `0ea028d5c29d6084f2d53a27f925586838b094eb1a7a07cdb30913d658300480`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Forms/Glyph%20Metrics%20Form.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Forms/Glyph%20Metrics%20Form.py)

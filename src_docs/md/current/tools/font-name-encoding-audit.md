@@ -11,7 +11,7 @@ How: Read the package fields and master twice. Test ASCII, Windows-1252 and
 Mac Roman; include a UTF-16-BE byte dump. Report each unencodable code point.
 PostScript font names are ASCII-required. Only the current master is read.
 Why: Silent replacement characters damage legacy name-table exports.
-Usage: Open a font, Refresh Current Font, inspect the JSON and Export New.
+Usage: Open a font, Refresh, inspect the JSON and Export New.
 Benefit: Give font build scripts a reproducible encoding report.
 The fields are source metadata, not the compiled binary name table.
 
@@ -31,6 +31,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `510eb69cd9d43fd9a8e34c26bada4a9d4195bd39b58f0caa451b50058d7da477`
+SHA256: `c8e1df49ad0bdcd410a672315595e20a1808e56b78288c9f94993e3eda8f22c9`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Tools/Font%20Name%20Encoding%20Audit.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Tools/Font%20Name%20Encoding%20Audit.py)

@@ -20,4 +20,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `3a1effc1ccd793c5058ca0a24d60d9ee433b5f8c885d2fcf68fa7ff8b54de262`
 
-Local source: `Scripts/Insights/Sandbox Settings.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Insights/Sandbox%20Settings.py)

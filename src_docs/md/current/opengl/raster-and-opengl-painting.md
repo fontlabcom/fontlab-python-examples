@@ -18,4 +18,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `6879a28fc1a0fd91d33b046dadf196dea1172f79f4899c6d3b88488c79b35f76`
 
-Local source: `Scripts/OpenGL/Raster And OpenGL Painting.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/OpenGL/Raster%20And%20OpenGL%20Painting.py)

@@ -19,8 +19,9 @@ endpoint tangent angles and independent positive tensions. Copy Proportions
 reads exactly one selected cubic. Closing cubics are included; open ends stay.
 Why: Contour > Align Points and Contour > Handles > Harmonize serve direct edits. This
 panel adds explicit reusable numbers, two handle tensions and a batch preview.
-Use: Select nodes, run the tool, choose the mode and inspect the table. Reload
-selection after changing glyphs. Each Apply is recorded as one Undo step.
+Use: Select nodes, run the tool, choose the mode and inspect the table. Press
+Preview, then Apply. Refresh after changing glyphs. Each Apply is recorded as
+one Undo step.
 Benefit: Repeat the same numeric rule across selected glyphs and masters.
 Selection is read separately in each master. Automatic layers, shared outlines,
 scaled or rotated shapes and quadratic contours are kept. No node is inserted,
@@ -42,6 +43,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `15bbf0ccb0b9af5c5e980f1e9fd6cbd08ca9ffbb33c54ea28847d5d30dd3fff1`
+SHA256: `7db0236cec4848d5b63ffcb3849c4571ee77a2b7f9b0a82dccad14f7cdbc1a95`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Contours/Node%20Slope%20And%20Handles.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Contours/Node%20Slope%20And%20Handles.py)

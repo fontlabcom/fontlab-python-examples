@@ -18,4 +18,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `e85ce9de391e69c4f214747b57373c525253ffd79b453ad29a69b4838fade1d2`
 
-Local source: `Scripts/Main Windows/Single Document Windows.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Main%20Windows/Single%20Document%20Windows.py)

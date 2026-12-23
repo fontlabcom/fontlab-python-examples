@@ -18,4 +18,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `fa25415210b457120bed159e5f7ca0a8f4135dea73803ffbba842d4fe0523081`
 
-Local source: `Scripts/Network/Local HTTP Download.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Network/Local%20HTTP%20Download.py)

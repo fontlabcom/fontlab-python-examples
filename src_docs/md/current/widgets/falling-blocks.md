@@ -19,4 +19,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `535d31fd0709025de2294c60fb91200fc2884b67c37939f53656254b2d52cab8`
 
-Local source: `Scripts/Widgets/Falling Blocks.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Widgets/Falling%20Blocks.py)

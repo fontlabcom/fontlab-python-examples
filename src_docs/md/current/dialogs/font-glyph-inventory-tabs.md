@@ -9,13 +9,13 @@ categories: ["Dialogs"]
 Inspect glyph counts, names and Unicode assignments in three tabs.
 
 Setup: Use FontLab 9 with Python 3.11, Fly and fontlabapp.
-Click Preview after font changes. General gives exact counts, Names keeps font order, and Unicode groups all assigned glyph names. Select and copy text from any tab.
+Click Refresh after font changes. General gives exact counts, Names keeps font order, and Unicode groups all assigned glyph names. Select and copy text from any tab.
 Why: Separate summary, names and Unicode into read-only tabs.
 Benefit: Copy a complete font inventory without changing glyph metadata.
 All windows are modeless. Preview text can be selected and copied with Cmd+C.
-Each Preview captures fresh input; results are observations, not a live monitor.
+Each Refresh captures fresh input; results are observations, not a live monitor.
 No font, selection, preferences, clipboard or history writer is called.
-The App Names panel owns signals, Escape and Close. UI imports are lazy.
+Escape or Close closes the window. UI imports are lazy.
 
 Independent behaviour rewrite of the Qt/Riverbank tabdialog dialog family.
 Original idea: Qt examples / Riverbank Computing Limited; Nokia Corporation.
@@ -34,6 +34,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `829f3ccb406c13cf89f10904d4e918b4da9927aa6c5b44512761b70bcbd6fdfa`
+SHA256: `60d6bb02ac035a6577eec3c247ebc4b027aa9f7ea29cbf56e218320cefc537b8`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Dialogs/Font%20Glyph%20Inventory%20Tabs.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Dialogs/Font%20Glyph%20Inventory%20Tabs.py)

@@ -19,4 +19,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `c97f55cc80fe90c491a4d7e8878f4e31877cbb9a38be325458186bbbb5eae205`
 
-Local source: `Scripts/Threads/Mandelbrot Explorer.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Threads/Mandelbrot%20Explorer.py)

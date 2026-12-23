@@ -29,6 +29,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `08591b11c41e702a69e3ae51f3bd091e42b47f5625b7d5283b2f853063ce9bf1`
+SHA256: `0e4bad15fbd2d27fc4fb869ab83870ced0b4eedac240f9a6a40d87708a23f3a5`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Drawing/Glyph%20SVG%20Reference.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Drawing/Glyph%20SVG%20Reference.py)

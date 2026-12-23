@@ -21,7 +21,8 @@ active layer.
 Benefit: Keep native font-unit geometry without an artwork import transform.
 
 The angle starts at minus the current master's italic angle; positive means
-that the top moves right. Refresh Sources reloads layer choices and the angle.
+that the top moves right. Refresh reads the layers and the angle again and
+keeps the layers that you chose and an angle that you typed.
 Targets divided by scale must lie between the measured source stems. Equal
 stems, components, shape transforms and incompatible paths are refused.
 TrueType off-curves stay quadratic, including implied on-curve midpoints.
@@ -51,6 +52,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `18fb52668c6425227927b86a6564f77ed36d78a3d7783df52a0521432a54b4d7`
+SHA256: `583aac91f770a3cfbc7c52623201d88e023348fc17bdfe5b5b7eb9c17f03e7f7`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Drawing/Stem%20Blend.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Drawing/Stem%20Blend.py)

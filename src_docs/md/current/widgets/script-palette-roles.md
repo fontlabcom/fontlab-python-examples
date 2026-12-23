@@ -29,6 +29,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `470472eb81adda9ba61ebb2423568157f7e5140c88c53ca120121858243107c3`
+SHA256: `2f4a0701c62dbcc1703e34f736a588194b9509aca347875cebead0b672695787`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Widgets/Script%20Palette%20Roles.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Widgets/Script%20Palette%20Roles.py)

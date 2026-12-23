@@ -18,4 +18,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `708797762128c7a040e09d62e7a18427f6ddc53192cd1c80b8cd701665727cb3`
 
-Local source: `Scripts/Widgets/Line Edit Gallery.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Widgets/Line%20Edit%20Gallery.py)

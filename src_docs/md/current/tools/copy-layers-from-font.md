@@ -28,7 +28,7 @@ master renames and keeps existing suffix names. New names cannot contain @ or # 
 begin with |temp|, mask, img. or bw.. Capture allows 3 seconds plus
 one second per selected glyph/mapping; a timeout refuses the whole preview.
 Apply rechecks the displayed plan. Partial failures direct
-you to Edit > Undo. Setup: FontLab 9, Python 3.11, Fly, App>=1.2.44.
+you to Edit > Undo. Setup: FontLab 9, Python 3.11, Fly, App>=1.2.45.
 Independent behaviour rewrite of TR-CopyLayers.py, Vassil Kateliev / Karandash
 Type Foundry, kateliev/TypeRig, MPL-2.0. https://github.com/kateliev/TypeRig
 No upstream code, comments or assets copied. Implementation: Apache-2.0.
@@ -39,6 +39,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `7ff995ddafb5b6fe0c17aba6a1017afe093c9862b7d3ae88de3350f88f81cf78`
+SHA256: `09f447bc8c6555e5a5dbe6c3625b846c8983a0ebd32a60ec1c8ccc06d7a2950c`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Tools/Copy%20Layers%20From%20Font.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Tools/Copy%20Layers%20From%20Font.py)

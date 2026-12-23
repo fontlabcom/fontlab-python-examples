@@ -31,6 +31,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `8dea8a2a099624ddf2222b92c4ec1d7ebeccc5d3d72cc5d181e798f57a765cb8`
+SHA256: `958074a88353c652f09cee5303712bd0219b2e467d7f5e9869b12d53df9fd38b`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Text/Script%20Snippet%20Notebook.py)
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Text/Script%20Snippet%20Notebook.py)

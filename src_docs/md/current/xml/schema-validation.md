@@ -18,4 +18,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `ba2a552fe591b3252a27a7156e20078765076388ca155c6278a75402700d1b56`
 
-Local source: `Scripts/XML/Schema Validation.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/XML/Schema%20Validation.py)

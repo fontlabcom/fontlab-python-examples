@@ -18,4 +18,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `7f5f62253fc8875da11531892707429071ce4b79e04a52a2b2e8df26ac10cbdb`
 
-Local source: `Scripts/Rich Text/Source Syntax Highlighter.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Rich%20Text/Source%20Syntax%20Highlighter.py)

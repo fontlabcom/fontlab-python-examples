@@ -19,4 +19,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `67c3554ee40575ea923474c7ffd3651f66c1ed2d55558bd3cbfb418062ab4f4e`
 
-Local source: `Scripts/Widgets/Bubble Canvas.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Widgets/Bubble%20Canvas.py)

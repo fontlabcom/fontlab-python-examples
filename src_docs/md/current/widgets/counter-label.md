@@ -19,4 +19,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `04bb66b18d619d58d1e1fdc290f804d407e66be53bf7527ea3370af3425c0f4e`
 
-Local source: `Scripts/Widgets/Counter Label.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Widgets/Counter%20Label.py)

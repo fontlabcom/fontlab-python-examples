@@ -18,4 +18,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `39d503705b070e2d565ec12d520b4a552c4573ef6680e0f70aa6999459a42ba8`
 
-Local source: `Scripts/Graphics/Animated Tiles.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Graphics/Animated%20Tiles.py)
