@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `a1c9f1e82af92f6d86f32b8d3b3ccef6b460650204e2d9f4bb289d3d99b5ecd1`
+SHA256: `36b82f2803642bd8f262ad31d5c9d10b405b8cf6bf8b19e0da94b17851a29b7b`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Widgets/Animated%20Checker%20Player.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Widgets/Animated%20Checker%20Player.py)

@@ -31,6 +31,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `c52b0fd91faf14d04b1d1fca67274c1877c08179c5acb527959bbca56121ca2b`
+SHA256: `510eb69cd9d43fd9a8e34c26bada4a9d4195bd39b58f0caa451b50058d7da477`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Tools/Font%20Name%20Encoding%20Audit.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Tools/Font%20Name%20Encoding%20Audit.py)

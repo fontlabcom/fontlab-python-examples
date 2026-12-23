@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `abe491b8d5b7e7cc8d1ae7806179be44060bc1e01ae175c923a2eee063be1dbf`
+SHA256: `63f4403d735497a21ec31b266d447bf5970edde58953144c0d17fb1598de5870`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Desktop/Screen%20Capture.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Desktop/Screen%20Capture.py)

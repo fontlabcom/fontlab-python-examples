@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `085d467859e470fc88838990046557bb19384cb63a4a85d4db449147ddd58a53`
+SHA256: `a5f86600fbbe0e84829f48994363af4e2a2a302f83a103a8870ea539224d5d6c`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Graphics/Easing%20Curve%20Gallery.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Graphics/Easing%20Curve%20Gallery.py)

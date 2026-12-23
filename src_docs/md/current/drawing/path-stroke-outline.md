@@ -17,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `605ad2d728334a452c215fef79ae196706b584c8fea470cba2527865ac390295`
+SHA256: `214f6b75927086fdd1ae95edbc35ac5eeec2bee4ddd410b3bd7826e57d6bcf60`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Drawing/Path%20Stroke%20Outline.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Drawing/Path%20Stroke%20Outline.py)

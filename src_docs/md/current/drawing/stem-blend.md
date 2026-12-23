@@ -51,6 +51,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `0ca137406e9546b323218344761fac3af2eca98a170acabcc0e2f642842f7afc`
+SHA256: `18fb52668c6425227927b86a6564f77ed36d78a3d7783df52a0521432a54b4d7`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Drawing/Stem%20Blend.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Drawing/Stem%20Blend.py)

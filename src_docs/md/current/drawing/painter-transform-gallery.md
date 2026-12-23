@@ -17,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `b74580f9f220579885141f15e110417cd0d23eafcb92e46742fd4cc76a78a42e`
+SHA256: `fb93069ebf22ca4fc1e7b8b09e6db2a8aacb38eed60a68592c8d2e6fd58fd712`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Drawing/Painter%20Transform%20Gallery.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Drawing/Painter%20Transform%20Gallery.py)

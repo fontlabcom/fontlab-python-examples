@@ -17,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `ca4da1795a03b245e9ebf869ba686a87878459d7d54ce278d0b79861b93d87a7`
+SHA256: `3ddeb0e7c8032da7301454bd9cdb341161aa7269dd6bf0f3fe9aa98b1db09de4`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Drawing/Radial%20Gradient%20Light.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Drawing/Radial%20Gradient%20Light.py)

@@ -25,6 +25,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `cad7eeef1119a1c0a3ea924c29bb26b6a87b62b189c287ee1b1891ec68c8d743`
+SHA256: `0b968bfa19a45c74fd1f27f5af4b616b4e4bebb877e5e6eb1c0eb363bee11190`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/GetGo%20Fonts/GetGo%20-%20Audit%20a%20Real%20Font.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/GetGo%20Fonts/GetGo%20-%20Audit%20a%20Real%20Font.py)

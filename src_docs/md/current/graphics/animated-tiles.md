@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `efd941dcd536563d6b5d25857dcd6c3946db11dfe07ae35d86fa3f0e957bc064`
+SHA256: `07965bfae99659a3bde0457e036043656d39d62259a83ab5175b39b80e532817`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Graphics/Animated%20Tiles.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Graphics/Animated%20Tiles.py)

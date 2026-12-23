@@ -24,6 +24,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `552075cdbe2d26d4f36360447ffa1bba09973a4a24a4580cda0ef6ed5b987ae5`
+SHA256: `0ea028d5c29d6084f2d53a27f925586838b094eb1a7a07cdb30913d658300480`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Forms/Glyph%20Metrics%20Form.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Forms/Glyph%20Metrics%20Form.py)

@@ -17,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `82399fa20b3d501c334ff8b4867c33b329d87c2684cb99e2a0676668911106cc`
+SHA256: `389795f9acaaed083a1455e04bd9fd4946380bc9a3f2d133104971f9cae6d61e`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Graphics/Graphics%20Scene%20Shapes.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Graphics/Graphics%20Scene%20Shapes.py)

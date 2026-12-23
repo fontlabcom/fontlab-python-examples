@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `820e41904ca0c83e56cbf280364bdab7164c9b0f832a4064c82680756855c02b`
+SHA256: `2c83272fbf2eddb63a433d4be62a7fd1a4cb57d77a41f89ef8ebee6489bd258e`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Network/Loopback%20Transfer.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Network/Loopback%20Transfer.py)

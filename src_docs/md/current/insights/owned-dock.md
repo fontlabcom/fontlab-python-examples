@@ -16,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `85d036daaa8d6cf020828f5df593a1695287409d87b611c8f4ac0a387b795edf`
+SHA256: `eb894c1101d005064f1be61c584c941cd0e0b42d93dffc0f3dd1451c6ac1936e`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Insights/Owned%20Dock.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Insights/Owned%20Dock.py)

@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `709e39e6764aeb29de3d0d3c16fb9bf9dfa8f429a784e2b0c37c2638ca5e4f05`
+SHA256: `c1a78ed5ba5d609603de79d1e50c32367ea8a76f806db0be049196b1a306105c`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Rich%20Text/Order%20Letter%20Form.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Rich%20Text/Order%20Letter%20Form.py)

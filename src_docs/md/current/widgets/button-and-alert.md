@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `a38f86eeff73fdecb72806936d580f3263479e9da4d2fee7c82eda8d1f79a96e`
+SHA256: `eed4d70257dabc960c6e979ee653eb1a9d40d56cfbf3bcb69a6ec11194d07352`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Widgets/Button%20And%20Alert.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Widgets/Button%20And%20Alert.py)

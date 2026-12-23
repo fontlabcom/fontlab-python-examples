@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `47b3d6e50f49126e301fbed6bfaacd2f306e1d77f15aadbec072a90df6012eec`
+SHA256: `06a4f4c57e1e6fd1e0d2d22ee5eb8524b5897eda95e537a76b8fd434a32473ca`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Widgets/Digital%20Clock.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Widgets/Digital%20Clock.py)

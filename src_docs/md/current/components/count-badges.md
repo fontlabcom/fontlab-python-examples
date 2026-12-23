@@ -1,0 +1,45 @@
+---
+this_file: src_docs/md/current/components/count-badges.md
+tags: ["Components"]
+categories: ["Components"]
+---
+
+# Count Badges
+
+A painted card per selected glyph: its drawing plus component and contour counts for every master.
+
+Setup: FontLab 9, Python 3.11, Fly and App>=1.2.28.
+
+What it does:
+    Accent badges count components, muted badges count the glyph's own contours; a
+    master that differs from the first one is marked with a dot, and auto layers are
+    labelled. A quick way to see which glyphs are composites, outlines or a mix.
+    Nothing in the font is changed.
+
+How it works:
+    Use the shared component card view for the selected glyphs. Draw each
+    glyph and count its own contours and components per master, marking
+    differences from the first master.
+
+Why this design:
+    Counts beside the drawing make mixed outline/component construction easier
+    to spot than names alone.
+
+How to use:
+    Select glyphs and run Components > Count Badges. Inspect each master's
+    badges, mismatch dots and automatic-layer labels; scroll or resize to view
+    more cards.
+
+Benefit:
+    Review construction differences without decomposing components or editing
+    layer geometry.
+
+Run **Components > Count Badges** from FontLab's Scripts menu.
+
+Read [collections](../../collections.md) and [contributing](../../contribute.md) before use.
+
+## Source identity
+
+SHA256: `4096a45669daaba19d210ba90166090d2c366e2611cd7f2db3b9a24d07f52260`
+
+Local source: `Scripts/Components/Count Badges.py`. These bytes are uncommitted; no immutable source link is available.

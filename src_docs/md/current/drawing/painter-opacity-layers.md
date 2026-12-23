@@ -17,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `29aebace5f3405ac18bd7500aa0efd58503358a90fee689d861cf3ef04f8f1a2`
+SHA256: `608900d373c6c0e607870007667e8ba2da9f33d1025f4c9d0502a5434ccfd176`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Drawing/Painter%20Opacity%20Layers.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Drawing/Painter%20Opacity%20Layers.py)

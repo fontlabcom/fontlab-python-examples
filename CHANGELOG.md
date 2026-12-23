@@ -2,6 +2,18 @@
 this_file: CHANGELOG.md
 ---
 
+## 2026-12-23 — Scriptmix teaching examples
+
+- Added 28 scripts including 18 Font UI Lab examples. The catalogue now lists
+  216 scripts in 35 categories. The existing Tools finder and viewer cover
+  the other three inventory rows. [Menu destinations](WORK.md#scriptmix-menu-destinations)
+  lists all 31 paths.
+- Preserved upstream credits and added 102 tests covering menu dispatch,
+  panel construction, lazy imports and shared App entry points.
+- Updated both Font Reference Image Viewer Setup lines to App>=1.2.28.
+  All four viewer floor tests passed against the sibling App release tags,
+  including the shortcut fix and both viewer entry points.
+
 ## 2026-11-19 — Viewer App release history
 
 The Image Viewer App floor test checks releases reachable from the maintained

@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `a1077aeb036364b989d7597adcead686497cc4e7946c8518b2f3699187ad3299`
+SHA256: `3090b01f7cf07d76c65af74537cb92db4d9c28e8f317885138c22d49f89a0dda`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Network/Blocking%20Fortune%20Client.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Network/Blocking%20Fortune%20Client.py)

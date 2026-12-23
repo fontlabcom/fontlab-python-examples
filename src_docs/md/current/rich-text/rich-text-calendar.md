@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `bc3cd20a8946dfb696015d5efa09a527a235c1213dc40e67e49a08f29c91de9f`
+SHA256: `81d62ca4b94f63a7f814e1f0e793aa2ae2990f3f358cad48fda60e32d8777d41`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Rich%20Text/Rich%20Text%20Calendar.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Rich%20Text/Rich%20Text%20Calendar.py)

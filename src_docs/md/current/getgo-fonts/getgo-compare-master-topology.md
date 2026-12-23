@@ -25,6 +25,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `e14e2953a78a67de7787b83d98751b1365cdb27cbcf0b5dac9dce8299e3640e0`
+SHA256: `078d8ceb96b36cfc65c4621698e59b2569a0b554319089836362a8dbc6f52c35`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/GetGo%20Fonts/GetGo%20-%20Compare%20Master%20Topology.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/GetGo%20Fonts/GetGo%20-%20Compare%20Master%20Topology.py)

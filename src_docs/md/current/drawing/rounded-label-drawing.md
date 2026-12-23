@@ -17,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `1165cbb7666f7d05c53d4fda85d66fc30b453d260db13fa777fac1fa8b8211c4`
+SHA256: `2f4235efc6ba0fc710f62711131d7ba2d5bdd3b2a72af3693e58fffd3e903b97`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Drawing/Rounded%20Label%20Drawing.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Drawing/Rounded%20Label%20Drawing.py)

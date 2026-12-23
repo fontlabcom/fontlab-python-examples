@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `c7f6e4990ad8834ccd39d54603646dc9d6575a2c8ffd2a758915a7f57024b06c`
+SHA256: `a0d604d215ba06cbfa56784b239dcb0168213dc0c164d16dc7302cc4d463a12a`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Graphics/Moving%20Blocks.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Graphics/Moving%20Blocks.py)

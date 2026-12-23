@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `86bf010fed3d79d172609029dcaca6fe4edce36cb7ad850ab813f09177e8351a`
+SHA256: `e9a1132b62dfb90987cea5375a28a42063e7bbeef217eef2d2e26aaacce448a7`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Widgets/Multiple%20Page%20Widget.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Widgets/Multiple%20Page%20Widget.py)

@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `359359fdd08789af95a7dd5aaaadee62a438e0211cedb7cd8cb8ca018db8f4e6`
+SHA256: `c71e5a2799a139af90fbe2ab237245735da2bee218467737e8f02d2d863ef29e`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Threads/Mandelbrot%20Explorer.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Threads/Mandelbrot%20Explorer.py)

@@ -16,7 +16,13 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_active_scripts_when_scanned_then_only_curated_practical_one_level_menus():
     paths = sorted((ROOT / "Scripts").rglob("*.py"))
-    assert paths, "The menu tree must not be empty"
+    categories = {p.parent.name for p in paths}
+    assert (len(paths), len(categories)) == (216, 35)
+    assert len(list((ROOT / "Scripts/Font UI Lab").glob("*.py"))) == 18
+    readme = (ROOT / "README.md").read_text()
+    assert f"{len(paths)} standalone menu scripts in {len(categories)} categories" in readme
+    for category in categories:
+        assert f"- **{category}:**" in readme
     assert len({p.relative_to(ROOT / "Scripts") for p in paths}) == len(paths)
     assert len(list((ROOT / "Scripts/Labs").glob("*.py"))) == 9
     for path in paths:

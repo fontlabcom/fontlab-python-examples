@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `13f77ea967e839ddd7801288ee2a39984d6d7644149949933cab14b5dcd865f7`
+SHA256: `093c13ce65628cfd50334bf67f6462a75012ea20c9db2a9bfa3894a19d062157`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Drag%20And%20Drop/Drop%20Inspector.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Drag%20And%20Drop/Drop%20Inspector.py)

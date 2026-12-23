@@ -2,6 +2,62 @@
 this_file: WORK.md
 ---
 
+## 2026-12-23 — Issue 280 T11
+
+The 31 Scriptmix inventory rows add 28 menus. The existing Tools finder and
+free-zoom viewer already call the same Fly functions as the plain Scriptmix
+menus. The second viewer wraps the same controls in an App shell. Keep the
+direct example and the separate historical bounded-zoom exercise.
+
+The requested Python 3.11 pytest command and the arm64 core variant both
+stopped at collection before and after the move. The widget suite imports
+PySide6. With full PySide6 offscreen and sibling App and Fly sources, 559
+passed and 14 failed. All 14 GetGo failures also occurred before the move.
+Changing only the launch argument quotes back to single quotes in memory
+reproduced all 26 stored source and package hashes. The files and provenance
+records remain unchanged. The full Scripts Ruff check reported the same
+190 diagnostics before and after. Scoped lint passed.
+
+The 108 focused menu, viewer, compilation and behaviour checks passed. All
+10 Python 3.13 source snapshot checks passed before and after. No site build,
+installation or native FontLab run. Refresh immutable links after commit.
+
+### Scriptmix menu destinations
+
+| Scriptmix path | Examples path |
+| --- | --- |
+| `Scripts/Components/Count Badges.py` | `Scripts/Components/Count Badges.py` |
+| `Scripts/Contours/TGlyph Window.py` | `Scripts/Contours/TGlyph Window.py` |
+| `Scripts/Font UI Lab/Anchor and Component Inspector.py` | `Scripts/Font UI Lab/Anchor and Component Inspector.py` |
+| `Scripts/Font UI Lab/Batch UFO Recipe Workbench.py` | `Scripts/Font UI Lab/Batch UFO Recipe Workbench.py` |
+| `Scripts/Font UI Lab/Designspace Source Comparison.py` | `Scripts/Font UI Lab/Designspace Source Comparison.py` |
+| `Scripts/Font UI Lab/Detached Transform Preview.py` | `Scripts/Font UI Lab/Detached Transform Preview.py` |
+| `Scripts/Font UI Lab/Feature Source and Proof.py` | `Scripts/Font UI Lab/Feature Source and Proof.py` |
+| `Scripts/Font UI Lab/Font Info and Vertical Metrics.py` | `Scripts/Font UI Lab/Font Info and Vertical Metrics.py` |
+| `Scripts/Font UI Lab/Glyph Browser and Metrics.py` | `Scripts/Font UI Lab/Glyph Browser and Metrics.py` |
+| `Scripts/Font UI Lab/Interpolation Preview.py` | `Scripts/Font UI Lab/Interpolation Preview.py` |
+| `Scripts/Font UI Lab/Kerning Group Explorer.py` | `Scripts/Font UI Lab/Kerning Group Explorer.py` |
+| `Scripts/Font UI Lab/Kerning Proof Workbench.py` | `Scripts/Font UI Lab/Kerning Proof Workbench.py` |
+| `Scripts/Font UI Lab/Master Compatibility Browser.py` | `Scripts/Font UI Lab/Master Compatibility Browser.py` |
+| `Scripts/Font UI Lab/Master Width Comparison.py` | `Scripts/Font UI Lab/Master Width Comparison.py` |
+| `Scripts/Font UI Lab/Node Counts Across Masters.py` | `Scripts/Font UI Lab/Node Counts Across Masters.py` |
+| `Scripts/Font UI Lab/Open Fonts and Master Overview.py` | `Scripts/Font UI Lab/Open Fonts and Master Overview.py` |
+| `Scripts/Font UI Lab/Representation and Notification Explorer.py` | `Scripts/Font UI Lab/Representation and Notification Explorer.py` |
+| `Scripts/Font UI Lab/Tabular Width Audit.py` | `Scripts/Font UI Lab/Tabular Width Audit.py` |
+| `Scripts/Font UI Lab/UFO Roundtrip Inspector.py` | `Scripts/Font UI Lab/UFO Roundtrip Inspector.py` |
+| `Scripts/Font UI Lab/Unicode and Glyph Order Explorer.py` | `Scripts/Font UI Lab/Unicode and Glyph Order Explorer.py` |
+| `Scripts/Masters/Master Switcher.py` | `Scripts/Masters/Master Switcher.py` |
+| `Scripts/Names/Glyph Browser.py` | `Scripts/Names/Glyph Browser.py` |
+| `Scripts/Proof/Character Map.py` | `Scripts/Proof/Character Map.py` |
+| `Scripts/Reports/Categories to XML Lib Key.py` | `Scripts/Reports/Categories to XML Lib Key.py` |
+| `Scripts/Reports/Dump to Svg Path Commands.py` | `Scripts/Reports/Dump to Svg Path Commands.py` |
+| `Scripts/Reports/Event Log.py` | `Scripts/Reports/Event Log.py` |
+| `Scripts/Reports/Sidebearing Direction Marker.py` | `Scripts/Reports/Sidebearing Direction Marker.py` |
+| `Scripts/Utilities/Find Font Files.py` | `Scripts/Tools/Find Font Source Files.py` |
+| `Scripts/Utilities/Reference Image Viewer.py` | `Scripts/Tools/Font Reference Image Viewer.py` |
+| `Scripts/Utilities/Reference Image Viewer App.py` | `Scripts/Tools/Font Reference Image Viewer.py` |
+| `Scripts/Utilities/Text Holder.py` | `Scripts/Utilities/Text Holder.py` |
+
 ## 2026-11-24 — Current checkout
 
 The v1.2.12 GitHub release contains the Issue 271 installer update. Documentation CI passed on `66cc665`. Native installer checks on macOS and Windows remain open.

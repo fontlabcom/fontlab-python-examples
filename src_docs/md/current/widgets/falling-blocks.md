@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `7742b55baddfe6e7d85099a2493bb74f050cf00fb05809967e047f2261054899`
+SHA256: `946a1fbe89f01d6076954b7dbe1f92a696733723582fb9d91372ef3007113011`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Widgets/Falling%20Blocks.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Widgets/Falling%20Blocks.py)

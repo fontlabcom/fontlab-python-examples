@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `b8ac797879fb21803ebbc587d060fe1c8d9bc1f4085d7906df2239a25d855dea`
+SHA256: `78f49d47321f0f63a59558559b73935fb0b62fac3871467ded9ef7ef76f54383`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Widgets/Date%20And%20Time%20Editor.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Widgets/Date%20And%20Time%20Editor.py)

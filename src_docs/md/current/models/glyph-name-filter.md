@@ -23,6 +23,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `5dffc5cfb00f5e6c2232a386145ed69c033426a6063a3aad37b2bc335a7c372d`
+SHA256: `252a50d7f6727e36c998849406d1d8a5c030d1fbd1a6b7ecab53f1213a1454e7`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Models/Glyph%20Name%20Filter.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Models/Glyph%20Name%20Filter.py)

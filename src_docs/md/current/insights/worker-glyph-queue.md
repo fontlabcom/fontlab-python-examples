@@ -16,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `64d84e8ab9323626614be81f4db8e4c6f30c5c2f45f7d51472eab3892a0be70f`
+SHA256: `da1863d4ea4ac1d5ae49c0365669e57cef35c7182eb638038a02d0eef7bfc3e7`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Insights/Worker%20Glyph%20Queue.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Insights/Worker%20Glyph%20Queue.py)

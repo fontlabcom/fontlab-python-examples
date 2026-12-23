@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `945d31e0c97b9762ee74d8d7f3731440cf3467ae09aae63260fe6861a16051a4`
+SHA256: `5dbf612217eb502cdc1dbd7d401d91cdfa4fca6a50c99b4417e00d3752f93d2d`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Network/Local%20HTTP%20Download.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Network/Local%20HTTP%20Download.py)

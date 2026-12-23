@@ -25,6 +25,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `989cbb33e21614aad0d82b1a61b733d385e541fde07539c43330e18bb8f118f1`
+SHA256: `a105453f2f1834d69398bd16d7a9207c28c40284a779b88d2a2a4fa5c93b4170`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/GetGo%20Fonts/GetGo%20-%20Sidebearings%20from%20H.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/GetGo%20Fonts/GetGo%20-%20Sidebearings%20from%20H.py)

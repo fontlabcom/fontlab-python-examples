@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `6281d3f07bd2ab3c8c91ddb67dc70a7a81075d544dc1c4771769ba9b7744eea3`
+SHA256: `9ce66207331465930a474bf1123bdb2e037a251fe1f7092167231db1132cb9ec`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Widgets/Scientist%20Table.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Widgets/Scientist%20Table.py)

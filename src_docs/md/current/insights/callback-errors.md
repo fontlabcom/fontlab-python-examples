@@ -16,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `d957a59187e0be4c7268a72c08eae080cf1d5c4477b5dde70abeb89b6aefa9c6`
+SHA256: `e0b505363696a29db93276cef84e96ea0456a66cec2cb98930e444e8f3cd70df`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Insights/Callback%20Errors.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Insights/Callback%20Errors.py)

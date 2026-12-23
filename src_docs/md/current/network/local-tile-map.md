@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `6c2c31cfb3fa32906aa64a498f964da55d6194f37935dc7c48dea96417a7de56`
+SHA256: `39e243751810a8f5483a8b5c3dd0c1550f15b53b82f26d285bad4078e4e40571`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Network/Local%20Tile%20Map.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Network/Local%20Tile%20Map.py)

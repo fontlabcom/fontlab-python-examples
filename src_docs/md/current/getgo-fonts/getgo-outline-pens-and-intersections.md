@@ -25,6 +25,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `4e1496a86ad04d98a1a5e813587ab49e1615d75e888889b43a13c3a00a771cde`
+SHA256: `868624eac606165b8f87670fb421b8c90a3e06deceb0e4e98fa16b5aaba50ec5`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/GetGo%20Fonts/GetGo%20-%20Outline%20Pens%20and%20Intersections.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/GetGo%20Fonts/GetGo%20-%20Outline%20Pens%20and%20Intersections.py)

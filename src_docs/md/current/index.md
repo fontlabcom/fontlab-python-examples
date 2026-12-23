@@ -1,11 +1,18 @@
 # Current menu sources
 
+216 scripts in 35 categories.
+
 Choose a category, then a script. Each page retains its usage and exact source identity.
+
+## Components
+
+- [Count Badges](components/count-badges.md)
 
 ## Contours
 
 - [Node Slope And Handles](contours/node-slope-and-handles.md)
 - [Node Table](contours/node-table.md)
+- [TGlyph Window](contours/tglyph-window.md)
 
 ## Designer
 
@@ -59,6 +66,27 @@ Choose a category, then a script. Each page retains its usage and exact source i
 - [Stem Blend](drawing/stem-blend.md)
 - [Stroke Join Gallery](drawing/stroke-join-gallery.md)
 - [Text Along A Curve](drawing/text-along-a-curve.md)
+
+## Font UI Lab
+
+- [Anchor and Component Inspector](font-ui-lab/anchor-and-component-inspector.md)
+- [Batch UFO Recipe Workbench](font-ui-lab/batch-ufo-recipe-workbench.md)
+- [Designspace Source Comparison](font-ui-lab/designspace-source-comparison.md)
+- [Detached Transform Preview](font-ui-lab/detached-transform-preview.md)
+- [Feature Source and Proof](font-ui-lab/feature-source-and-proof.md)
+- [Font Info and Vertical Metrics](font-ui-lab/font-info-and-vertical-metrics.md)
+- [Glyph Browser and Metrics](font-ui-lab/glyph-browser-and-metrics.md)
+- [Interpolation Preview](font-ui-lab/interpolation-preview.md)
+- [Kerning Group Explorer](font-ui-lab/kerning-group-explorer.md)
+- [Kerning Proof Workbench](font-ui-lab/kerning-proof-workbench.md)
+- [Master Compatibility Browser](font-ui-lab/master-compatibility-browser.md)
+- [Master Width Comparison](font-ui-lab/master-width-comparison.md)
+- [Node Counts Across Masters](font-ui-lab/node-counts-across-masters.md)
+- [Open Fonts and Master Overview](font-ui-lab/open-fonts-and-master-overview.md)
+- [Representation and Notification Explorer](font-ui-lab/representation-and-notification-explorer.md)
+- [Tabular Width Audit](font-ui-lab/tabular-width-audit.md)
+- [UFO Roundtrip Inspector](font-ui-lab/ufo-roundtrip-inspector.md)
+- [Unicode and Glyph Order Explorer](font-ui-lab/unicode-and-glyph-order-explorer.md)
 
 ## Forms
 
@@ -147,6 +175,10 @@ Choose a category, then a script. Each page retains its usage and exact source i
 - [Single Document Windows](main-windows/single-document-windows.md)
 - [Text Application](main-windows/text-application.md)
 
+## Masters
+
+- [Master Switcher](masters/master-switcher.md)
+
 ## Models
 
 - [Glyph Inventory XML](models/glyph-inventory-xml.md)
@@ -156,6 +188,10 @@ Choose a category, then a script. Each page retains its usage and exact source i
 ## Multimedia
 
 - [Painted Text Editor](multimedia/painted-text-editor.md)
+
+## Names
+
+- [Glyph Browser](names/glyph-browser.md)
 
 ## Network
 
@@ -175,6 +211,17 @@ Choose a category, then a script. Each page retains its usage and exact source i
 ## OpenGL
 
 - [Raster And OpenGL Painting](opengl/raster-and-opengl-painting.md)
+
+## Proof
+
+- [Character Map](proof/character-map.md)
+
+## Reports
+
+- [Categories to XML Lib Key](reports/categories-to-xml-lib-key.md)
+- [Dump to Svg Path Commands](reports/dump-to-svg-path-commands.md)
+- [Event Log](reports/event-log.md)
+- [Sidebearing Direction Marker](reports/sidebearing-direction-marker.md)
 
 ## Rich Text
 
@@ -231,6 +278,10 @@ Choose a category, then a script. Each page retains its usage and exact source i
 - [Build Word Form](ui-loading/build-word-form.md)
 - [Load Word Form With Actions](ui-loading/load-word-form-with-actions.md)
 - [Load Word Form](ui-loading/load-word-form.md)
+
+## Utilities
+
+- [Text Holder](utilities/text-holder.md)
 
 ## Widgets
 

@@ -16,7 +16,6 @@ this_file: TODO.md
 - [ ] Qualify remaining metadata, contour, kerning and layer writers against complete fonts and unchanged cross-font sources.
 - [ ] Add targeted App auto-layer refusal for kerning imports and check that repeated whole-font scans are gone.
 - [ ] Qualify the App route-A zone writer on the current tuple, including all-master history, refusals, tags/locks and saved/reopened font preservation.
-- [ ] Update both Font Reference Image Viewer Setup lines to App>=1.2.28 and check them against the reviewed release and floor test.
 - [ ] Rerun the exact Task 6b uv gate and current core, Lessons, dependent and per-module coverage checks on the reviewed tuple, including refusal reporting and ordinary wheel/sdist installs.
 - [ ] Reconcile the inventories for fly-january 0.4.0 or later (remote theme assets), pass the strict build and docs suite, and verify the generated catalogue and immutable source links.
 - [ ] Complete independent privacy, notices, transitive licence and source-availability review, then qualify accessibility, main CI, Pages settings and live routes when authorized.

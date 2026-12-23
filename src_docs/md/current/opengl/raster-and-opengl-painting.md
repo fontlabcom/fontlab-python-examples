@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `96fb4391d05b1765a073b90c1de41f4f4be29c26546e6192c8704d73c4b0301d`
+SHA256: `641c4679a0fe7174964a402d963992bb27582818a5e29e24fe599b89e4105e74`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/OpenGL/Raster%20And%20OpenGL%20Painting.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/OpenGL/Raster%20And%20OpenGL%20Painting.py)

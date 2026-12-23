@@ -17,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `6757e905cbc1afdfadf823c816941a1bec4fd3561bc6af25b8e4d3eaaa8ebfa6`
+SHA256: `afccd5c282ba4184839adedf604629eabd09ab3dfeef19426c88e0690f6dda81`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Drawing/Bezier%20Construction.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Drawing/Bezier%20Construction.py)

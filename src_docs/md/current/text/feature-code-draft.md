@@ -30,6 +30,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `a6adcf63cc5c607328e86b5c257570bb262ec3a20045559a08229b765b0c1697`
+SHA256: `53b4619d38d24be00932235d612bd19370d5aaf6f1f1fb283491b0af1f9a7177`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Text/Feature%20Code%20Draft.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Text/Feature%20Code%20Draft.py)

@@ -16,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `247b28b8342187d1394a68e81a7e78fca1d374a0fcd72bac195addd4377c374b`
+SHA256: `96fb3f3bd2c18ecc68b303c080faae5d8977fa3270227b62bd9fb55994231165`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Insights/Metric%20Controls.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Insights/Metric%20Controls.py)

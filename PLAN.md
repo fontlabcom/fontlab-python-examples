@@ -18,7 +18,6 @@ For WP11, verify the sixteen packaged Lessons entrypoints and inventory stale me
 - **Node Table.** The App tab follows native Undo/Redo (0450641). Check the standalone menu on the installed cohort. On an owned copy, open glyph b without FL.fl setters, compare the rows with its nodes, edit, Undo and Redo, and check selection restoration with fresh wrappers. Determine whether writing \_\_smart_selected queues a change or persists after save/reopen.
 - **Stem writers.** Beyond the verified Scale With Stem Compensation layer creation/refusals and Stem Blend integer snap, check fractional read-back in both writers with coordinate rounding enabled. Exercise Apply, Undo, Redo and save/reopen, including drift beyond the current tolerance. Verify ordinary layer roles and topology.
 - **Other writers.** Qualify metadata, contour, kerning and remaining layer writes across repeated edits, Apply/Undo/Redo and save/reopen. Compare complete fonts, modification dates and cross-font sources. Add targeted App auto-layer refusal to avoid repeated whole-font scans during kerning imports. Qualify App’s route-A zone writer on the matched tuple with all masters staged as one history action, row/Font-window refusals, tags and locks. Keep the serializer ABI and D31 zone/master lane held. Native Font Info > Zones remains available.
-- **Image Viewer.** State the decided App minimum of 1.2.28 in both Font Reference Image Viewer Setup lines. Check both against the reviewed App tag and the existing floor test.
 
 ## Checks, delivery and public site
 

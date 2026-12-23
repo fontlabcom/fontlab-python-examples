@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `0e79bdeab4a7814f98d39df0cf7ec425f582ce6744f949248230da012b16a22a`
+SHA256: `b5a4f5a733b1ecb0dfd0b1f7e7907e6afd57f925c5d06ffc70caed09eeeff6c4`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/XML/Schema%20Validation.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/XML/Schema%20Validation.py)

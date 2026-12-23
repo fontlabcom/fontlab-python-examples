@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `863e3618d82acafbeeb0f7c1cdfb1522e2b6f264f3d8eb28504337e2c0a95055`
+SHA256: `78d0df93b5c44ed69508c22203c9ff716dcb0d1bb80089245851d4bb61f8f87c`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Graphics/Animated%20Stick%20Figure.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Graphics/Animated%20Stick%20Figure.py)

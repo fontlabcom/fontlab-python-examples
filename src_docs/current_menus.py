@@ -37,12 +37,15 @@ def catalogue(root: Path, *, revision: str | None = None) -> None:
         "Choose a category, then a script. Each page retains its usage and exact source identity.",
         "",
     ]
+    menu_count = category_count = 0
     for folder in sorted((root / "Scripts").iterdir()):
         if not folder.is_dir():
             continue
         sources = sorted(folder.glob("*.py"))
         if not sources:
             continue
+        menu_count += len(sources)
+        category_count += 1
         category = output / slug(folder.name)
         category.mkdir()
         lines = [f"# {folder.name}", ""]
@@ -91,4 +94,5 @@ def catalogue(root: Path, *, revision: str | None = None) -> None:
             index.append(f"- [{source.stem}]({slug(folder.name)}/{target.name})")
         (category / "index.md").write_text("\n".join(lines) + "\n")
         index.append("")
+    index.insert(2, f"{menu_count} scripts in {category_count} categories.\n")
     (output / "index.md").write_text("\n".join(index).rstrip() + "\n")

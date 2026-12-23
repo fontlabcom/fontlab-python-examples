@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `a8441dec281b49d67a9af6b47f5d95fde49554aca50cdbf197012e2fa8a57462`
+SHA256: `43d5b05cbc61e0161ec8c26c63ff067147757f2e83f347b0def6fc9196574779`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Widgets/Filesystem%20Tree.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Widgets/Filesystem%20Tree.py)

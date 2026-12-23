@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `06ef284f22e4b507306d8a902457556c9f876bd4ea2522af328ecd679e6c96d3`
+SHA256: `2ada7eaaaa37a3b69252acb15c21ce2eaa9689d897c5be15b0bf4b882e12021d`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Multimedia/Painted%20Text%20Editor.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Multimedia/Painted%20Text%20Editor.py)

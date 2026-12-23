@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `7273ba6b21c800f0b7a8ab9ce474ca0a186846d1fe1072b9ad4ded2d9a4a9811`
+SHA256: `41d32952cbe000ad6f417903e6e4667d85adee74cfa87f0ce94ccb941ab5bb1a`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Widgets/Dark%20Theme%20Editor.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Widgets/Dark%20Theme%20Editor.py)

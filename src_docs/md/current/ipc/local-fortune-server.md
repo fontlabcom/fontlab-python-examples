@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `da039d5a4e0b840f667dff97eb2e4b5219aff9dddd5eeb208a30dad69868049a`
+SHA256: `7ddae6303e4fa12252ffcae58c3fc9872099edd63d73901e91c1db4f1b96c858`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/IPC/Local%20Fortune%20Server.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/IPC/Local%20Fortune%20Server.py)

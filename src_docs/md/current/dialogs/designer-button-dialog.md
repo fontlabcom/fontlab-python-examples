@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `b29da5a2460d2b3c6e01cacefe0639b056cd07d1310651e359009c7c5310dfe6`
+SHA256: `0e3a8302a947d2be6fba37b7dfe8b856305d4fd66c4ca916fb0fd39d09c20799`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Dialogs/Designer%20Button%20Dialog.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Dialogs/Designer%20Button%20Dialog.py)

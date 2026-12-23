@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `45dd241232fccec75a95d7cbc9ac23d3306eb7c141b5b851b45dac1323952a4f`
+SHA256: `543a86edaffa3f899bd90e8f810f402ef36935021db1d86eaf546817f64eff6b`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Graphics/Scene%20Lighting%20Effect.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Graphics/Scene%20Lighting%20Effect.py)

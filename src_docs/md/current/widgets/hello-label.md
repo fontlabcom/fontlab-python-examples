@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `b8b958de028317ad9ceec5fecd4155e4329e2721178befcb09601d6ecc2f174a`
+SHA256: `bbb5ac973eac00702b068bbe1db49c9991e1684515faef2395037e01662cb1ca`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Widgets/Hello%20Label.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Widgets/Hello%20Label.py)

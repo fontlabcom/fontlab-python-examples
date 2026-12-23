@@ -17,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `65e3a8707d6830b89f52ce2d098fe5cec319cd771d978ee5a49015837a52a817`
+SHA256: `9e992bf5975a1a413fa54bdc48f0dd35076fd139f5a519d8a54cef26f7159269`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Drawing/Path%20Fill%20Rules.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Drawing/Path%20Fill%20Rules.py)

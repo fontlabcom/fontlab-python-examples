@@ -24,8 +24,9 @@ application or load PyQt or PySide binaries into FontLab. Read the whole example
 and its imports before you run it. The previous `fontlab_python_examples`
 launcher is archived; the current checkout does not install that package.
 
-Current migrated menu scripts are documented in
+For ready-to-use type design tools, see
 [Scriptmix](https://fontlabcom.github.io/fontlab-python-scriptmix/).
+To study how those widgets work together, try [Font UI Lab](current/font-ui-lab/index.md).
 Keep an archived example's resources beside its source when inspecting it.
 The archive is retained for migration and recovery; it is not installed by this site.
 

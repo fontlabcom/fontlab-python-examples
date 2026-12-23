@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `cb114ccdeac362e091d49a99745a4624ddf80a8453ab379f1f45844357d63560`
+SHA256: `04c91e7f756514b913ddd708b081b0b7cae2fd27038ffaa4c0b784521d2e1663`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Network/Queued%20Worker%20Chat.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Network/Queued%20Worker%20Chat.py)

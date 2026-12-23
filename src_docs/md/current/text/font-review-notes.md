@@ -29,6 +29,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `d5c2860596235d62c91674c94c528c69b62cec462b60f0b86d807c38e5af44aa`
+SHA256: `63101652ce514b9f5e5deaa89a137f2c848b01cf44da3f1f1248913531504571`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Text/Font%20Review%20Notes.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Text/Font%20Review%20Notes.py)

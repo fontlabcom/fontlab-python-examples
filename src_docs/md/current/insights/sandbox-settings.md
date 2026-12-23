@@ -16,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `1d5cbb8f57ba090d5d1e7684cd007562b8666fbb4917a4f07ee754e403f7ac45`
+SHA256: `6ba8107661bd565d00ccec70fcb14514351d8f0d6c7af4247d32382ccff7129f`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Insights/Sandbox%20Settings.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Insights/Sandbox%20Settings.py)

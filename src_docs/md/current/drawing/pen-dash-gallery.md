@@ -17,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `d329368033ca789deccb98dbb04adeaf4ce4d52ce71413c19ae19bd35ab083fe`
+SHA256: `28014285817f994f75923da3fa827df6dbfb1a955aea4dd809619f43ab02148b`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Drawing/Pen%20Dash%20Gallery.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Drawing/Pen%20Dash%20Gallery.py)

@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `7e72ea04ac5eaa03657327507a8d7c40582cd26a60e55506c7a97191dd0d080f`
+SHA256: `b7c960e23d0fb1a7a6f28025b5c259fc1918a2deb90cbb72546fbfcf19ab1ff3`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Tutorials/Address%20Collection%20Stage%205.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Tutorials/Address%20Collection%20Stage%205.py)

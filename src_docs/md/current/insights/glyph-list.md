@@ -16,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `f7679a60b77403623bef9a4c9d370b6ca8398792a6bb553c2856a3178357a04e`
+SHA256: `3f3a0fea4f9a68f17901e7f1599fa6a9f75a4163f2e1d8de072b682dd67230f5`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Insights/Glyph%20List.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Insights/Glyph%20List.py)

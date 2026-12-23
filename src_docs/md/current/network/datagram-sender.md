@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `5eddaf3341ad9ab75faef119aa388b7cb420ee891f485f1341f916c96bc50331`
+SHA256: `cb116e1b831d60eff2c4bd274311d3347729d92d14ebaf677f31610c5998d5bd`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Network/Datagram%20Sender.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Network/Datagram%20Sender.py)

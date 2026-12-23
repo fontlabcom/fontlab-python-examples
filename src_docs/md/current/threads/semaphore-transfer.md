@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `f72a7f640f53eee180b59dce05d8377589edf5b28c2df472fa04cba0d17a6ab4`
+SHA256: `b7891f61f07f76b2505631d5307ccff19612e1976a4c843c9da93c9a99571d72`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Threads/Semaphore%20Transfer.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Threads/Semaphore%20Transfer.py)

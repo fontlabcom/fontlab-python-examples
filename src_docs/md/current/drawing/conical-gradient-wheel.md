@@ -17,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `7e96381c3f2cc557fb8af7b09b4314aa56605dbc1e9f35bd00829c9ea8dd5b9e`
+SHA256: `e5fc3071f7e07e2b7fa93f79f8972f4315816f36fa7d8059db1b547945a2bb73`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Drawing/Conical%20Gradient%20Wheel.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Drawing/Conical%20Gradient%20Wheel.py)

@@ -25,6 +25,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `9d4cf81ae42c9f199020d92d18edc803817be9b8d080d310015491b7f01c7675`
+SHA256: `42d968baa181464f2c4fb5c62f567401efdd1368c3359111a9c57bcf248b43c9`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/GetGo%20Fonts/GetGo%20-%20Name%20a%20Disposable%20Derivative.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/GetGo%20Fonts/GetGo%20-%20Name%20a%20Disposable%20Derivative.py)

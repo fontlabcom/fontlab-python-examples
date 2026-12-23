@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `60c25ce8c6986ce58a619f6f4f229b3915d17eafd9f990e47397d896439708df`
+SHA256: `796039beccecd4576e7a82cd530bf8d762b000e0a16a8827d3de8581a6964ac5`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Desktop/Tray%20Notifications.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Desktop/Tray%20Notifications.py)

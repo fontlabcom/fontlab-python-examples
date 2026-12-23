@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `587b63dadd265aae02f501a215fc799ed5a8ab351c84b6b7cc286e0acf74c8e4`
+SHA256: `1d7d1423115d576e6ee6c9abc23c93bb525f6938b91040600825e7fa30ba7a17`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Threads/Condition%20Variable%20Transfer.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Threads/Condition%20Variable%20Transfer.py)

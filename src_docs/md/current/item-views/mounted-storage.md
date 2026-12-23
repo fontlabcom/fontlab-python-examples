@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `81c6e37515119401bd16abcb885097e21fe49cc56c0368637b42e18087aa4b31`
+SHA256: `48ced1f06604a5ab7d8643bb3d677092f8125325362b9a4bd5a1755974e39125`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Item%20Views/Mounted%20Storage.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Item%20Views/Mounted%20Storage.py)

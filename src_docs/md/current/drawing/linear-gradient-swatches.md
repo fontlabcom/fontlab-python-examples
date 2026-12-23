@@ -17,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `2463baff43c4bd0fd2149ebcb26e9acbbd88a277a8ed1d2a3f0fb8ff207e7ca1`
+SHA256: `dc9d2cb90582c61170687397b01efb25b405a2450baf0a060d3414d6725e1e13`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Drawing/Linear%20Gradient%20Swatches.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Drawing/Linear%20Gradient%20Swatches.py)

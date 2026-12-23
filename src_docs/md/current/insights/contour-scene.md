@@ -16,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `7e6a51df5704489ef49fb2d7ba3eef7a1a339ac4b3da7b03e1fc1b46aeab9d09`
+SHA256: `4db8b8d11466b72f81f161dc4f4323bf36eca98b8f4809f7f8bf55a1b9f20d9d`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Insights/Contour%20Scene.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Insights/Contour%20Scene.py)

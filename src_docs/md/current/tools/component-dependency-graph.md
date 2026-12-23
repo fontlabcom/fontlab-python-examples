@@ -9,24 +9,24 @@ categories: ["Tools"]
 Inspect complete current-master component dependencies in a moving local graph.
 
 Purpose:
-Retain the complete part2 elastic-node lesson as a FontLab dependency view.
+    Retain the complete part2 elastic-node lesson as a FontLab dependency view.
 Setup:
-FontLab 9, Python 3.11, Fly and App>=0.2.83.dev0. Install matching
-prerequisites yourself; this script installs nothing.
+    FontLab 9, Python 3.11, Fly and App>=0.2.83.dev0. Install matching
+    prerequisites yourself; this script installs nothing.
 Run:
-Refresh captures all current-font glyphs in font order, including unencoded
-and isolated glyphs. Repeated, cyclic and missing component references remain.
-Hover nodes for exact names; inspect directed glyph → base lines below.
-Select Original Nine-node Graph for the preserved fixed graph and controls.
-Drag nodes, use arrow keys for the centre node, Space and Return to shuffle.
-Plus/Minus and Equal and the wheel zoom with the original part2 policy.
-Stop Motion stops the simulation. Finish a drag before Refresh or Close.
+    Refresh captures all current-font glyphs in font order, including unencoded
+    and isolated glyphs. Repeated, cyclic and missing component references remain.
+    Hover nodes for exact names; inspect directed glyph → base lines below.
+    Select Original Nine-node Graph for the preserved fixed graph and controls.
+    Drag nodes, use arrow keys for the centre node, Space and Return to shuffle.
+    Plus/Minus and Equal and the wheel zoom with the original part2 policy.
+    Stop Motion stops the simulation. Finish a drag before Refresh or Close.
 Result:
-The clipped-force 30ms single-arrow scene is local and changes no font data.
-Captured references are a snapshot; Refresh after font/master changes.
+    The clipped-force 30ms single-arrow scene is local and changes no font data.
+    Captured references are a snapshot; Refresh after font/master changes.
 Compatibility:
-No original helper/body is executed.
-Historical source: rescued/part2/ports/graphicsview/pyqt-official/elasticnodes-fff97a435b73d548.py
+    No original helper/body is executed.
+    Historical source: rescued/part2/ports/graphicsview/pyqt-official/elasticnodes-fff97a435b73d548.py
 
 Run **Tools > Component Dependency Graph** from FontLab's Scripts menu.
 
@@ -36,4 +36,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `af2fbd1fb7fa0d3d6b034c50775bba00ffb9663392ecd49c0b70f3f9740aff06`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Tools/Component%20Dependency%20Graph.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Tools/Component%20Dependency%20Graph.py)

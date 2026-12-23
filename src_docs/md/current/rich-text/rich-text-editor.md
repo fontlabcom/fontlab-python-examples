@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `281928b10125d9f4e688f52a2b9867e75c0e4d72d21b79baa322f2eda5b4fe66`
+SHA256: `5c1874c5bde7313530c26880e14809f6663e68f5192eb1c188b1cc6f30bd7bac`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Rich%20Text/Rich%20Text%20Editor.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Rich%20Text/Rich%20Text%20Editor.py)

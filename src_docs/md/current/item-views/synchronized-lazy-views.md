@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `893313bc95b6a800753144a3eb969f912aacd9663ce8f1fcb92d857c8a7ae719`
+SHA256: `3e7e0184991b90d2b4ca231c6d36a0dc98f80baae769c7d89e727ca08db3f771`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Item%20Views/Synchronized%20Lazy%20Views.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Item%20Views/Synchronized%20Lazy%20Views.py)

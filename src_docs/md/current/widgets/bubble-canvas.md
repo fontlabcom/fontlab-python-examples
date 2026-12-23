@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `c96d77ca813e59adb0995bca082f6296d9e6e037bba2f7d413a5d9ecec8779ad`
+SHA256: `ee8a95c87579d202e6f391f11b5360f3e3ffabbcbb9153acd99394952f78f394`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Widgets/Bubble%20Canvas.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Widgets/Bubble%20Canvas.py)

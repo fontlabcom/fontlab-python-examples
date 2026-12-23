@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `30397ceb43e8f6c11efa24a351cc9806bd9166cd766fb17c7d6085ffd420cab4`
+SHA256: `8b88595f6992c30cceca9c45da4a1fe1a5893e82fd4a6b955ff3d27d0d7b97b2`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Widgets/Window%20Flag%20Gallery.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Widgets/Window%20Flag%20Gallery.py)

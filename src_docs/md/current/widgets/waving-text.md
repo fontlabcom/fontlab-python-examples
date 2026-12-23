@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `df26c4378a8db678c3e03b6d12ce438ba01cbbc5b6530bafd30f593e43842719`
+SHA256: `b0dab3642476dbfaf729a03d3e3da96eea534e4d40ac342206a0b19c5fc4766f`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Widgets/Waving%20Text.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Widgets/Waving%20Text.py)

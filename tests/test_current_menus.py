@@ -21,8 +21,14 @@ def test_catalogue_when_built_then_every_menu_has_exact_source_inclusion():
     pages = list((ROOT / "src_docs/md/current").glob("*/*.md"))
     pages = [p for p in pages if p.name != "index.md"]
     assert len(menus) == len(pages), "Every menu needs its own source page"
+    current = ROOT / "src_docs/md/current"
+    index = (current / "index.md").read_text()
+    categories = {source.parent.name for source in menus}
+    assert f"{len(menus)} scripts in {len(categories)} categories" in index
     for source in menus:
-        text = "\n".join(p.read_text() for p in pages if source.stem in p.read_text())
+        page = f"{module.slug(source.parent.name)}/{module.slug(source.stem)}.md"
+        assert f"[{source.stem}]({page})" in index
+        text = (current / page).read_text()
         assert hashlib.sha256(source.read_bytes()).hexdigest() in text
         assert "<!--codeinclude-->" not in text
 

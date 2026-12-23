@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `6abcdcb8f7ed7d1504b7f4b847a31a86371db4a0bfbfa70cf23466a93f5dfa44`
+SHA256: `854b770d26f73b50bbe895e835db313115c7ddfd867951b964e866d6032f1d1f`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Widgets/Counter%20Label.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Widgets/Counter%20Label.py)

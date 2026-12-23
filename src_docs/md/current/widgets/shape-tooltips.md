@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `759336567eccde8551521c2b65f230caef4878d356cbd67369690748ba1b27fc`
+SHA256: `b44722190ea456eedee1dc3d289c5e7d8baf1951fa379f079bca0c4ea3d72e5e`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Widgets/Shape%20Tooltips.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Widgets/Shape%20Tooltips.py)

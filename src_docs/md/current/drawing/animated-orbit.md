@@ -17,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `913fc5dd9d696004f83ad0644b4373aa48b2b3883c5bedc787e97e5614a6e303`
+SHA256: `8dc67bfd4bc083b4d494656fdc99d747543c7fb813e1dd1864e7237d5da979de`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Drawing/Animated%20Orbit.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Drawing/Animated%20Orbit.py)

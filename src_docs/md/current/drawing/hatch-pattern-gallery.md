@@ -17,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `00ef9bd30d7885f02de3ea9cacece84a510b2bbd55e0962f981eb7a82501234c`
+SHA256: `b2633e33835f44ea5f6f991e046b8793d5bdda61216b601dddf9f907c5fd5a0d`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Drawing/Hatch%20Pattern%20Gallery.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Drawing/Hatch%20Pattern%20Gallery.py)

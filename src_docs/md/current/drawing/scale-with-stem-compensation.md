@@ -59,6 +59,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `feaff99b0907b1639d7260982135429ec4ba27677be5def6132a179a8492f1fd`
+SHA256: `2ccaeb58a8120247f68e44b1901c0ce3bc40382ba3318645f3647956271d2838`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Drawing/Scale%20With%20Stem%20Compensation.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Drawing/Scale%20With%20Stem%20Compensation.py)

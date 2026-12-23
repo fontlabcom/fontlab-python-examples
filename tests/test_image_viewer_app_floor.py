@@ -10,8 +10,7 @@ viewer's shortcuts need in FontLab (first shipped in v1.2.4). The maintained App
 history was squashed at v1.2.28 (2026-11-16). The tag check reads releases
 reachable from the App checkout's HEAD, where v1.2.28 is the earliest release.
 
-The scripts retain their historical setup text. ``DECIDED_FLOOR`` records the
-reviewed release requirement separately until that setup text is updated.
+Both Setup lines must state the reviewed release requirement.
 """
 
 import ast
@@ -75,7 +74,7 @@ def _provides_viewer_api(tag: str) -> bool:
 
 def test_viewers_when_setup_read_then_each_states_exactly_one_app_floor() -> None:
     for relative in VIEWERS:
-        assert len(_floors(relative)) == 1, f"{relative} must state one App floor"
+        assert _floors(relative) == [DECIDED_FLOOR], relative
 
 
 def test_viewers_when_compared_then_they_state_the_same_app_floor() -> None:

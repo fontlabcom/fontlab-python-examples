@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `50a626b8d84b6d190e196d89dad929ed394a39f289a0247ea49b0530b55e409f`
+SHA256: `970109c7bf1de1909b2bff718d6e3f8ff2e96cb6569fbab679a8a3b435697760`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Drag%20And%20Drop/Tile%20Puzzle.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Drag%20And%20Drop/Tile%20Puzzle.py)

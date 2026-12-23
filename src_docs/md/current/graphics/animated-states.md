@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `80b864579ecc05f9de48abc7597e5b727397b39f82932216d62559a378ec6e65`
+SHA256: `1955b2f092dce069b533790303aa113e0f12f54d7017410ba12c1560f1beb884`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Graphics/Animated%20States.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Graphics/Animated%20States.py)

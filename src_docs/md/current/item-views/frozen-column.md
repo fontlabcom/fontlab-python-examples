@@ -14,6 +14,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `f746428258789d72adbc1421122b5068d238bf1306e1668d8baf8601b9e4f719`
+SHA256: `16b784468f56dbd055951b8ed45528ce55b4d98f0daf0393e03334e69d3572d2`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Item%20Views/Frozen%20Column.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Item%20Views/Frozen%20Column.py)

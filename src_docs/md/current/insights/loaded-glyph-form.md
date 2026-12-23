@@ -16,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `6abdc421e32207d95f53042cf733102dffa2a23c41c0563168390c1901c73580`
+SHA256: `5c68d1e19fe552fbd181d2d03c06130062d40acb3380d6fa5d6d575d69634bf2`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Insights/Loaded%20Glyph%20Form.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Insights/Loaded%20Glyph%20Form.py)

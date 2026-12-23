@@ -17,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `aa32e0cdd427a4155c4000547038665a1de20d7fc73309344af180996ff68ac3`
+SHA256: `45d8e61514f115bc7fda39d7bea72304e9581409be4ad2b1d3f17d29892dacb3`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Drawing/Mouse%20Stroke%20Canvas.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Drawing/Mouse%20Stroke%20Canvas.py)

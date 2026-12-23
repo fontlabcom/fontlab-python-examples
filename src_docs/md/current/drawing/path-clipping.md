@@ -17,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `6abc2b396a902ef5be7514cf6ddcc2c06fac199dc027bd97ecffd2aa73071391`
+SHA256: `0e7cfca0f5e10bc809055ac4e694a2b0dc79e6debf6156574623db7e86f70e4a`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Drawing/Path%20Clipping.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Drawing/Path%20Clipping.py)

@@ -17,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `ea991e2710c0ece22bf7bb9eff374ff17c8cd2d3670a941b2647b0e0b73a5bc2`
+SHA256: `97e4f249501b118b1bece3856f684012aa159556021876edf3c36e6beb244303`
 
-[Python source at `e5f81a257324`](https://github.com/fontlabcom/fontlab-python-examples/blob/e5f81a25732459796f625ac6916b251e2f44a225/Scripts/Drawing/Antialiasing%20Comparison.py)
+[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Drawing/Antialiasing%20Comparison.py)
