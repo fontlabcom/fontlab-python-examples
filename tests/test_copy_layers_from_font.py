@@ -130,6 +130,11 @@ def menu(monkeypatch):
     monkeypatch.setattr(history, "scan_auto_facts", lambda pkg: history.auto_facts([]))
     show = Mock()
     monkeypatch.setattr(scripting, "show_script_dialog", show)
+    # The layout needs real Qt; the App tests check it.
+    hosting = NS(show_hosted=lambda kind, key, layout: show(kind, key))
+    monkeypatch.setitem(sys.modules, "fontlabapp.fontui.hosting", hosting)
+    layouts = NS(copy_layers=None)
+    monkeypatch.setitem(sys.modules, "fontlabapp.fontui._window_layouts", layouts)
     runpy.run_path(str(SCRIPT), run_name="__main__")
     dialog, key = show.call_args.args
     assert key == "copy_layers_from_font"

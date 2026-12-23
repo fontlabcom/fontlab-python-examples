@@ -116,6 +116,7 @@ def test_interpolation_preview_propagates_failures(monkeypatch, failure):
         ("Proof/Character Map", "glyphs.character_map.model", "show"),
         ("Reports/Categories to XML Lib Key", "features.categories.model", "show"),
         ("Reports/Dump to Svg Path Commands", "contours.svg_path.model", "show"),
+        ("Reports/Sidebearing Direction Marker", "metrics.canvas_rsb.model", "show"),
         ("Utilities/Text Holder", "proof.text_holder.model", "show"),
         ("Tools/Find Font Source Files", "qt.find_files.model", "show"),
         ("Tools/Font Reference Image Viewer", "qt.images.viewer.model", "show"),
@@ -168,10 +169,9 @@ class Dialog:
     [
         ("Components/Count Badges", "components_count_badges"),
         ("Masters/Master Switcher", "masters_switcher_palette"),
-        ("Reports/Sidebearing Direction Marker", "canvas_right_sidebearing_line"),
     ],
 )
-def test_panel_builds_under_its_own_registry_key(monkeypatch, path, key, capsys):
+def test_panel_builds_under_its_own_registry_key(monkeypatch, path, key):
     ap = ModuleType("fly.ap")
     ap.fontlab = Mock()
     ap.fontlab.flWorkspace.instance().currentPackage = None
@@ -181,7 +181,6 @@ def test_panel_builds_under_its_own_registry_key(monkeypatch, path, key, capsys)
     scripting = Mock()
     scripting.components_dialog_type.return_value = Dialog
     scripting.master_switcher_dialog_type.return_value = Dialog
-    scripting.canvas_rsb_dialog_type.return_value = Dialog
     scripting.components_snapshot_refresh.side_effect = lambda method: method
     scripting.masters_snapshot_refresh.side_effect = lambda method: method
     scripting.show_script_dialog.side_effect = lambda panel, key: panel(None)
@@ -197,29 +196,17 @@ def test_panel_builds_under_its_own_registry_key(monkeypatch, path, key, capsys)
         SimpleNamespace(show_task=hosted),
     )
     menu = runpy.run_path(str(SCRIPTS / f"{path}.py"))
-    scripting.canvas_rsb_dialog_type.assert_not_called()
     scripting.show_script_dialog.assert_not_called()
     panel = menu["main"]()
-    if path == "Reports/Sidebearing Direction Marker":
-        scripting.show_script_dialog.assert_called_once_with(type(panel), key)
-    else:
-        hosted.assert_called_once_with(
-            type(panel), key, menu["TITLE"], refresh="refresh", preview=None
-        )
+    hosted.assert_called_once_with(
+        type(panel), key, menu["TITLE"], refresh="refresh", preview=None
+    )
     if path == "Components/Count Badges":
         panel.status.setText.assert_called_once_with("0 of 0 glyphs use components")
     elif path == "Masters/Master Switcher":
         panel.build()
         panel.populate_buttons([("Regular", ""), ("Bold", "700")])
         assert list(panel.buttons) == ["Regular", "Bold"]
-    elif path == "Reports/Sidebearing Direction Marker":
-        assert "foreground" in menu["__doc__"].lower() and "Close" in menu["__doc__"]
-        assert menu["TITLE"] == "Sidebearing Direction Marker" and menu["KEY"] == key
-        assert type(panel) is Dialog
-        scripting.canvas_rsb_dialog_type.assert_called_once_with()
-        runpy.run_path(str(SCRIPTS / f"{path}.py"), run_name="__main__")
-        assert scripting.canvas_rsb_dialog_type.call_count == 2
-        assert scripting.show_script_dialog.call_args_list == [call(Dialog, key)] * 2
 
 
 FRESH = """

@@ -3,7 +3,7 @@
 # FLM: Reports · Sidebearing Direction Marker
 """Mark each laid-out glyph's advance edge in the active FontLab Glyph window.
 
-Setup: FontLab 9, Python 3.11, Fly and App>=1.2.28.
+Setup: FontLab 9, Python 3.11, Fly and App>=1.2.45.
 
 What it does:
     Open a Glyph window, then run this script. Choose LTR or RTL explicitly.
@@ -36,14 +36,14 @@ Benefit:
 
 from typing import Any
 
-from fly.ap.core.scripting import canvas_rsb_dialog_type, show_script_dialog
+from fly.ap.metrics.canvas_rsb.model import show
 
-TITLE, KEY = "Sidebearing Direction Marker", "canvas_right_sidebearing_line"
+TITLE = "Sidebearing Direction Marker"
 
 
 def main() -> Any:
     """Replace only this reporter's owned panel; preserve other open tools."""
-    return show_script_dialog(canvas_rsb_dialog_type(), KEY)
+    return show()
 
 
 if __name__ == "__main__":

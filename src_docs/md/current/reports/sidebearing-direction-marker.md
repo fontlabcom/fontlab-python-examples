@@ -8,7 +8,7 @@ categories: ["Reports"]
 
 Mark each laid-out glyph's advance edge in the active FontLab Glyph window.
 
-Setup: FontLab 9, Python 3.11, Fly and App>=1.2.28.
+Setup: FontLab 9, Python 3.11, Fly and App>=1.2.45.
 
 What it does:
     Open a Glyph window, then run this script. Choose LTR or RTL explicitly.
@@ -44,6 +44,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `9017022e20f7ec0c57708743522d43dc4633e28a4651632e6a9e68de7ca10793`
+SHA256: `c6211fa30971d0e36baac5c35915b533c34cb4be57cc2c0ebe8d0f703130efc5`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Reports/Sidebearing%20Direction%20Marker.py)
+Local source: `Scripts/Reports/Sidebearing Direction Marker.py`. These bytes are uncommitted; no immutable source link is available.
