@@ -18,7 +18,8 @@ files were restored. The release documentation review verified the current
 package versions, but its recorded lock digest differs from the current lock.
 
 Rerun the full suites and strict docs build on the reviewed release set.
-Installed and native checks, Windows, light theme, CI and publication are open.
+Installed and native checks, Windows, light theme, main CI, the 1.2.14 GitHub
+release and the published site still need verification.
 
 ## 2026-12-23 — Issue 280 T14b
 

@@ -4,14 +4,16 @@ this_file: DEPENDENCIES.md
 
 ## Conditional installer requirements
 
+`install.vfpy` requires Instamix 1.0.21 or later.
+
 Only conditional installer requirements use `packaging==26.3` in an external uv-managed Python environment. FontLab itself imports only the standard library; no permanent project dependency was added. An unavailable helper fails before sibling execution.
 
 # Dependencies
 
 The 2026-11-01 priority-message candidate requires App
 `qt_dialogs.run_standard_message_box`. App .152 does not contain this helper.
-The matching private candidate is `0.2.26.dev153+g44a0d90da`; no package-index
-release or native installation acceptance is claimed. No additional runtime dependency is added.
+The matching development build is `0.2.26.dev153+g44a0d90da`. Package-index
+release and native installation were unverified for that build. No additional runtime dependency is added.
 
 ## FontLab menus
 

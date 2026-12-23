@@ -14,12 +14,14 @@ standalone teaching examples. `lessons/` is the separately packaged
 `fontlab-python-lessons` runtime. The root Python project builds this
 repository's documentation site, not the runtime package.
 
+Read the [published documentation](https://code.fontlab.com/fontlab-python-examples/).
+
 ## Install
 
 Open `install.vfpy` in FontLab 9 by double-clicking or dropping it onto FontLab.
 The stub uses [fontlab-python-instamix](https://github.com/fontlabcom/fontlab-python-instamix)
-to install the packages and menu scripts. It installs or updates Instamix
-when the required installer APIs are missing.
+to install the packages and menu scripts. It installs or updates Instamix to
+version 1.0.21 or later when needed.
 Restart FontLab after installation.
 
 If you also use [Scriptmix](https://github.com/fontlabcom/fontlab-python-scriptmix),

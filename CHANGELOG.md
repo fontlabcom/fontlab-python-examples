@@ -4,6 +4,8 @@ this_file: CHANGELOG.md
 
 ## 1.2.14 — 2026-12-23
 
+- The installer now updates Instamix to 1.0.21 or later, which never deletes the user's own links or folders.
+
 ### 2026-12-23 — Issue 280 T56 — Event Log and catalogue links
 
 - **Reports > Event Log** opens in a new FontLab session. It used the App

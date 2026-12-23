@@ -189,8 +189,8 @@ keep their own recorded terms. [The per-file ledger](catalog/licenses.json) cove
 112 non-official source records, 15 resources and 19 original insight files.
 The 14 non-official resources that had no individual grant are replaced by
 self-authored Apache-2.0 files (`tools/replacement_assets.py`); see the ledger, [numbered notices](ports/pyqt-examples-LICENSE.md) and
-[QtExamples notices](ports/eyllanesc-LICENSE.md). Official notices and old licence
-claims reside with the private archive, not the replacement implementations.
+[QtExamples notices](ports/eyllanesc-LICENSE.md). The archive retains the
+official notices and old licence claims for the original demos.
 
 The remaining work is wiring `docs-export/` into fontlab-python-docs, which the docs
 lane does: [PLAN](PLAN.md), [TODO](TODO.md).
