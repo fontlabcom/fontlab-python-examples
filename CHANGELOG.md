@@ -2,6 +2,13 @@
 this_file: CHANGELOG.md
 ---
 
+## Unreleased
+
+- The example windows, the lessons and the labs use the new window of FontLab App. New lesson modules: `script_window` (one window for each script) and `draft_window` (text drafts that ask before they are lost).
+- Node Slope And Handles asks for a preview before it applies.
+- Em Star draws in the current layer again.
+- Copy Layers From Font lists fonts by file name and previews the glyph that will change.
+
 ## 1.2.14 — 2026-12-23
 
 - The installer now updates Instamix to 1.0.21 or later, which never deletes the user's own links or folders.
