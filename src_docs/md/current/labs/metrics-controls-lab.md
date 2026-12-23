@@ -22,4 +22,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `cbd427ec6903bb3c40fba1eb16c3a4f1799109620c7768757de3835ab1e7e5fe`
 
-[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Labs/Metrics%20Controls%20Lab.py)
+[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Labs/Metrics%20Controls%20Lab.py)

@@ -33,4 +33,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `510eb69cd9d43fd9a8e34c26bada4a9d4195bd39b58f0caa451b50058d7da477`
 
-[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Tools/Font%20Name%20Encoding%20Audit.py)
+[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Tools/Font%20Name%20Encoding%20Audit.py)

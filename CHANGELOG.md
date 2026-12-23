@@ -2,6 +2,18 @@
 this_file: CHANGELOG.md
 ---
 
+## 2026-12-23 — Issue 280 T56 — Event Log and catalogue links
+
+- **Reports > Event Log** opens in a new FontLab session. It used the App
+  dialog helpers without importing them, so it failed unless another script had
+  loaded them. A test starts it in a fresh Python process.
+- The home page of the documentation takes the number of menu scripts from the
+  build. It said 100; there are 216.
+- 313 links in the retained catalogue pointed to the deleted `ports/` folder.
+  They now point to commit `15243e6`, the last one with these files. Four other
+  links named files that were never written; they are plain text now.
+- The README says to update Scriptmix first and Examples second.
+
 ## 2026-12-23 — Issue 280 T52 — Pinned GetGo files restored
 
 - v1.2.13 reformatted 26 GetGo menu scripts and the packaged GetGo

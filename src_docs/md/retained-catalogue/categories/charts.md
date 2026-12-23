@@ -22,7 +22,7 @@ launcher. The documentation build does not rerun these examples.
 ### QtExamples charts/barmodelmapper/main
 
 - Source: [eyllanesc/QtExamples / official/charts/barmodelmapper/main.py](https://github.com/eyllanesc/QtExamples/blob/a01fd7d10d45801b10876f94c07aaefb11bc2e12/official/charts/barmodelmapper/main.py)
-- Port: [`ports/charts/eyllanesc/main-c862c1b57a0a0412.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/charts/eyllanesc/main-c862c1b57a0a0412.py)
+- Port: [`ports/charts/eyllanesc/main-c862c1b57a0a0412.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/charts/eyllanesc/main-c862c1b57a0a0412.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: GPL-3.0-only
@@ -31,7 +31,7 @@ launcher. The documentation build does not rerun these examples.
 ### QtExamples charts/callout/main
 
 - Source: [eyllanesc/QtExamples / official/charts/callout/main.py](https://github.com/eyllanesc/QtExamples/blob/a01fd7d10d45801b10876f94c07aaefb11bc2e12/official/charts/callout/main.py)
-- Port: [`ports/charts/eyllanesc/main-6bd9cbb60a6ac008.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/charts/eyllanesc/main-6bd9cbb60a6ac008.py)
+- Port: [`ports/charts/eyllanesc/main-6bd9cbb60a6ac008.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/charts/eyllanesc/main-6bd9cbb60a6ac008.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: GPL-3.0-only

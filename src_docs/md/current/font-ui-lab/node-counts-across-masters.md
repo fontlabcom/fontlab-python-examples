@@ -31,4 +31,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `5a738ff20b472cd4c072c0d0ab4f85863502afc2b65328222b6330ec499152f9`
 
-Local source: `Scripts/Font UI Lab/Node Counts Across Masters.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Font%20UI%20Lab/Node%20Counts%20Across%20Masters.py)

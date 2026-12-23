@@ -25,6 +25,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `a7c0b688ee60f56e67e39aa1daa656e4a4e8009b70d5bd23ee91916a1e90bd58`
+SHA256: `952f3f4ae658259702e06928d0dfe19c184d2828986679ecf3e6cbb59f73eba2`
 
-[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/GetGo%20Fonts/GetGo%20-%20Kerning%20and%20Classes%20Report.py)
+[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/GetGo%20Fonts/GetGo%20-%20Kerning%20and%20Classes%20Report.py)

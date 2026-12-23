@@ -44,4 +44,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `15bbf0ccb0b9af5c5e980f1e9fd6cbd08ca9ffbb33c54ea28847d5d30dd3fff1`
 
-[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Contours/Node%20Slope%20And%20Handles.py)
+[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Contours/Node%20Slope%20And%20Handles.py)

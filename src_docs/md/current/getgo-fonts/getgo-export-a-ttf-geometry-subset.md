@@ -25,6 +25,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `4d9c76795fb9757394106060eec4ac9ed65a441eef91e67513e0cea05677b129`
+SHA256: `c29ad6050c068858297109992daa71256c280995c67b06cad55f932993a7d076`
 
-[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/GetGo%20Fonts/GetGo%20-%20Export%20a%20TTF%20Geometry%20Subset.py)
+[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/GetGo%20Fonts/GetGo%20-%20Export%20a%20TTF%20Geometry%20Subset.py)

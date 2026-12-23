@@ -96,3 +96,12 @@ def catalogue(root: Path, *, revision: str | None = None) -> None:
         index.append("")
     index.insert(2, f"{menu_count} scripts in {category_count} categories.\n")
     (output / "index.md").write_text("\n".join(index).rstrip() + "\n")
+    home = root / "src_docs/md/index.md"
+    if home.is_file():  # the count in the home page links follows the real menus
+        home.write_text(
+            re.sub(
+                r"\[\d+( current [^\]]+\]\(current/index\.md\))",
+                rf"[{menu_count}\1",
+                home.read_text(),
+            )
+        )

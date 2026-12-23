@@ -38,4 +38,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `755012c9837ef1ecc69b669933a378386664a3d8523321b0f98c6496eb80bc93`
 
-Local source: `Scripts/Font UI Lab/Master Width Comparison.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Font%20UI%20Lab/Master%20Width%20Comparison.py)

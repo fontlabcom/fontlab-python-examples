@@ -76,7 +76,7 @@ launcher. The documentation build does not rerun these examples.
 ### Official 2dpainting
 
 - Source: [pyqt/examples / src/pyqt-official/opengl/2dpainting.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/opengl/2dpainting.py)
-- Port: [`ports/opengl/pyqt-official/2dpainting-c82d1af7d1a7b0cf.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/opengl/pyqt-official/2dpainting-c82d1af7d1a7b0cf.py)
+- Port: [`ports/opengl/pyqt-official/2dpainting-c82d1af7d1a7b0cf.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/opengl/pyqt-official/2dpainting-c82d1af7d1a7b0cf.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run06.jsonl`)
 - Licence: Apache-2.0
@@ -91,7 +91,7 @@ examples.close("c82d1af7d1a7b0cf")
 ### Official analogclock
 
 - Source: [pyqt/examples / src/pyqt-official/widgets/analogclock.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/widgets/analogclock.py)
-- Port: [`ports/widgets/pyqt-official/analogclock-d6dc56a5318ffe71.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/widgets/pyqt-official/analogclock-d6dc56a5318ffe71.py)
+- Port: [`ports/widgets/pyqt-official/analogclock-d6dc56a5318ffe71.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/widgets/pyqt-official/analogclock-d6dc56a5318ffe71.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run02.jsonl`)
 - Licence: Apache-2.0
@@ -106,7 +106,7 @@ examples.close("d6dc56a5318ffe71")
 ### Official anchorlayout
 
 - Source: [pyqt/examples / src/pyqt-official/graphicsview/anchorlayout.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/graphicsview/anchorlayout.py)
-- Port: [`ports/graphicsview/pyqt-official/anchorlayout-a96a7978c0b9f6ee.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/graphicsview/pyqt-official/anchorlayout-a96a7978c0b9f6ee.py)
+- Port: [`ports/graphicsview/pyqt-official/anchorlayout-a96a7978c0b9f6ee.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/graphicsview/pyqt-official/anchorlayout-a96a7978c0b9f6ee.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run03.jsonl`)
 - Licence: Apache-2.0
@@ -121,7 +121,7 @@ examples.close("a96a7978c0b9f6ee")
 ### Official animatedtiles
 
 - Source: [pyqt/examples / src/pyqt-official/animation/animatedtiles/animatedtiles.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/animation/animatedtiles/animatedtiles.py)
-- Port: [`ports/animation/pyqt-official/animatedtiles-1cf57c0f2ac8880a.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/animation/pyqt-official/animatedtiles-1cf57c0f2ac8880a.py)
+- Port: [`ports/animation/pyqt-official/animatedtiles-1cf57c0f2ac8880a.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/animation/pyqt-official/animatedtiles-1cf57c0f2ac8880a.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run02.jsonl`)
 - Licence: Apache-2.0
@@ -136,7 +136,7 @@ examples.close("1cf57c0f2ac8880a")
 ### Official appchooser
 
 - Source: [pyqt/examples / src/pyqt-official/animation/appchooser/appchooser.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/animation/appchooser/appchooser.py)
-- Port: [`ports/animation/pyqt-official/appchooser-de30d23621025fe6.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/animation/pyqt-official/appchooser-de30d23621025fe6.py)
+- Port: [`ports/animation/pyqt-official/appchooser-de30d23621025fe6.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/animation/pyqt-official/appchooser-de30d23621025fe6.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run02.jsonl`)
 - Licence: Apache-2.0
@@ -151,7 +151,7 @@ examples.close("de30d23621025fe6")
 ### Official basicdrawing
 
 - Source: [pyqt/examples / src/pyqt-official/painting/basicdrawing/basicdrawing.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/painting/basicdrawing/basicdrawing.py)
-- Port: [`ports/painting/pyqt-official/basicdrawing-907f39d8bf387501.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/painting/pyqt-official/basicdrawing-907f39d8bf387501.py)
+- Port: [`ports/painting/pyqt-official/basicdrawing-907f39d8bf387501.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/painting/pyqt-official/basicdrawing-907f39d8bf387501.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run01.jsonl`)
 - Licence: Apache-2.0
@@ -166,7 +166,7 @@ examples.close("907f39d8bf387501")
 ### Official bubbleswidget
 
 - Source: [pyqt/examples / src/pyqt-official/designer/plugins/widgets/bubbleswidget.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/designer/plugins/widgets/bubbleswidget.py)
-- Port: [`ports/designer/pyqt-official/bubbleswidget-9941e3c752b3a3b7.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/designer/pyqt-official/bubbleswidget-9941e3c752b3a3b7.py)
+- Port: [`ports/designer/pyqt-official/bubbleswidget-9941e3c752b3a3b7.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/designer/pyqt-official/bubbleswidget-9941e3c752b3a3b7.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run06.jsonl`)
 - Licence: Apache-2.0
@@ -181,7 +181,7 @@ examples.close("9941e3c752b3a3b7")
 ### Official chart
 
 - Source: [pyqt/examples / src/pyqt-official/itemviews/chart/chart.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/itemviews/chart/chart.py)
-- Port: [`ports/itemviews/pyqt-official/chart-306c12d5cc1db46c.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/itemviews/pyqt-official/chart-306c12d5cc1db46c.py)
+- Port: [`ports/itemviews/pyqt-official/chart-306c12d5cc1db46c.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/itemviews/pyqt-official/chart-306c12d5cc1db46c.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run01.jsonl`)
 - Licence: Apache-2.0
@@ -196,7 +196,7 @@ examples.close("306c12d5cc1db46c")
 ### Official collidingmice
 
 - Source: [pyqt/examples / src/pyqt-official/graphicsview/collidingmice/collidingmice.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/graphicsview/collidingmice/collidingmice.py)
-- Port: [`ports/graphicsview/pyqt-official/collidingmice-fcfaf9667206bbd6.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/graphicsview/pyqt-official/collidingmice-fcfaf9667206bbd6.py)
+- Port: [`ports/graphicsview/pyqt-official/collidingmice-fcfaf9667206bbd6.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/graphicsview/pyqt-official/collidingmice-fcfaf9667206bbd6.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run02.jsonl`)
 - Licence: Apache-2.0
@@ -211,7 +211,7 @@ examples.close("fcfaf9667206bbd6")
 ### Official concentriccircles
 
 - Source: [pyqt/examples / src/pyqt-official/painting/concentriccircles.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/painting/concentriccircles.py)
-- Port: [`ports/painting/pyqt-official/concentriccircles-912e5c751b20ce97.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/painting/pyqt-official/concentriccircles-912e5c751b20ce97.py)
+- Port: [`ports/painting/pyqt-official/concentriccircles-912e5c751b20ce97.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/painting/pyqt-official/concentriccircles-912e5c751b20ce97.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run02.jsonl`)
 - Licence: Apache-2.0
@@ -226,7 +226,7 @@ examples.close("912e5c751b20ce97")
 ### Official counterlabel
 
 - Source: [pyqt/examples / src/pyqt-official/designer/plugins/widgets/counterlabel.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/designer/plugins/widgets/counterlabel.py)
-- Port: [`ports/designer/pyqt-official/counterlabel-1321540b04f33117.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/designer/pyqt-official/counterlabel-1321540b04f33117.py)
+- Port: [`ports/designer/pyqt-official/counterlabel-1321540b04f33117.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/designer/pyqt-official/counterlabel-1321540b04f33117.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run06.jsonl`)
 - Licence: Apache-2.0
@@ -241,7 +241,7 @@ examples.close("1321540b04f33117")
 ### Official delayedencoding
 
 - Source: [pyqt/examples / src/pyqt-official/draganddrop/delayedencoding/delayedencoding.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/draganddrop/delayedencoding/delayedencoding.py)
-- Port: [`ports/draganddrop/pyqt-official/delayedencoding-43c6c2f6f5f036d3.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/draganddrop/pyqt-official/delayedencoding-43c6c2f6f5f036d3.py)
+- Port: [`ports/draganddrop/pyqt-official/delayedencoding-43c6c2f6f5f036d3.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/draganddrop/pyqt-official/delayedencoding-43c6c2f6f5f036d3.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run03.jsonl`)
 - Licence: Apache-2.0
@@ -256,7 +256,7 @@ examples.close("43c6c2f6f5f036d3")
 ### Official designer analogclock
 
 - Source: [pyqt/examples / src/pyqt-official/designer/plugins/widgets/analogclock.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/designer/plugins/widgets/analogclock.py)
-- Port: [`ports/designer/pyqt-official/analogclock-4d24cd77c74a8801.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/designer/pyqt-official/analogclock-4d24cd77c74a8801.py)
+- Port: [`ports/designer/pyqt-official/analogclock-4d24cd77c74a8801.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/designer/pyqt-official/analogclock-4d24cd77c74a8801.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run06.jsonl`)
 - Licence: Apache-2.0
@@ -271,7 +271,7 @@ examples.close("4d24cd77c74a8801")
 ### Official diagramscene
 
 - Source: [pyqt/examples / src/pyqt-official/graphicsview/diagramscene/diagramscene.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/graphicsview/diagramscene/diagramscene.py)
-- Port: [`ports/graphicsview/pyqt-official/diagramscene-1ca857d797199ecf.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/graphicsview/pyqt-official/diagramscene-1ca857d797199ecf.py)
+- Port: [`ports/graphicsview/pyqt-official/diagramscene-1ca857d797199ecf.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/graphicsview/pyqt-official/diagramscene-1ca857d797199ecf.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run02.jsonl`)
 - Licence: Apache-2.0
@@ -286,7 +286,7 @@ examples.close("1ca857d797199ecf")
 ### Official draganddrop puzzle
 
 - Source: [pyqt/examples / src/pyqt-official/draganddrop/puzzle/puzzle.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/draganddrop/puzzle/puzzle.py)
-- Port: [`ports/draganddrop/pyqt-official/puzzle-c5b4e385cc921da4.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/draganddrop/pyqt-official/puzzle-c5b4e385cc921da4.py)
+- Port: [`ports/draganddrop/pyqt-official/puzzle-c5b4e385cc921da4.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/draganddrop/pyqt-official/puzzle-c5b4e385cc921da4.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run01.jsonl`)
 - Licence: Apache-2.0
@@ -301,7 +301,7 @@ examples.close("c5b4e385cc921da4")
 ### Official dragdroprobot
 
 - Source: [pyqt/examples / src/pyqt-official/graphicsview/dragdroprobot/dragdroprobot.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/graphicsview/dragdroprobot/dragdroprobot.py)
-- Port: [`ports/graphicsview/pyqt-official/dragdroprobot-2cd6ffc2b2ed65bb.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/graphicsview/pyqt-official/dragdroprobot-2cd6ffc2b2ed65bb.py)
+- Port: [`ports/graphicsview/pyqt-official/dragdroprobot-2cd6ffc2b2ed65bb.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/graphicsview/pyqt-official/dragdroprobot-2cd6ffc2b2ed65bb.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run02.jsonl`)
 - Licence: Apache-2.0
@@ -316,7 +316,7 @@ examples.close("2cd6ffc2b2ed65bb")
 ### Official draggableicons
 
 - Source: [pyqt/examples / src/pyqt-official/draganddrop/draggableicons/draggableicons.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/draganddrop/draggableicons/draggableicons.py)
-- Port: [`ports/draganddrop/pyqt-official/draggableicons-5781fa4ba55c884f.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/draganddrop/pyqt-official/draggableicons-5781fa4ba55c884f.py)
+- Port: [`ports/draganddrop/pyqt-official/draggableicons-5781fa4ba55c884f.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/draganddrop/pyqt-official/draggableicons-5781fa4ba55c884f.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run01.jsonl`)
 - Licence: Apache-2.0
@@ -331,7 +331,7 @@ examples.close("5781fa4ba55c884f")
 ### Official easing
 
 - Source: [pyqt/examples / src/pyqt-official/animation/easing/easing.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/animation/easing/easing.py)
-- Port: [`ports/animation/pyqt-official/easing-bd6c8feb783ba845.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/animation/pyqt-official/easing-bd6c8feb783ba845.py)
+- Port: [`ports/animation/pyqt-official/easing-bd6c8feb783ba845.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/animation/pyqt-official/easing-bd6c8feb783ba845.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run02.jsonl`)
 - Licence: Apache-2.0
@@ -346,7 +346,7 @@ examples.close("bd6c8feb783ba845")
 ### Official elasticnodes
 
 - Source: [pyqt/examples / src/pyqt-official/graphicsview/elasticnodes.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/graphicsview/elasticnodes.py)
-- Port: [`ports/graphicsview/pyqt-official/elasticnodes-fff97a435b73d548.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/graphicsview/pyqt-official/elasticnodes-fff97a435b73d548.py)
+- Port: [`ports/graphicsview/pyqt-official/elasticnodes-fff97a435b73d548.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/graphicsview/pyqt-official/elasticnodes-fff97a435b73d548.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run03.jsonl`)
 - Licence: Apache-2.0
@@ -361,7 +361,7 @@ examples.close("fff97a435b73d548")
 ### Official embeddeddialogs
 
 - Source: [pyqt/examples / src/pyqt-official/graphicsview/embeddeddialogs/embeddeddialogs.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/graphicsview/embeddeddialogs/embeddeddialogs.py)
-- Port: [`ports/graphicsview/pyqt-official/embeddeddialogs-0578c17977b471f1.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/graphicsview/pyqt-official/embeddeddialogs-0578c17977b471f1.py)
+- Port: [`ports/graphicsview/pyqt-official/embeddeddialogs-0578c17977b471f1.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/graphicsview/pyqt-official/embeddeddialogs-0578c17977b471f1.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run02.jsonl`)
 - Licence: Apache-2.0
@@ -376,7 +376,7 @@ examples.close("0578c17977b471f1")
 ### Official framecapture
 
 - Source: [pyqt/examples / src/pyqt-official/webkit/framecapture.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/webkit/framecapture.py)
-- Port: [`ports/webkit/pyqt-official/framecapture-ca47b83fbf3f31b9.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/webkit/pyqt-official/framecapture-ca47b83fbf3f31b9.py)
+- Port: [`ports/webkit/pyqt-official/framecapture-ca47b83fbf3f31b9.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/webkit/pyqt-official/framecapture-ca47b83fbf3f31b9.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: Apache-2.0
@@ -385,7 +385,7 @@ examples.close("0578c17977b471f1")
 ### Official fridgemagnets
 
 - Source: [pyqt/examples / src/pyqt-official/draganddrop/fridgemagnets/fridgemagnets.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/draganddrop/fridgemagnets/fridgemagnets.py)
-- Port: [`ports/draganddrop/pyqt-official/fridgemagnets-da76600eaea7a121.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/draganddrop/pyqt-official/fridgemagnets-da76600eaea7a121.py)
+- Port: [`ports/draganddrop/pyqt-official/fridgemagnets-da76600eaea7a121.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/draganddrop/pyqt-official/fridgemagnets-da76600eaea7a121.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run01.jsonl`)
 - Licence: Apache-2.0
@@ -400,7 +400,7 @@ examples.close("da76600eaea7a121")
 ### Official grabber
 
 - Source: [pyqt/examples / src/pyqt-official/opengl/grabber.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/opengl/grabber.py)
-- Port: [`ports/opengl/pyqt-official/grabber-303ea3ee09c4677d.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/opengl/pyqt-official/grabber-303ea3ee09c4677d.py)
+- Port: [`ports/opengl/pyqt-official/grabber-303ea3ee09c4677d.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/opengl/pyqt-official/grabber-303ea3ee09c4677d.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: Apache-2.0
@@ -409,7 +409,7 @@ examples.close("da76600eaea7a121")
 ### Official hellogl
 
 - Source: [pyqt/examples / src/pyqt-official/opengl/hellogl.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/opengl/hellogl.py)
-- Port: [`ports/opengl/pyqt-official/hellogl-1ad60855ca28f3cc.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/opengl/pyqt-official/hellogl-1ad60855ca28f3cc.py)
+- Port: [`ports/opengl/pyqt-official/hellogl-1ad60855ca28f3cc.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/opengl/pyqt-official/hellogl-1ad60855ca28f3cc.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: Apache-2.0
@@ -418,7 +418,7 @@ examples.close("da76600eaea7a121")
 ### Official helloglwidget
 
 - Source: [pyqt/examples / src/pyqt-official/designer/plugins/widgets/helloglwidget.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/designer/plugins/widgets/helloglwidget.py)
-- Port: [`ports/designer/pyqt-official/helloglwidget-5941e31267112c98.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/designer/pyqt-official/helloglwidget-5941e31267112c98.py)
+- Port: [`ports/designer/pyqt-official/helloglwidget-5941e31267112c98.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/designer/pyqt-official/helloglwidget-5941e31267112c98.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: Apache-2.0
@@ -427,7 +427,7 @@ examples.close("da76600eaea7a121")
 ### Official imageviewer
 
 - Source: [pyqt/examples / src/pyqt-official/widgets/imageviewer.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/widgets/imageviewer.py)
-- Port: [`ports/widgets/pyqt-official/imageviewer-16456ba02f4b79cc.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/widgets/pyqt-official/imageviewer-16456ba02f4b79cc.py)
+- Port: [`ports/widgets/pyqt-official/imageviewer-16456ba02f4b79cc.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/widgets/pyqt-official/imageviewer-16456ba02f4b79cc.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run02.jsonl`)
 - Licence: Apache-2.0
@@ -442,7 +442,7 @@ examples.close("16456ba02f4b79cc")
 ### Official itemviews puzzle
 
 - Source: [pyqt/examples / src/pyqt-official/itemviews/puzzle/puzzle.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/itemviews/puzzle/puzzle.py)
-- Port: [`ports/itemviews/pyqt-official/puzzle-878fe9f714df3b5e.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/itemviews/pyqt-official/puzzle-878fe9f714df3b5e.py)
+- Port: [`ports/itemviews/pyqt-official/puzzle-878fe9f714df3b5e.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/itemviews/pyqt-official/puzzle-878fe9f714df3b5e.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run01.jsonl`)
 - Licence: Apache-2.0
@@ -457,7 +457,7 @@ examples.close("878fe9f714df3b5e")
 ### Official lighting
 
 - Source: [pyqt/examples / src/pyqt-official/effects/lighting.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/effects/lighting.py)
-- Port: [`ports/effects/pyqt-official/lighting-b823a76f79197d84.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/effects/pyqt-official/lighting-b823a76f79197d84.py)
+- Port: [`ports/effects/pyqt-official/lighting-b823a76f79197d84.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/effects/pyqt-official/lighting-b823a76f79197d84.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run01.jsonl`)
 - Licence: Apache-2.0
@@ -472,7 +472,7 @@ examples.close("b823a76f79197d84")
 ### Official mandelbrot
 
 - Source: [pyqt/examples / src/pyqt-official/threads/mandelbrot.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/threads/mandelbrot.py)
-- Port: [`ports/threads/pyqt-official/mandelbrot-0788354954c8e613.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/threads/pyqt-official/mandelbrot-0788354954c8e613.py)
+- Port: [`ports/threads/pyqt-official/mandelbrot-0788354954c8e613.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/threads/pyqt-official/mandelbrot-0788354954c8e613.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run02.jsonl`)
 - Licence: Apache-2.0
@@ -487,7 +487,7 @@ examples.close("0788354954c8e613")
 ### Official moveblocks
 
 - Source: [pyqt/examples / src/pyqt-official/animation/moveblocks.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/animation/moveblocks.py)
-- Port: [`ports/animation/pyqt-official/moveblocks-b7283d74afb78218.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/animation/pyqt-official/moveblocks-b7283d74afb78218.py)
+- Port: [`ports/animation/pyqt-official/moveblocks-b7283d74afb78218.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/animation/pyqt-official/moveblocks-b7283d74afb78218.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run02.jsonl`)
 - Licence: Apache-2.0
@@ -502,7 +502,7 @@ examples.close("b7283d74afb78218")
 ### Official openglwindow
 
 - Source: [pyqt/examples / src/pyqt-official/opengl/openglwindow.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/opengl/openglwindow.py)
-- Port: [`ports/opengl/pyqt-official/openglwindow-b383fecf912548bb.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/opengl/pyqt-official/openglwindow-b383fecf912548bb.py)
+- Port: [`ports/opengl/pyqt-official/openglwindow-b383fecf912548bb.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/opengl/pyqt-official/openglwindow-b383fecf912548bb.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: Apache-2.0
@@ -511,7 +511,7 @@ examples.close("b7283d74afb78218")
 ### Official overpainting
 
 - Source: [pyqt/examples / src/pyqt-official/opengl/overpainting.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/opengl/overpainting.py)
-- Port: [`ports/opengl/pyqt-official/overpainting-fcada4fff6524fcf.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/opengl/pyqt-official/overpainting-fcada4fff6524fcf.py)
+- Port: [`ports/opengl/pyqt-official/overpainting-fcada4fff6524fcf.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/opengl/pyqt-official/overpainting-fcada4fff6524fcf.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: Apache-2.0
@@ -520,7 +520,7 @@ examples.close("b7283d74afb78218")
 ### Official padnavigator
 
 - Source: [pyqt/examples / src/pyqt-official/graphicsview/padnavigator/padnavigator.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/graphicsview/padnavigator/padnavigator.py)
-- Port: [`ports/graphicsview/pyqt-official/padnavigator-a58650b5461c0f48.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/graphicsview/pyqt-official/padnavigator-a58650b5461c0f48.py)
+- Port: [`ports/graphicsview/pyqt-official/padnavigator-a58650b5461c0f48.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/graphicsview/pyqt-official/padnavigator-a58650b5461c0f48.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run03.jsonl`)
 - Licence: Apache-2.0
@@ -535,7 +535,7 @@ examples.close("a58650b5461c0f48")
 ### Official painterpaths
 
 - Source: [pyqt/examples / src/pyqt-official/painting/painterpaths.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/painting/painterpaths.py)
-- Port: [`ports/painting/pyqt-official/painterpaths-13a6bb9a9d2b9037.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/painting/pyqt-official/painterpaths-13a6bb9a9d2b9037.py)
+- Port: [`ports/painting/pyqt-official/painterpaths-13a6bb9a9d2b9037.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/painting/pyqt-official/painterpaths-13a6bb9a9d2b9037.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run02.jsonl`)
 - Licence: Apache-2.0
@@ -550,7 +550,7 @@ examples.close("13a6bb9a9d2b9037")
 ### Official pixelator
 
 - Source: [pyqt/examples / src/pyqt-official/itemviews/pixelator/pixelator.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/itemviews/pixelator/pixelator.py)
-- Port: [`ports/itemviews/pyqt-official/pixelator-d50ad6638357e669.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/itemviews/pyqt-official/pixelator-d50ad6638357e669.py)
+- Port: [`ports/itemviews/pyqt-official/pixelator-d50ad6638357e669.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/itemviews/pyqt-official/pixelator-d50ad6638357e669.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run03.jsonl`)
 - Licence: Apache-2.0
@@ -565,7 +565,7 @@ examples.close("d50ad6638357e669")
 ### Official polygonwidget
 
 - Source: [pyqt/examples / src/pyqt-official/designer/plugins/widgets/polygonwidget.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/designer/plugins/widgets/polygonwidget.py)
-- Port: [`ports/designer/pyqt-official/polygonwidget-773db5c24ae98ffb.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/designer/pyqt-official/polygonwidget-773db5c24ae98ffb.py)
+- Port: [`ports/designer/pyqt-official/polygonwidget-773db5c24ae98ffb.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/designer/pyqt-official/polygonwidget-773db5c24ae98ffb.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run06.jsonl`)
 - Licence: Apache-2.0
@@ -580,7 +580,7 @@ examples.close("773db5c24ae98ffb")
 ### Official scribble
 
 - Source: [pyqt/examples / src/pyqt-official/widgets/scribble.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/widgets/scribble.py)
-- Port: [`ports/widgets/pyqt-official/scribble-8e5aa13798c2763c.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/widgets/pyqt-official/scribble-8e5aa13798c2763c.py)
+- Port: [`ports/widgets/pyqt-official/scribble-8e5aa13798c2763c.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/widgets/pyqt-official/scribble-8e5aa13798c2763c.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run02.jsonl`)
 - Licence: Apache-2.0
@@ -595,7 +595,7 @@ examples.close("8e5aa13798c2763c")
 ### Official shapedclock
 
 - Source: [pyqt/examples / src/pyqt-official/widgets/shapedclock.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/widgets/shapedclock.py)
-- Port: [`ports/widgets/pyqt-official/shapedclock-248e64416b9b218c.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/widgets/pyqt-official/shapedclock-248e64416b9b218c.py)
+- Port: [`ports/widgets/pyqt-official/shapedclock-248e64416b9b218c.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/widgets/pyqt-official/shapedclock-248e64416b9b218c.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run02.jsonl`)
 - Licence: Apache-2.0
@@ -610,7 +610,7 @@ examples.close("248e64416b9b218c")
 ### Official spreadsheet
 
 - Source: [pyqt/examples / src/pyqt-official/itemviews/spreadsheet/spreadsheet.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/itemviews/spreadsheet/spreadsheet.py)
-- Port: [`ports/itemviews/pyqt-official/spreadsheet-bf3b39a8c2df8e94.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/itemviews/pyqt-official/spreadsheet-bf3b39a8c2df8e94.py)
+- Port: [`ports/itemviews/pyqt-official/spreadsheet-bf3b39a8c2df8e94.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/itemviews/pyqt-official/spreadsheet-bf3b39a8c2df8e94.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run03.jsonl`)
 - Licence: Apache-2.0
@@ -625,7 +625,7 @@ examples.close("bf3b39a8c2df8e94")
 ### Official stardelegate
 
 - Source: [pyqt/examples / src/pyqt-official/itemviews/stardelegate.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/itemviews/stardelegate.py)
-- Port: [`ports/itemviews/pyqt-official/stardelegate-dc59f268ee01e364.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/itemviews/pyqt-official/stardelegate-dc59f268ee01e364.py)
+- Port: [`ports/itemviews/pyqt-official/stardelegate-dc59f268ee01e364.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/itemviews/pyqt-official/stardelegate-dc59f268ee01e364.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run03.jsonl`)
 - Licence: Apache-2.0
@@ -640,7 +640,7 @@ examples.close("dc59f268ee01e364")
 ### Official states
 
 - Source: [pyqt/examples / src/pyqt-official/animation/states/states.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/animation/states/states.py)
-- Port: [`ports/animation/pyqt-official/states-29f6a7d0a3bb6813.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/animation/pyqt-official/states-29f6a7d0a3bb6813.py)
+- Port: [`ports/animation/pyqt-official/states-29f6a7d0a3bb6813.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/animation/pyqt-official/states-29f6a7d0a3bb6813.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run02.jsonl`)
 - Licence: Apache-2.0
@@ -655,7 +655,7 @@ examples.close("29f6a7d0a3bb6813")
 ### Official stickman
 
 - Source: [pyqt/examples / src/pyqt-official/animation/stickman/stickman.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/animation/stickman/stickman.py)
-- Port: [`ports/animation/pyqt-official/stickman-243ae486f9528e8c.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/animation/pyqt-official/stickman-243ae486f9528e8c.py)
+- Port: [`ports/animation/pyqt-official/stickman-243ae486f9528e8c.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/animation/pyqt-official/stickman-243ae486f9528e8c.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run02.jsonl`)
 - Licence: Apache-2.0
@@ -670,7 +670,7 @@ examples.close("243ae486f9528e8c")
 ### Official svgviewer
 
 - Source: [pyqt/examples / src/pyqt-official/painting/svgviewer/svgviewer.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/painting/svgviewer/svgviewer.py)
-- Port: [`ports/painting/pyqt-official/svgviewer-b2d717e4d43806d2.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/painting/pyqt-official/svgviewer-b2d717e4d43806d2.py)
+- Port: [`ports/painting/pyqt-official/svgviewer-b2d717e4d43806d2.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/painting/pyqt-official/svgviewer-b2d717e4d43806d2.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run02.jsonl`)
 - Licence: Apache-2.0
@@ -685,7 +685,7 @@ examples.close("b2d717e4d43806d2")
 ### Official tetrix
 
 - Source: [pyqt/examples / src/pyqt-official/widgets/tetrix.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/widgets/tetrix.py)
-- Port: [`ports/widgets/pyqt-official/tetrix-e63bffc17abf2fde.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/widgets/pyqt-official/tetrix-e63bffc17abf2fde.py)
+- Port: [`ports/widgets/pyqt-official/tetrix-e63bffc17abf2fde.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/widgets/pyqt-official/tetrix-e63bffc17abf2fde.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run03.jsonl`)
 - Licence: Apache-2.0
@@ -700,7 +700,7 @@ examples.close("e63bffc17abf2fde")
 ### Official textobject
 
 - Source: [pyqt/examples / src/pyqt-official/richtext/textobject/textobject.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/richtext/textobject/textobject.py)
-- Port: [`ports/richtext/pyqt-official/textobject-806fd814a2ea4d46.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/richtext/pyqt-official/textobject-806fd814a2ea4d46.py)
+- Port: [`ports/richtext/pyqt-official/textobject-806fd814a2ea4d46.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/richtext/pyqt-official/textobject-806fd814a2ea4d46.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: Apache-2.0
@@ -709,7 +709,7 @@ examples.close("e63bffc17abf2fde")
 ### Official textures
 
 - Source: [pyqt/examples / src/pyqt-official/opengl/textures/textures.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/opengl/textures/textures.py)
-- Port: [`ports/opengl/pyqt-official/textures-ed6d42d4faa7e0bb.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/opengl/pyqt-official/textures-ed6d42d4faa7e0bb.py)
+- Port: [`ports/opengl/pyqt-official/textures-ed6d42d4faa7e0bb.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/opengl/pyqt-official/textures-ed6d42d4faa7e0bb.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: Apache-2.0
@@ -718,7 +718,7 @@ examples.close("e63bffc17abf2fde")
 ### Official tooltips
 
 - Source: [pyqt/examples / src/pyqt-official/widgets/tooltips/tooltips.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/widgets/tooltips/tooltips.py)
-- Port: [`ports/widgets/pyqt-official/tooltips-e62ce3eb648cfb4c.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/widgets/pyqt-official/tooltips-e62ce3eb648cfb4c.py)
+- Port: [`ports/widgets/pyqt-official/tooltips-e62ce3eb648cfb4c.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/widgets/pyqt-official/tooltips-e62ce3eb648cfb4c.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run01.jsonl`)
 - Licence: Apache-2.0
@@ -733,7 +733,7 @@ examples.close("e62ce3eb648cfb4c")
 ### Official transformations
 
 - Source: [pyqt/examples / src/pyqt-official/painting/transformations.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/painting/transformations.py)
-- Port: [`ports/painting/pyqt-official/transformations-c12a2071adbab88b.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/painting/pyqt-official/transformations-c12a2071adbab88b.py)
+- Port: [`ports/painting/pyqt-official/transformations-c12a2071adbab88b.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/painting/pyqt-official/transformations-c12a2071adbab88b.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run02.jsonl`)
 - Licence: Apache-2.0
@@ -748,7 +748,7 @@ examples.close("c12a2071adbab88b")
 ### Official wiggly
 
 - Source: [pyqt/examples / src/pyqt-official/widgets/wiggly.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/widgets/wiggly.py)
-- Port: [`ports/widgets/pyqt-official/wiggly-509e781f1267967f.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/widgets/pyqt-official/wiggly-509e781f1267967f.py)
+- Port: [`ports/widgets/pyqt-official/wiggly-509e781f1267967f.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/widgets/pyqt-official/wiggly-509e781f1267967f.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run03.jsonl`)
 - Licence: Apache-2.0
@@ -763,7 +763,7 @@ examples.close("509e781f1267967f")
 ### QtExamples charts/areachart/main
 
 - Source: [eyllanesc/QtExamples / official/charts/areachart/main.py](https://github.com/eyllanesc/QtExamples/blob/a01fd7d10d45801b10876f94c07aaefb11bc2e12/official/charts/areachart/main.py)
-- Port: [`ports/graphics-painting/eyllanesc/main-93131a29a3b71ea3.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/graphics-painting/eyllanesc/main-93131a29a3b71ea3.py)
+- Port: [`ports/graphics-painting/eyllanesc/main-93131a29a3b71ea3.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/graphics-painting/eyllanesc/main-93131a29a3b71ea3.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: GPL-3.0-only
@@ -772,7 +772,7 @@ examples.close("509e781f1267967f")
 ### QtExamples charts/barchart/main
 
 - Source: [eyllanesc/QtExamples / official/charts/barchart/main.py](https://github.com/eyllanesc/QtExamples/blob/a01fd7d10d45801b10876f94c07aaefb11bc2e12/official/charts/barchart/main.py)
-- Port: [`ports/graphics-painting/eyllanesc/main-9fed8c2f3765272b.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/graphics-painting/eyllanesc/main-9fed8c2f3765272b.py)
+- Port: [`ports/graphics-painting/eyllanesc/main-9fed8c2f3765272b.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/graphics-painting/eyllanesc/main-9fed8c2f3765272b.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: GPL-3.0-only
@@ -781,7 +781,7 @@ examples.close("509e781f1267967f")
 ### QtExamples charts/boxplotchart/main
 
 - Source: [eyllanesc/QtExamples / official/charts/boxplotchart/main.py](https://github.com/eyllanesc/QtExamples/blob/a01fd7d10d45801b10876f94c07aaefb11bc2e12/official/charts/boxplotchart/main.py)
-- Port: [`ports/graphics-painting/eyllanesc/main-f9107c0d26ffc4aa.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/graphics-painting/eyllanesc/main-f9107c0d26ffc4aa.py)
+- Port: [`ports/graphics-painting/eyllanesc/main-f9107c0d26ffc4aa.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/graphics-painting/eyllanesc/main-f9107c0d26ffc4aa.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: GPL-3.0-only
@@ -790,7 +790,7 @@ examples.close("509e781f1267967f")
 ### QtExamples charts/candlestickchart/main
 
 - Source: [eyllanesc/QtExamples / official/charts/candlestickchart/main.py](https://github.com/eyllanesc/QtExamples/blob/a01fd7d10d45801b10876f94c07aaefb11bc2e12/official/charts/candlestickchart/main.py)
-- Port: [`ports/graphics-painting/eyllanesc/main-032d404c69db6baa.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/graphics-painting/eyllanesc/main-032d404c69db6baa.py)
+- Port: [`ports/graphics-painting/eyllanesc/main-032d404c69db6baa.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/graphics-painting/eyllanesc/main-032d404c69db6baa.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: GPL-3.0-only
@@ -799,7 +799,7 @@ examples.close("509e781f1267967f")
 ### QtExamples gui/rasterwindow/main
 
 - Source: [eyllanesc/QtExamples / official/gui/rasterwindow/main.py](https://github.com/eyllanesc/QtExamples/blob/a01fd7d10d45801b10876f94c07aaefb11bc2e12/official/gui/rasterwindow/main.py)
-- Port: [`ports/graphics-painting/eyllanesc/main-3525151ac8d550f5.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/graphics-painting/eyllanesc/main-3525151ac8d550f5.py)
+- Port: [`ports/graphics-painting/eyllanesc/main-3525151ac8d550f5.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/graphics-painting/eyllanesc/main-3525151ac8d550f5.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: GPL-3.0-only
@@ -808,7 +808,7 @@ examples.close("509e781f1267967f")
 ### QtExamples qpa/qrasterwindow/main
 
 - Source: [eyllanesc/QtExamples / official/qpa/qrasterwindow/main.py](https://github.com/eyllanesc/QtExamples/blob/a01fd7d10d45801b10876f94c07aaefb11bc2e12/official/qpa/qrasterwindow/main.py)
-- Port: [`ports/graphics-painting/eyllanesc/main-0b7e380ab45addbd.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/graphics-painting/eyllanesc/main-0b7e380ab45addbd.py)
+- Port: [`ports/graphics-painting/eyllanesc/main-0b7e380ab45addbd.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/graphics-painting/eyllanesc/main-0b7e380ab45addbd.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: GPL-3.0-only
@@ -817,7 +817,7 @@ examples.close("509e781f1267967f")
 ### QtExamples qpa/windows/main
 
 - Source: [eyllanesc/QtExamples / official/qpa/windows/main.py](https://github.com/eyllanesc/QtExamples/blob/a01fd7d10d45801b10876f94c07aaefb11bc2e12/official/qpa/windows/main.py)
-- Port: [`ports/graphics-painting/eyllanesc/main-b1c25455dbcb6bac.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/graphics-painting/eyllanesc/main-b1c25455dbcb6bac.py)
+- Port: [`ports/graphics-painting/eyllanesc/main-b1c25455dbcb6bac.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/graphics-painting/eyllanesc/main-b1c25455dbcb6bac.py)
 - Implementation: **implemented**
 - Native acceptance: passed (historical record; workspace evidence `examples-interactions/native-lic-final2.jsonl`)
 - Licence: GPL-3.0-only

@@ -37,4 +37,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `bb2fcf83e2a922f2b71bcb3ed7f307e4238d88430e5ea78a19acb558c8c8cd08`
 
-[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Windows/Glyph%20Snapshot%20Diff.py)
+[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Windows/Glyph%20Snapshot%20Diff.py)

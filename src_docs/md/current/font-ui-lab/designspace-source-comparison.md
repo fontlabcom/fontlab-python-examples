@@ -41,4 +41,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `9eb824a9dc1e97480e479caf180dbbad7b084c0014b0c8ff04c93ec2cc2f4c65`
 
-Local source: `Scripts/Font UI Lab/Designspace Source Comparison.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Font%20UI%20Lab/Designspace%20Source%20Comparison.py)

@@ -36,4 +36,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `5012a9baeea5e3d664d3de9b072ce4805948f1919c0b3daca3b5140976747606`
 
-Local source: `Scripts/Font UI Lab/Glyph Browser and Metrics.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Font%20UI%20Lab/Glyph%20Browser%20and%20Metrics.py)

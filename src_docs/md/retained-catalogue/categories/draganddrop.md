@@ -22,7 +22,7 @@ launcher. The documentation build does not rerun these examples.
 ### Official draggabletext
 
 - Source: [pyqt/examples / src/pyqt-official/draganddrop/draggabletext/draggabletext.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/draganddrop/draggabletext/draggabletext.py)
-- Port: [`ports/draganddrop/pyqt-official/draggabletext-700e96dec485e7a8.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/draganddrop/pyqt-official/draggabletext-700e96dec485e7a8.py)
+- Port: [`ports/draganddrop/pyqt-official/draggabletext-700e96dec485e7a8.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/draganddrop/pyqt-official/draggabletext-700e96dec485e7a8.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run01.jsonl`)
 - Licence: Apache-2.0
@@ -37,7 +37,7 @@ examples.close("700e96dec485e7a8")
 ### Official dropsite
 
 - Source: [pyqt/examples / src/pyqt-official/draganddrop/dropsite.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/draganddrop/dropsite.py)
-- Port: [`ports/draganddrop/pyqt-official/dropsite-fa6823667fdb918f.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/draganddrop/pyqt-official/dropsite-fa6823667fdb918f.py)
+- Port: [`ports/draganddrop/pyqt-official/dropsite-fa6823667fdb918f.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/draganddrop/pyqt-official/dropsite-fa6823667fdb918f.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run03.jsonl`)
 - Licence: Apache-2.0

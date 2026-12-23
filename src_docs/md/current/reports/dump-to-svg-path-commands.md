@@ -25,4 +25,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `6440b1038e238d1464f7a5433f8cba5a1a8a8efa3a05ff9daedd77329668c753`
 
-Local source: `Scripts/Reports/Dump to Svg Path Commands.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Reports/Dump%20to%20Svg%20Path%20Commands.py)

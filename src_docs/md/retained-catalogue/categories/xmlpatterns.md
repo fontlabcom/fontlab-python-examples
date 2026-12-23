@@ -21,7 +21,7 @@ launcher. The documentation build does not rerun these examples.
 ### Official schema
 
 - Source: [pyqt/examples / src/pyqt-official/xmlpatterns/schema/schema.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/xmlpatterns/schema/schema.py)
-- Port: [`ports/xmlpatterns/pyqt-official/schema-1e5d0f7289e1b36e.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/xmlpatterns/pyqt-official/schema-1e5d0f7289e1b36e.py)
+- Port: [`ports/xmlpatterns/pyqt-official/schema-1e5d0f7289e1b36e.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/xmlpatterns/pyqt-official/schema-1e5d0f7289e1b36e.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run08.jsonl`)
 - Licence: Apache-2.0

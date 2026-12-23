@@ -24,7 +24,7 @@ launcher. The documentation build does not rerun these examples.
 ### Official plugins
 
 - Source: [pyqt/examples / src/pyqt-official/designer/plugins/plugins.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/designer/plugins/plugins.py)
-- Port: [`ports/designer/pyqt-official/plugins-960c701fa6221ac5.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/designer/pyqt-official/plugins-960c701fa6221ac5.py)
+- Port: [`ports/designer/pyqt-official/plugins-960c701fa6221ac5.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/designer/pyqt-official/plugins-960c701fa6221ac5.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: Apache-2.0
@@ -33,7 +33,7 @@ launcher. The documentation build does not rerun these examples.
 ### Official semaphores
 
 - Source: [pyqt/examples / src/pyqt-official/threads/semaphores.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/threads/semaphores.py)
-- Port: [`ports/threads/pyqt-official/semaphores-b95b687bbc541207.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/threads/pyqt-official/semaphores-b95b687bbc541207.py)
+- Port: [`ports/threads/pyqt-official/semaphores-b95b687bbc541207.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/threads/pyqt-official/semaphores-b95b687bbc541207.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run02.jsonl`)
 - Licence: Apache-2.0
@@ -48,7 +48,7 @@ examples.close("b95b687bbc541207")
 ### Official waitconditions
 
 - Source: [pyqt/examples / src/pyqt-official/threads/waitconditions.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/threads/waitconditions.py)
-- Port: [`ports/threads/pyqt-official/waitconditions-27709a02d37b9ba9.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/threads/pyqt-official/waitconditions-27709a02d37b9ba9.py)
+- Port: [`ports/threads/pyqt-official/waitconditions-27709a02d37b9ba9.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/threads/pyqt-official/waitconditions-27709a02d37b9ba9.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run02.jsonl`)
 - Licence: Apache-2.0
@@ -63,7 +63,7 @@ examples.close("27709a02d37b9ba9")
 ### QtExamples main
 
 - Source: [eyllanesc/QtExamples / official/main.py](https://github.com/eyllanesc/QtExamples/blob/a01fd7d10d45801b10876f94c07aaefb11bc2e12/official/main.py)
-- Port: [`ports/threads-processes/eyllanesc/main-a207ef153f0b81b7.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/threads-processes/eyllanesc/main-a207ef153f0b81b7.py)
+- Port: [`ports/threads-processes/eyllanesc/main-a207ef153f0b81b7.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/threads-processes/eyllanesc/main-a207ef153f0b81b7.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: GPL-3.0-only

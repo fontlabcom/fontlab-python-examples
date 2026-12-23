@@ -24,7 +24,7 @@ launcher. The documentation build does not rerun these examples.
 ### Official datetimeedit
 
 - Source: [pyqt/examples / src/pyqt-official/designer/plugins/widgets/datetimeedit.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/designer/plugins/widgets/datetimeedit.py)
-- Port: [`ports/designer/pyqt-official/datetimeedit-7ba49e67588b1329.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/designer/pyqt-official/datetimeedit-7ba49e67588b1329.py)
+- Port: [`ports/designer/pyqt-official/datetimeedit-7ba49e67588b1329.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/designer/pyqt-official/datetimeedit-7ba49e67588b1329.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run06.jsonl`)
 - Licence: Apache-2.0
@@ -39,7 +39,7 @@ examples.close("7ba49e67588b1329")
 ### Official multipagewidget
 
 - Source: [pyqt/examples / src/pyqt-official/designer/plugins/widgets/multipagewidget.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/designer/plugins/widgets/multipagewidget.py)
-- Port: [`ports/designer/pyqt-official/multipagewidget-de4979a99c6d0bed.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/designer/pyqt-official/multipagewidget-de4979a99c6d0bed.py)
+- Port: [`ports/designer/pyqt-official/multipagewidget-de4979a99c6d0bed.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/designer/pyqt-official/multipagewidget-de4979a99c6d0bed.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run06.jsonl`)
 - Licence: Apache-2.0
@@ -54,7 +54,7 @@ examples.close("de4979a99c6d0bed")
 ### Official pydemo
 
 - Source: [pyqt/examples / src/pyqt-official/designer/plugins/widgets/pydemo.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/designer/plugins/widgets/pydemo.py)
-- Port: [`ports/designer/pyqt-official/pydemo-bcfa5de0140286d5.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/designer/pyqt-official/pydemo-bcfa5de0140286d5.py)
+- Port: [`ports/designer/pyqt-official/pydemo-bcfa5de0140286d5.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/designer/pyqt-official/pydemo-bcfa5de0140286d5.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run06.jsonl`)
 - Licence: Apache-2.0
@@ -69,7 +69,7 @@ examples.close("bcfa5de0140286d5")
 ### Official pythonconsolewidget
 
 - Source: [pyqt/examples / src/pyqt-official/designer/plugins/widgets/pythonconsolewidget.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/designer/plugins/widgets/pythonconsolewidget.py)
-- Port: [`ports/designer/pyqt-official/pythonconsolewidget-5125860585e98b3a.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/designer/pyqt-official/pythonconsolewidget-5125860585e98b3a.py)
+- Port: [`ports/designer/pyqt-official/pythonconsolewidget-5125860585e98b3a.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/designer/pyqt-official/pythonconsolewidget-5125860585e98b3a.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run06.jsonl`)
 - Licence: Apache-2.0

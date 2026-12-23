@@ -30,4 +30,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `f88bd90ea18b0e10b8dad8d4b7d3c52307512f6a9f00d9e9332754dc726ce1b7`
 
-Local source: `Scripts/Font UI Lab/Kerning Group Explorer.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Font%20UI%20Lab/Kerning%20Group%20Explorer.py)

@@ -31,4 +31,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `7d0285e78ff783892f64292e06e482f649c3848dec8448c50bf609600702e951`
 
-Local source: `Scripts/Font UI Lab/UFO Roundtrip Inspector.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Font%20UI%20Lab/UFO%20Roundtrip%20Inspector.py)

@@ -43,6 +43,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `f8651621b9f5fc97b1aa75b895822acaab8f8be4cd7e50bd8fc38fd15fc87779`
+SHA256: `0a643de96603c8375b9d5e119cbddd77ea754113e8afaf1771b12f901ecf695c`
 
-Local source: `Scripts/Reports/Event Log.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Reports/Event%20Log.py)

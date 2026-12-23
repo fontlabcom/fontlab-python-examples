@@ -23,7 +23,7 @@ launcher. The documentation build does not rerun these examples.
 ### Official calendar
 
 - Source: [pyqt/examples / src/pyqt-official/richtext/calendar.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/richtext/calendar.py)
-- Port: [`ports/richtext/pyqt-official/calendar-c56cf1699b07b350.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/richtext/pyqt-official/calendar-c56cf1699b07b350.py)
+- Port: [`ports/richtext/pyqt-official/calendar-c56cf1699b07b350.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/richtext/pyqt-official/calendar-c56cf1699b07b350.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run02.jsonl`)
 - Licence: Apache-2.0
@@ -38,7 +38,7 @@ examples.close("c56cf1699b07b350")
 ### Official orderform
 
 - Source: [pyqt/examples / src/pyqt-official/richtext/orderform.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/richtext/orderform.py)
-- Port: [`ports/richtext/pyqt-official/orderform-c997677a2bdb4f34.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/richtext/pyqt-official/orderform-c997677a2bdb4f34.py)
+- Port: [`ports/richtext/pyqt-official/orderform-c997677a2bdb4f34.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/richtext/pyqt-official/orderform-c997677a2bdb4f34.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run02.jsonl`)
 - Licence: Apache-2.0
@@ -53,7 +53,7 @@ examples.close("c997677a2bdb4f34")
 ### Official syntaxhighlighter
 
 - Source: [pyqt/examples / src/pyqt-official/richtext/syntaxhighlighter.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/richtext/syntaxhighlighter.py)
-- Port: [`ports/richtext/pyqt-official/syntaxhighlighter-428c50abcef7adfe.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/richtext/pyqt-official/syntaxhighlighter-428c50abcef7adfe.py)
+- Port: [`ports/richtext/pyqt-official/syntaxhighlighter-428c50abcef7adfe.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/richtext/pyqt-official/syntaxhighlighter-428c50abcef7adfe.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run02.jsonl`)
 - Licence: Apache-2.0

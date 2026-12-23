@@ -42,4 +42,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `cffc0956fe1d7f2805512e1651c5bfea5eed40e0909be798193b720865671baf`
 
-Local source: `Scripts/Proof/Character Map.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Proof/Character%20Map.py)

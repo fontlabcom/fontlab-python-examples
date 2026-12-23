@@ -22,7 +22,7 @@ launcher. The documentation build does not rerun these examples.
 ### QtExamples not_classified/1/main
 
 - Source: [eyllanesc/QtExamples / others/not_classified/1/main.py](https://github.com/eyllanesc/QtExamples/blob/a01fd7d10d45801b10876f94c07aaefb11bc2e12/others/not_classified/1/main.py)
-- Port: [`ports/video-overlay/eyllanesc/main-b3c5b8f7bcf09a1d.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/video-overlay/eyllanesc/main-b3c5b8f7bcf09a1d.py)
+- Port: [`ports/video-overlay/eyllanesc/main-b3c5b8f7bcf09a1d.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/video-overlay/eyllanesc/main-b3c5b8f7bcf09a1d.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: GPL-3.0-only
@@ -31,7 +31,7 @@ launcher. The documentation build does not rerun these examples.
 ### QtExamples qmlvideoviewer/main
 
 - Source: [eyllanesc/QtExamples / others/qmlvideoviewer/main.py](https://github.com/eyllanesc/QtExamples/blob/a01fd7d10d45801b10876f94c07aaefb11bc2e12/others/qmlvideoviewer/main.py)
-- Port: [`ports/video-overlay/eyllanesc/main-e9392311a500d3dd.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/video-overlay/eyllanesc/main-e9392311a500d3dd.py)
+- Port: [`ports/video-overlay/eyllanesc/main-e9392311a500d3dd.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/video-overlay/eyllanesc/main-e9392311a500d3dd.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: GPL-3.0-only

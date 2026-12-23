@@ -43,4 +43,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `c37c79c99701818639ec2e3804156429b166e951bbb4e6cefc9589d30273e430`
 
-Local source: `Scripts/Masters/Master Switcher.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Masters/Master%20Switcher.py)

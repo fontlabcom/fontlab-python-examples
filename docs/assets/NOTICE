@@ -1743,3 +1743,62 @@ rescued/part3/sources/kateliev_TypeRig/Scripts/TypeRig Popups/popup-contour-cut.
 SHA256 a72c0c1a7d3273f003c9b863ebbe344f25fc7ade6b4ae73716d74ed7deec3690
 rescued/part3/sources/kateliev_TypeRig/Scripts/TypeRig Tools/TR-SortAnchors.py
 SHA256 082d201f77b6191240a499d4f4b4c9b043179eb36050c292528117b5172b9fb7
+
+Scriptmix demonstrations
+=========================
+
+The menu scripts from fontlab-python-scriptmix are distributed under Apache-2.0
+(see LICENSE-APACHE-2.0). The original MIT terms below apply to the upstream
+portions of the two Simon Cozens reports.
+
+Count Badges adapts Apache-2.0 components_count_badges.py from the historical
+fontlab-python-examples/_old/part4/fontlab-samples-L1/samples/ archive.
+
+Master Switcher adapts Apache-2.0 masters_switcher_palette.py from historical
+fontlab-samples sources.
+
+Sidebearing Direction Marker adapts the behaviour of Fadhl Haqq's RSBline
+(akufadhl, https://github.com/akufadhl/RSBline, Apache-2.0). See the
+fontlab-fontlabapp NOTICE for the shared canvas implementation.
+
+The Simon Cozens source licence follows:
+
+MIT License
+
+Copyright (c) 2017 Simon Cozens
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Categories to XML Lib Key adapts behavior from Simon
+Cozens/GlyphsScripts/Categories to XML lib key.py. Copyright (c) 2017 Simon
+Cozens. MIT licence: the complete Simon Cozens MIT terms retained above apply.
+Modified for a FontLab all-glyph snapshot, XML escaping and owned Refresh/Close
+panel. Category policy remains Glyport's GSGlyph.category implementation.
+
+Dump to Svg Path Commands adapts Simon Cozens' Dump to SVG.py.
+The same Simon Cozens MIT terms above apply.
+
+Reza Bohloul — Text Holder (independent implementation)
+----------------------------------------------------
+Source: https://github.com/RezaBohloul/RezaBohloul
+Original path: Window/Text holder.py
+Original SHA-256: 182c1c2486d79729632ea08ddc45c4c3aab8ccb19508ddb0276498a43c8c1410
+No licence declaration was found in the inspected source tree. No original
+body is copied, executed or redistributed. This independently written
+implementation is Apache-2.0; complete terms are in LICENSE-APACHE-2.0.

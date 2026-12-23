@@ -33,4 +33,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `27814e098e6b2b666259ba48d7670835f0c4e1a83dae347ff90a7a9b863989f5`
 
-Local source: `Scripts/Tools/Font Reference Image Viewer.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Tools/Font%20Reference%20Image%20Viewer.py)

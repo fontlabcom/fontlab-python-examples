@@ -35,7 +35,7 @@ launcher. The documentation build does not rerun these examples.
 ### Official car
 
 - Source: [pyqt/examples / src/pyqt-official/dbus/remotecontrolledcar/car/car.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/dbus/remotecontrolledcar/car/car.py)
-- Port: [`ports/dbus/pyqt-official/car-54c7440bdcdc3dfc.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/dbus/pyqt-official/car-54c7440bdcdc3dfc.py)
+- Port: [`ports/dbus/pyqt-official/car-54c7440bdcdc3dfc.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/dbus/pyqt-official/car-54c7440bdcdc3dfc.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: Apache-2.0
@@ -44,7 +44,7 @@ launcher. The documentation build does not rerun these examples.
 ### Official chat
 
 - Source: [pyqt/examples / src/pyqt-official/dbus/chat/chat.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/dbus/chat/chat.py)
-- Port: [`ports/dbus/pyqt-official/chat-38465a8f4b1a229f.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/dbus/pyqt-official/chat-38465a8f4b1a229f.py)
+- Port: [`ports/dbus/pyqt-official/chat-38465a8f4b1a229f.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/dbus/pyqt-official/chat-38465a8f4b1a229f.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: Apache-2.0
@@ -53,7 +53,7 @@ launcher. The documentation build does not rerun these examples.
 ### Official controller
 
 - Source: [pyqt/examples / src/pyqt-official/dbus/remotecontrolledcar/controller/controller.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/dbus/remotecontrolledcar/controller/controller.py)
-- Port: [`ports/dbus/pyqt-official/controller-3cf5db95a691d200.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/dbus/pyqt-official/controller-3cf5db95a691d200.py)
+- Port: [`ports/dbus/pyqt-official/controller-3cf5db95a691d200.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/dbus/pyqt-official/controller-3cf5db95a691d200.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: Apache-2.0
@@ -62,7 +62,7 @@ launcher. The documentation build does not rerun these examples.
 ### Official listnames
 
 - Source: [pyqt/examples / src/pyqt-official/dbus/listnames.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/dbus/listnames.py)
-- Port: [`ports/dbus/pyqt-official/listnames-ab719a6a5c3afe4a.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/dbus/pyqt-official/listnames-ab719a6a5c3afe4a.py)
+- Port: [`ports/dbus/pyqt-official/listnames-ab719a6a5c3afe4a.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/dbus/pyqt-official/listnames-ab719a6a5c3afe4a.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: Apache-2.0
@@ -71,7 +71,7 @@ launcher. The documentation build does not rerun these examples.
 ### Official ping
 
 - Source: [pyqt/examples / src/pyqt-official/dbus/pingpong/ping.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/dbus/pingpong/ping.py)
-- Port: [`ports/dbus/pyqt-official/ping-30cfa75ad45b3447.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/dbus/pyqt-official/ping-30cfa75ad45b3447.py)
+- Port: [`ports/dbus/pyqt-official/ping-30cfa75ad45b3447.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/dbus/pyqt-official/ping-30cfa75ad45b3447.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: Apache-2.0
@@ -80,7 +80,7 @@ launcher. The documentation build does not rerun these examples.
 ### Official pong
 
 - Source: [pyqt/examples / src/pyqt-official/dbus/pingpong/pong.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/dbus/pingpong/pong.py)
-- Port: [`ports/dbus/pyqt-official/pong-57a381bc8260c85d.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/dbus/pyqt-official/pong-57a381bc8260c85d.py)
+- Port: [`ports/dbus/pyqt-official/pong-57a381bc8260c85d.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/dbus/pyqt-official/pong-57a381bc8260c85d.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: Apache-2.0
@@ -89,7 +89,7 @@ launcher. The documentation build does not rerun these examples.
 ### Official qtdemo
 
 - Source: [pyqt/examples / src/pyqt-official/qtdemo/qtdemo.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/qtdemo/qtdemo.py)
-- Port: [`ports/qtdemo/pyqt-official/qtdemo-85a56a1f3c25ccca.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/qtdemo/pyqt-official/qtdemo-85a56a1f3c25ccca.py)
+- Port: [`ports/qtdemo/pyqt-official/qtdemo-85a56a1f3c25ccca.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/qtdemo/pyqt-official/qtdemo-85a56a1f3c25ccca.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: Apache-2.0
@@ -98,7 +98,7 @@ launcher. The documentation build does not rerun these examples.
 ### Official settingseditor
 
 - Source: [pyqt/examples / src/pyqt-official/tools/settingseditor/settingseditor.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/tools/settingseditor/settingseditor.py)
-- Port: [`ports/tools/pyqt-official/settingseditor-9e41e71c41b116a8.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/tools/pyqt-official/settingseditor-9e41e71c41b116a8.py)
+- Port: [`ports/tools/pyqt-official/settingseditor-9e41e71c41b116a8.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/tools/pyqt-official/settingseditor-9e41e71c41b116a8.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run01.jsonl`)
 - Licence: Apache-2.0
@@ -113,7 +113,7 @@ examples.close("9e41e71c41b116a8")
 ### Official standarddialogs
 
 - Source: [pyqt/examples / src/pyqt-official/dialogs/standarddialogs.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/dialogs/standarddialogs.py)
-- Port: [`ports/dialogs/pyqt-official/standarddialogs-e1a0a829f8f2e311.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/dialogs/pyqt-official/standarddialogs-e1a0a829f8f2e311.py)
+- Port: [`ports/dialogs/pyqt-official/standarddialogs-e1a0a829f8f2e311.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/dialogs/pyqt-official/standarddialogs-e1a0a829f8f2e311.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run01.jsonl`)
 - Licence: Apache-2.0
@@ -128,7 +128,7 @@ examples.close("e1a0a829f8f2e311")
 ### Official webbrowser
 
 - Source: [pyqt/examples / src/pyqt-official/activeqt/webbrowser/webbrowser.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/activeqt/webbrowser/webbrowser.py)
-- Port: [`ports/activeqt/pyqt-official/webbrowser-a1273c8940d43221.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/activeqt/pyqt-official/webbrowser-a1273c8940d43221.py)
+- Port: [`ports/activeqt/pyqt-official/webbrowser-a1273c8940d43221.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/activeqt/pyqt-official/webbrowser-a1273c8940d43221.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: Apache-2.0
@@ -137,7 +137,7 @@ examples.close("e1a0a829f8f2e311")
 ### QtExamples dbus/pingpong/ping
 
 - Source: [eyllanesc/QtExamples / official/dbus/pingpong/ping.py](https://github.com/eyllanesc/QtExamples/blob/a01fd7d10d45801b10876f94c07aaefb11bc2e12/official/dbus/pingpong/ping.py)
-- Port: [`ports/platform/eyllanesc/ping-7bddaa324636868a.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/platform/eyllanesc/ping-7bddaa324636868a.py)
+- Port: [`ports/platform/eyllanesc/ping-7bddaa324636868a.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/platform/eyllanesc/ping-7bddaa324636868a.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: GPL-3.0-only
@@ -146,7 +146,7 @@ examples.close("e1a0a829f8f2e311")
 ### QtExamples dbus/pingpong/pong
 
 - Source: [eyllanesc/QtExamples / official/dbus/pingpong/pong.py](https://github.com/eyllanesc/QtExamples/blob/a01fd7d10d45801b10876f94c07aaefb11bc2e12/official/dbus/pingpong/pong.py)
-- Port: [`ports/platform/eyllanesc/pong-fa5e7696ac61b89f.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/platform/eyllanesc/pong-fa5e7696ac61b89f.py)
+- Port: [`ports/platform/eyllanesc/pong-fa5e7696ac61b89f.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/platform/eyllanesc/pong-fa5e7696ac61b89f.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: GPL-3.0-only
@@ -155,7 +155,7 @@ examples.close("e1a0a829f8f2e311")
 ### QtExamples positioning/logfilepositionsource/main
 
 - Source: [eyllanesc/QtExamples / official/positioning/logfilepositionsource/main.py](https://github.com/eyllanesc/QtExamples/blob/a01fd7d10d45801b10876f94c07aaefb11bc2e12/official/positioning/logfilepositionsource/main.py)
-- Port: [`ports/platform/eyllanesc/main-ccad55f9e06bfa93.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/platform/eyllanesc/main-ccad55f9e06bfa93.py)
+- Port: [`ports/platform/eyllanesc/main-ccad55f9e06bfa93.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/platform/eyllanesc/main-ccad55f9e06bfa93.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: GPL-3.0-only
@@ -164,7 +164,7 @@ examples.close("e1a0a829f8f2e311")
 ### QtExamples serialport/cenumerator/main
 
 - Source: [eyllanesc/QtExamples / official/serialport/cenumerator/main.py](https://github.com/eyllanesc/QtExamples/blob/a01fd7d10d45801b10876f94c07aaefb11bc2e12/official/serialport/cenumerator/main.py)
-- Port: [`ports/platform/eyllanesc/main-3ed66f4363a81cf2.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/platform/eyllanesc/main-3ed66f4363a81cf2.py)
+- Port: [`ports/platform/eyllanesc/main-3ed66f4363a81cf2.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/platform/eyllanesc/main-3ed66f4363a81cf2.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: GPL-3.0-only
@@ -173,7 +173,7 @@ examples.close("e1a0a829f8f2e311")
 ### QtExamples serialport/enumerator/main
 
 - Source: [eyllanesc/QtExamples / official/serialport/enumerator/main.py](https://github.com/eyllanesc/QtExamples/blob/a01fd7d10d45801b10876f94c07aaefb11bc2e12/official/serialport/enumerator/main.py)
-- Port: [`ports/platform/eyllanesc/main-b2127700642ffb25.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/platform/eyllanesc/main-b2127700642ffb25.py)
+- Port: [`ports/platform/eyllanesc/main-b2127700642ffb25.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/platform/eyllanesc/main-b2127700642ffb25.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: GPL-3.0-only

@@ -16,4 +16,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `1382426f238cae5cfe639e480de396aee5a6a45b061cd45ada148a4fe28668c1`
 
-[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/UI%20Loading/Load%20Word%20Form%20With%20Actions.py)
+[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/UI%20Loading/Load%20Word%20Form%20With%20Actions.py)

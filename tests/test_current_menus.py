@@ -67,3 +67,26 @@ def test_catalogue_when_filenames_collapse_to_one_slug_then_refuses(tmp_path):
     (tmp_path / "Scripts/Empty").mkdir()
     with pytest.raises(ValueError, match="Duplicate documentation slug"):
         module.catalogue(tmp_path, revision="a" * 40)
+
+
+def test_catalogue_when_menus_change_then_home_page_count_follows(tmp_path):
+    spec = importlib.util.spec_from_file_location(
+        "docs_build", ROOT / "src_docs/current_menus.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    folder = tmp_path / "Scripts/Reports"
+    folder.mkdir(parents=True)
+    (folder / "A.py").write_text("pass\n")
+    (folder / "B.py").write_text("pass\n")
+    home = tmp_path / "src_docs/md/index.md"
+    home.parent.mkdir(parents=True)
+    home.write_text(
+        "[100 current practical scripts](current/index.md), "
+        "[100 current menus](current/index.md), [42-page catalogue](x.md)\n"
+    )
+    module.catalogue(tmp_path, revision="a" * 40)
+    assert home.read_text() == (
+        "[2 current practical scripts](current/index.md), "
+        "[2 current menus](current/index.md), [42-page catalogue](x.md)\n"
+    )

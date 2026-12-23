@@ -20,15 +20,15 @@ Components, hints, guides, metric expressions, locked/automatic layers and
 unsafe automatic dependants are kept. Element names, notes and transforms,
 contour names, node names and raw flags are retained; selection flags clear.
 Custom node/contour properties are refused. Anchor coordinates use App;
-existing
-pin styles stay, new pins use name-derived styles. Anchor expressions, layer
+existing pin styles stay, new pins use name-derived styles. Anchor expressions, layer
 metadata, links and colour marks are not copied. Units per em must match.
-Mask replaces the mapped layer's mask. Destination + suffix refuses master
-renames; existing suffix names are kept. New names cannot contain @ or # or
+Mask copies only outlines to an embedded mask, keeping the owner's anchors
+and width. Separate service masks are kept. Destination + suffix refuses
+master renames and keeps existing suffix names. New names cannot contain @ or # or
 begin with |temp|, mask, img. or bw.. Capture allows 3 seconds plus
 one second per selected glyph/mapping; a timeout refuses the whole preview.
 Apply rechecks the displayed plan. Partial failures direct
-you to Edit > Undo. Setup: FontLab 9, Python 3.11, Fly, App>=0.2.150.dev0.
+you to Edit > Undo. Setup: FontLab 9, Python 3.11, Fly, App>=1.2.44.
 Independent behaviour rewrite of TR-CopyLayers.py, Vassil Kateliev / Karandash
 Type Foundry, kateliev/TypeRig, MPL-2.0. https://github.com/kateliev/TypeRig
 No upstream code, comments or assets copied. Implementation: Apache-2.0.
@@ -39,6 +39,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `4dd6bbfcc4002b366840803c59af6803f1f5f542a597c181cbde06a71d196c0c`
+SHA256: `7ff995ddafb5b6fe0c17aba6a1017afe093c9862b7d3ae88de3350f88f81cf78`
 
-[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/Tools/Copy%20Layers%20From%20Font.py)
+[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Tools/Copy%20Layers%20From%20Font.py)

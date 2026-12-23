@@ -21,7 +21,7 @@ launcher. The documentation build does not rerun these examples.
 ### QtExamples gst_pipeline/main
 
 - Source: [eyllanesc/QtExamples / others/gst_pipeline/main.py](https://github.com/eyllanesc/QtExamples/blob/a01fd7d10d45801b10876f94c07aaefb11bc2e12/others/gst_pipeline/main.py)
-- Port: [`ports/gstreamer/eyllanesc/main-a0ac1b252a14609e.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/gstreamer/eyllanesc/main-a0ac1b252a14609e.py)
+- Port: [`ports/gstreamer/eyllanesc/main-a0ac1b252a14609e.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/gstreamer/eyllanesc/main-a0ac1b252a14609e.py)
 - Implementation: **blocked**
 - Native acceptance: not run (blocked)
 - Licence: GPL-3.0-only

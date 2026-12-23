@@ -25,6 +25,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `421c1dc4a58aaf5ddd80199da698baef46e1cdc4c5793e3684c69981481ab684`
+SHA256: `3dcee684f6dd6ff95805c9c5a43cdd098ab25157d542f9273472602eba189476`
 
-[Python source at `001add22caf8`](https://github.com/fontlabcom/fontlab-python-examples/blob/001add22caf8157391226189a85e8c7645e2aecb/Scripts/GetGo%20Fonts/GetGo%20-%20Arabic%20Text%20Coverage.py)
+[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/GetGo%20Fonts/GetGo%20-%20Arabic%20Text%20Coverage.py)

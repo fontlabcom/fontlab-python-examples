@@ -24,7 +24,7 @@ launcher. The documentation build does not rerun these examples.
 ### Official codecs
 
 - Source: [pyqt/examples / src/pyqt-official/tools/codecs/codecs.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/tools/codecs/codecs.py)
-- Port: [`ports/tools/pyqt-official/codecs-19571722ed96aa9c.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/tools/pyqt-official/codecs-19571722ed96aa9c.py)
+- Port: [`ports/tools/pyqt-official/codecs-19571722ed96aa9c.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/tools/pyqt-official/codecs-19571722ed96aa9c.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run01.jsonl`)
 - Licence: Apache-2.0
@@ -39,7 +39,7 @@ examples.close("19571722ed96aa9c")
 ### Official customcompleter
 
 - Source: [pyqt/examples / src/pyqt-official/tools/customcompleter/customcompleter.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/tools/customcompleter/customcompleter.py)
-- Port: [`ports/tools/pyqt-official/customcompleter-10ef4dacb4db4080.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/tools/pyqt-official/customcompleter-10ef4dacb4db4080.py)
+- Port: [`ports/tools/pyqt-official/customcompleter-10ef4dacb4db4080.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/tools/pyqt-official/customcompleter-10ef4dacb4db4080.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run01.jsonl`)
 - Licence: Apache-2.0
@@ -54,7 +54,7 @@ examples.close("10ef4dacb4db4080")
 ### Official i18n
 
 - Source: [pyqt/examples / src/pyqt-official/tools/i18n/i18n.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/tools/i18n/i18n.py)
-- Port: [`ports/tools/pyqt-official/i18n-eca1cd9ef1528607.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/tools/pyqt-official/i18n-eca1cd9ef1528607.py)
+- Port: [`ports/tools/pyqt-official/i18n-eca1cd9ef1528607.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/tools/pyqt-official/i18n-eca1cd9ef1528607.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run01.jsonl`)
 - Licence: Apache-2.0
@@ -69,7 +69,7 @@ examples.close("eca1cd9ef1528607")
 ### Official regexp
 
 - Source: [pyqt/examples / src/pyqt-official/tools/regexp.py](https://github.com/pyqt/examples/blob/83eed0514582c8deb60d9e9e6bff31ceffe4eaeb/src/pyqt-official/tools/regexp.py)
-- Port: [`ports/tools/pyqt-official/regexp-626fd0acec74fd91.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/main/ports/tools/pyqt-official/regexp-626fd0acec74fd91.py)
+- Port: [`ports/tools/pyqt-official/regexp-626fd0acec74fd91.py`](https://github.com/fontlabcom/fontlab-python-examples/blob/15243e6bd4f43c057d19dc60ed2d6dfbe612d29d/ports/tools/pyqt-official/regexp-626fd0acec74fd91.py)
 - Implementation: **implemented**
 - Native acceptance: passed (commit `f358589`; workspace evidence `examples-cleanroom/review/run01.jsonl`)
 - Licence: Apache-2.0

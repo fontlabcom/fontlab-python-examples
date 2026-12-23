@@ -30,4 +30,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `6cc9aa7b8189b4cc0c6f21471b6c3a1e1b8525e5bbdfc9571976613aed7f5393`
 
-Local source: `Scripts/Font UI Lab/Feature Source and Proof.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Font%20UI%20Lab/Feature%20Source%20and%20Proof.py)

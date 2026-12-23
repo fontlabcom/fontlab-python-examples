@@ -46,4 +46,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `9017022e20f7ec0c57708743522d43dc4633e28a4651632e6a9e68de7ca10793`
 
-Local source: `Scripts/Reports/Sidebearing Direction Marker.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Reports/Sidebearing%20Direction%20Marker.py)

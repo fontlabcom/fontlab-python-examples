@@ -45,4 +45,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `450d3a10e58571b8c1f289dcad666cce9e02e10056cb76ab9f7bc4ebd4c5c906`
 
-Local source: `Scripts/Utilities/Text Holder.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Utilities/Text%20Holder.py)

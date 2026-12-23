@@ -32,4 +32,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `fda02b3cecf883ab97c39fb3a2d1f44ee0e5acb8d8e4926c412e643835ff6625`
 
-Local source: `Scripts/Font UI Lab/Interpolation Preview.py`. These bytes are uncommitted; no immutable source link is available.
+[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Font%20UI%20Lab/Interpolation%20Preview.py)

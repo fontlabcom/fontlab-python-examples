@@ -21,6 +21,11 @@ The stub uses [fontlab-instamix](https://github.com/fontlabcom/fontlab-python-in
 to install the packages and menu scripts; it installs Instamix first if needed.
 Restart FontLab after installation.
 
+If you also use [Scriptmix](https://github.com/fontlabcom/fontlab-python-scriptmix),
+update Scriptmix first and Examples second. Some scripts moved from Scriptmix
+to Examples. In the wrong order this installer stops and changes none of these
+scripts. Update Scriptmix, then open this `install.vfpy` again.
+
 Use FontLab's embedded Python 3.11 arm64 and supplied PythonQt, with
 `fontlab-fly`, `fontlab-fontlabapp>=1.2.44` and `fontlab-python-lessons` installed.
 Copy Layers From Font uses App’s Mask mode to copy outlines into embedded
