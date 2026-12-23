@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # Clean-room implementation from clean-room-specs/90721289b8108c4f.md
 # this_file: Scripts/Network/Datagram Sender.py
-"""Datagram Sender with an owned local peer; no external server or font needed."""
+"""Send one short message each second through the local network connection.
+
+It talks only to a peer inside this window; no server or font is needed.
+"""
 
 import socket
 from fontlab_python_lessons import qt_demos as S
@@ -71,6 +74,14 @@ def configure(s):
     s.keep("poll", poll)
 
 
+@S.fly_layout(
+    message="status",
+    actions=("Start",),
+    primary="Start",
+    help={
+        "Start": "Starts to send one message each second to this window.",
+    },
+)
 def build(qt):
     with Session(qt, TITLE, MAIN) as session:
         configure(session)

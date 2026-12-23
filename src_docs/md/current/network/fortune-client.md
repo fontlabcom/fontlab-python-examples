@@ -6,7 +6,10 @@ categories: ["Network"]
 
 # Fortune Client
 
-Fortune Client with an owned local peer; no external server or font needed.
+Ask a server for a short text without a thread: Qt tells the window when the
+answer is here.
+
+It talks only to a peer inside this window; no server or font is needed.
 
 Run **Network > Fortune Client** from FontLab's Scripts menu.
 
@@ -14,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `6c7dc0e362752b4d189865e6686d718075a0e2e3e1513188ac85248e49ae5275`
+SHA256: `c929453ab1e88abaf192d38e3f26ee794f3dbe9623e31018474db08eed533066`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Network/Fortune%20Client.py)
+Local source: `Scripts/Network/Fortune Client.py`. These bytes are uncommitted; no immutable source link is available.

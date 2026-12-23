@@ -6,7 +6,10 @@ categories: ["Drag And Drop"]
 
 # Deferred Picture Export
 
-Deferred Picture Export: modeless PythonQt demonstration; no font data is changed.
+Drag a picture to another program. The PNG file is made only when that
+program asks for it.
+
+No font data is changed.
 
 Run **Drag And Drop > Deferred Picture Export** from FontLab's Scripts menu.
 
@@ -14,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `e1e6e88a4c4883ab78e6feda6d1abeb8bbb62165e43bd1bc8d53d4169772f9c5`
+SHA256: `4caaee4908204cdef94d1a66defe0850cc6856c8e11f192cfbf49a532b7714a3`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Drag%20And%20Drop/Deferred%20Picture%20Export.py)
+Local source: `Scripts/Drag And Drop/Deferred Picture Export.py`. These bytes are uncommitted; no immutable source link is available.

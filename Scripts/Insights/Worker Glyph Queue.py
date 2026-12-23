@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # Original code; inspiration only (source grant unresolved; no code copied):
 # _reference/Belsepubi_naali/bin/pymodules/localscene/localscene.py:40
-"""Demonstrate worker glyph queue with owned sample data and modeless UI.
+"""Let a background thread check glyph names while the window stays quick.
+
+No font data is changed.
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 """
@@ -31,6 +33,15 @@ def _produce(incoming: Queue, stop: Event) -> None:
         incoming.put_nowait(("error", str(error)))
 
 
+@S.fly_layout(
+    actions=("stop", "start"),
+    primary="start",
+    help={
+        "start": "Starts the check of four sample names in the background.",
+        "stop": "Stops the check before it is finished.",
+        "log": "One line for each name that the thread has checked.",
+    },
+)
 def build(qt: Any) -> ExampleHandle:
     gui = qt.QtGui
     with S.Session(qt, "Worker sample glyph audit", gui.QWidget()) as session:

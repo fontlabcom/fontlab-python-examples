@@ -97,9 +97,61 @@ def host(monkeypatch, application):
     monkeypatch.setitem(sys.modules, "fly.ap", ap)
     monkeypatch.setitem(sys.modules, "fly.ap.core", core)
     monkeypatch.setitem(sys.modules, "fly.ap.core.scripting", scripting)
+    # The real Fly layout of App, over the same widgets; only the preview is a stand-in.
+    binding = ModuleType("PythonQt")
+    binding.QtCore, binding.QtGui = QtCore, gui
+    monkeypatch.setitem(sys.modules, "PythonQt", binding)
+    before = set(sys.modules)
+    layout = importlib.import_module("fontlabapp.fontui.fly")
+    windows = importlib.import_module("fontlabapp.fontui.fly_windows")
+    help_module = importlib.import_module("fontlabapp.qt.help")
+    monkeypatch.setattr(windows, "_main_window", lambda: None)
+    host_font = NS(current=None)
+    monkeypatch.setattr(layout.FlyWidget, "font", property(lambda self: host_font.current))
+    previews = []
+
+    class Preview(layout.Owned):
+        """Record what the lesson asks of its TText."""
+
+        def __init__(self, font, parent, mode):
+            super().__init__(parent)
+            self.font, self.mode, self.shown, self.layer = font, mode, None, None
+            self.cell, self.gone = None, False
+            previews.append(self)
+
+        def set_layer(self, layer):
+            self.layer = layer
+
+        def set_text(self, text):
+            self.shown = text
+
+        def load(self, name, layer):
+            self.shown, self.layer = name, layer
+
+        def highlight_cell(self, row):
+            self.cell = row
+
+        def close(self):
+            self.gone = True
+            super().close()
+
+    ui = ModuleType("fly.ap.ui")
+    ui.FlyWidget, ui.TText = layout.FlyWidget, Preview
+    fontui = ModuleType("fly.ap.fontui")
+    fontui.fly_windows = windows
+    ap_qt = ModuleType("fly.ap.qt")
+    ap_qt.__path__ = []
+    for name, module in (
+        ("fly.ap.ui", ui),
+        ("fly.ap.fontui", fontui),
+        ("fly.ap.qt", ap_qt),
+        ("fly.ap.qt.help", help_module),
+    ):
+        monkeypatch.setitem(sys.modules, name, module)
     for name in list(sys.modules):
         if name.startswith("fontlab_python_lessons.") and name.rsplit(".", 1)[-1] in {
             "_dialog",
+            "_hosting",
             "panels",
             "form_dialog",
             "ui",
@@ -114,7 +166,15 @@ def host(monkeypatch, application):
         dialogs.append(dialog)
         return dialog
 
-    yield NS(qt=qt, source=source, make=make, scripting=scripting, dialogs=dialogs)
+    yield NS(
+        qt=qt,
+        source=source,
+        make=make,
+        scripting=scripting,
+        dialogs=dialogs,
+        font=host_font,
+        previews=previews,
+    )
     for dialog in dialogs:
         try:
             dialog.close()
@@ -124,6 +184,9 @@ def host(monkeypatch, application):
     application.processEvents()
     for name in ("fontlabapp.core.scripting", "fontlabapp.glyphs.names.ui"):
         sys.modules.pop(name, None)
+    for name in set(sys.modules) - before:
+        if name.startswith("fontlabapp."):
+            del sys.modules[name]
 
 
 def test_name_filter_when_prefix_select_and_refresh_then_uses_real_ordered_names(host):
@@ -316,3 +379,82 @@ def test_launch_when_unknown_name_then_refuses_before_native_import():
 
     with pytest.raises(ValueError, match="Unknown lesson"):
         launch("unknown")
+
+
+def _inside(part):
+    """The list of a combo box and the field of a number box are not controls of their own."""
+    owner = part.parent()
+    while owner is not None and not isinstance(
+        owner, (QtWidgets.QComboBox, QtWidgets.QAbstractSpinBox)
+    ):
+        owner = owner.parent()
+    return owner is not None
+
+
+@pytest.mark.parametrize(
+    ("name", "main"),
+    [
+        ("glyph-name-filter", "Select Chosen Rows"),
+        ("glyph-metrics-model", "Refresh"),
+        ("glyph-metrics-form", "Preview Difference"),
+    ],
+)
+def test_lesson_when_open_then_bar_has_one_main_button_and_every_control_has_help(host, name, main):
+    dialog = host.make(name)
+    buttons = dialog.findChildren(QtWidgets.QPushButton)
+    assert [b.text for b in buttons if b.isDefault()] == [main]
+    assert dialog.close_button.isVisible() and dialog.refresh_button.isVisible()
+    kinds = ("QPushButton", "QLineEdit", "QComboBox", "QDoubleSpinBox", "QListView", "QTableView")
+    parts = [part for kind in kinds for part in dialog.findChildren(getattr(QtWidgets, kind))]
+    silent = [part for part in parts if not part.statusTip() and not _inside(part)]
+    assert silent == []
+    assert dialog._connections, "The open lesson owns its signals"
+    dialog.close()
+    assert dialog._connections == [] and dialog.fly.closed
+
+
+def test_preview_when_no_font_then_stays_hidden(host):
+    dialog = host.make("glyph-name-filter")
+    assert host.previews == [] and dialog.fly.preview_box.isHidden()
+
+
+def test_filter_preview_when_filtered_and_row_clicked_then_shows_and_marks_glyphs(host):
+    host.font.current = object()
+    dialog = host.make("glyph-name-filter")
+    preview = host.previews[0]
+    dialog.query.setText("a")
+    dialog.filter_button.click()
+    assert (preview.mode, preview.shown) == ("text", "/A/Aacute")
+    assert preview.layer == dialog.snapshot.master and not dialog.fly.preview_box.isHidden()
+    dialog.view.clicked.emit(dialog.model.index(1, 0))
+    assert preview.cell == 1
+
+
+def test_form_preview_when_glyph_chosen_then_shows_that_glyph(host):
+    host.font.current = object()
+    dialog = host.make("glyph-metrics-form")
+    dialog.glyph_name.setCurrentIndex(1)
+    assert host.previews[0].mode == "glyph"
+    assert host.previews[0].shown == host.source.names[1]
+
+
+def test_preview_when_font_closed_or_changed_then_replaced(host):
+    host.font.current = object()
+    dialog = host.make("glyph-metrics-model")
+    dialog.refresh_button.click()
+    assert len(host.previews) == 1, "The same font keeps its preview"
+    host.font.current = None
+    dialog.refresh_button.click()
+    assert host.previews[0].gone and dialog.fly.preview_box.isHidden()
+    host.font.current = object()
+    dialog.refresh_button.click()
+    assert len(host.previews) == 2 and dialog.fly.preview is host.previews[1]
+
+
+def test_launch_when_lesson_is_open_then_replaces_it_and_places_each_once(host):
+    first = host.make("glyph-name-filter")
+    second = host.make("glyph-name-filter")
+    assert first is not second and first.fly.closed
+    second.resize(900, 700)
+    second.fit()
+    assert second.width() == 900, "A window on screen keeps the user's size"

@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # Original code; inspiration only (no reference code copied):
 # _reference/jcfr_PythonQt/examples/PyGettingStarted/GettingStarted.py:21 — source licence unresolved; see catalog/insights.json.
-"""Demonstrate signal lifetime with owned sample data and modeless UI.
+"""Connect a button so that the connection ends with the window.
+
+No font data is changed.
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 """
@@ -13,6 +15,14 @@ from fontlab_python_lessons.qt_demos import ExampleHandle
 from fontlab_python_lessons import qt_demos as S
 
 
+@S.fly_layout(
+    message="label",
+    actions=("button",),
+    primary="button",
+    help={
+        "button": "Adds 10 units to a sample advance width. The font does not change.",
+    },
+)
 def build(qt: Any) -> ExampleHandle:
     gui = qt.QtGui
     with S.Session(qt, "Advance preview — tracked signals", gui.QWidget()) as session:

@@ -1,13 +1,16 @@
 # SPDX-License-Identifier: Apache-2.0
 # Clean-room implementation from clean-room-specs/c997677a2bdb4f34.md
 # this_file: Scripts/Rich Text/Order Letter Form.py
-"""Order Letter Form in a retained modeless FontLab panel. Setup: Lessons and Fly App."""
+"""Fill in an order form and get a formatted letter that you can print.
+
+Setup: Lessons and Fly App.
+"""
 
 from contextlib import contextmanager
 from pathlib import Path
 from tempfile import mkdtemp
 
-from fontlab_python_lessons.qt_demos import ExampleHandle
+from fontlab_python_lessons.qt_demos import ExampleHandle, fly_layout
 
 
 def value(obj, name):
@@ -92,10 +95,20 @@ def letter(name, address, counts, offers):
     )
 
 
+@fly_layout(
+    actions=("Print", "New"),
+    primary="New",
+    message="status",
+    help={
+        "New": "Opens the order form. Its data makes a new letter.",
+        "Print": "Prints the letter to a file in the folder of this example.",
+    },
+)
 def build(qt):
     gui = qt.QtGui
     with owned(qt, "Order letters") as (handle, layout):
         tabs = gui.QTabWidget(handle.widget)
+        tabs.setMinimumSize(380, 260)
         layout.addWidget(tabs)
         state = {"letters": 0, "dirty": False, "closing": False}
         handle.controls["can_close"] = lambda: not state["dirty"]
@@ -234,6 +247,7 @@ def build(qt):
             create=create,
             cancel=cancel,
             printer=printer,
+            status=status,
         )
         handle.inspect_ui = lambda: {
             "letters": state["letters"],

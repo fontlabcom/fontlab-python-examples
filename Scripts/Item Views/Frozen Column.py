@@ -2,11 +2,19 @@
 # Clean-room implementation from clean-room-specs/c98ae8ac71886586.md
 # this_file: Scripts/Item Views/Frozen Column.py
 
-"""Frozen Column: modeless PythonQt demonstration; no font data is changed."""
+"""Keep the first column of a table in view while you scroll to the right.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
 
+@S.fly_layout(
+    help={
+        "*": "Scroll to the right: the names stay in place.",
+    },
+)
 def build(qt):
     with S.Session(qt, "Frozen leading column") as s:
         s.vertical()

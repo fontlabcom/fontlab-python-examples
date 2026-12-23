@@ -6,7 +6,10 @@ categories: ["Network"]
 
 # Queued Worker Chat
 
-Queued Worker Chat: compare bounded message delivery through a local UDP peer.
+Chat with yourself: a thread puts the messages in a queue and the window
+reads them.
+
+No font data is changed.
 
 Run **Network > Queued Worker Chat** from FontLab's Scripts menu.
 
@@ -14,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `04c91e7f756514b913ddd708b081b0b7cae2fd27038ffaa4c0b784521d2e1663`
+SHA256: `d1a84d8a28281a2fdf91972b6f717b4625a5e5dc748993f208a248544182a306`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Network/Queued%20Worker%20Chat.py)
+Local source: `Scripts/Network/Queued Worker Chat.py`. These bytes are uncommitted; no immutable source link is available.

@@ -1,7 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 # Clean-room implementation from clean-room-specs/fbb4e3c7288fed7c.md
 # this_file: Scripts/Network/Fortune Client.py
-"""Fortune Client with an owned local peer; no external server or font needed."""
+"""Ask a server for a short text without a thread: Qt tells the window when the
+answer is here.
+
+It talks only to a peer inside this window; no server or font is needed.
+"""
 
 import queue
 import socket
@@ -204,6 +208,21 @@ def configure(s):
     s.keep("cancel", cancel)
 
 
+@S.fly_layout(
+    message="status",
+    actions=("Get Fortune",),
+    primary="Get Fortune",
+    rows=(("host", "port"),),
+    captions={
+        "host": "Host",
+        "port": "Port",
+    },
+    help={
+        "host": "The address of the server inside this window. Other addresses are refused.",
+        "port": "The port of the server inside this window. Other ports are refused.",
+        "Get Fortune": "Asks the server for one short text and shows it in the status line.",
+    },
+)
 def build(qt):
     with Session(qt, TITLE, MAIN) as session:
         configure(session)

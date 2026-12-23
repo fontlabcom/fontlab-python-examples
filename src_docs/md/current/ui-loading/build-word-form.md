@@ -6,7 +6,10 @@ categories: ["UI Loading"]
 
 # Build Word Form
 
-Build Word Form. Setup: FontLab 9, Fly App and Lessons; no font needed.
+A form with a word list, built in Python. Compare it with the two Load Word
+Form examples.
+
+Setup: FontLab 9, Fly App and Lessons; no font needed.
 
 Run **UI Loading > Build Word Form** from FontLab's Scripts menu.
 
@@ -14,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `1c749808b0d68d206b4c6a0b6485ef7b779e00faac4941f93ea2724ccc2726c0`
+SHA256: `1cbdfa1291a89a04bdb88c7cd053a2605245443704f4b4c02e1c64fe823b3fbc`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/UI%20Loading/Build%20Word%20Form.py)
+Local source: `Scripts/UI Loading/Build Word Form.py`. These bytes are uncommitted; no immutable source link is available.

@@ -2,13 +2,22 @@
 # SPDX-License-Identifier: MIT
 # Adapted from Michael Herrmann's pyqt/examples, src/04 PyQt Signals and Slots/main.py.
 # See ports/pyqt-examples-LICENSE.md and catalog/ports.json for exact provenance.
-"""Original Click-to-alert behavior with asynchronous, example-window modality."""
+"""A button that opens a message. The rest of FontLab stays usable.
+
+No font data is changed.
+"""
 
 from typing import Any
 
-from fontlab_python_lessons.qt_demos import ExampleHandle
+from fontlab_python_lessons.qt_demos import ExampleHandle, fly_layout
 
 
+@fly_layout(
+    primary="Click",
+    help={
+        "*": "Opens a short message over this window.",
+    },
+)
 def build(qt: Any) -> ExampleHandle:
     button = qt.QtGui.QPushButton("Click")
     handle = ExampleHandle(button, lambda: _snapshot(handle))

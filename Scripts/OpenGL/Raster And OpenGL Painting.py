@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # Clean-room implementation from clean-room-specs/c82d1af7d1a7b0cf.md
 # this_file: Scripts/OpenGL/Raster And OpenGL Painting.py
-"""Compare the same animated QPainter scene on raster and OpenGL surfaces."""
+"""The same moving drawing twice: painted by Qt and painted by OpenGL.
+
+No font data is changed.
+"""
 
 from contextlib import contextmanager
 from fontlab_python_lessons import qt_demos as S
@@ -76,10 +79,14 @@ def build(qt):
         format = gui.QSurfaceFormat()
         format.setSamples(4)
         gl.setFormat(format)
-        layout.addWidget(gui.QLabel("QWidget renderer", handle.widget))
-        layout.addWidget(raster)
-        layout.addWidget(gui.QLabel("QOpenGLWidget renderer", handle.widget))
-        layout.addWidget(gl)
+        pair = gui.QHBoxLayout()
+        layout.addLayout(pair, 1)
+        for name, face in (("QWidget renderer", raster), ("QOpenGLWidget renderer", gl)):
+            side = gui.QVBoxLayout()
+            pair.addLayout(side, 1)
+            side.addWidget(gui.QLabel(name, handle.widget))
+            face.setMinimumSize(250, 250)
+            side.addWidget(face, 1)
 
         def advance():
             state["phase"] = (state["phase"] + 1) % 100000

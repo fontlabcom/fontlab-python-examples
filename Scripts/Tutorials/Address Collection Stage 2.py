@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # Clean-room implementation from clean-room-specs/55bcde890cd77ed7.md
 # this_file: Scripts/Tutorials/Address Collection Stage 2.py
-"""Address Collection Stage 2 in a retained modeless FontLab panel. Setup: Lessons and Fly App."""
+"""Stage 2 of 7: add contacts and keep them in memory.
+
+Setup: Lessons and Fly App.
+"""
 
 TITLE = "Address collection — stage 2"
 MAIN = False
@@ -10,7 +13,7 @@ STAGE = 2
 from pathlib import Path
 from tempfile import mkdtemp
 
-from fontlab_python_lessons.qt_demos import ExampleHandle
+from fontlab_python_lessons.qt_demos import ExampleHandle, fly_layout
 
 
 def value(obj, name):
@@ -160,6 +163,17 @@ class Session:
         return self.handle
 
 
+@fly_layout(
+    rows=(("Add", "Submit", "Cancel"),),
+    primary="Add",
+    help={
+        "name": "The name of the contact. Click Add or Edit first; then you can type here.",
+        "address": "The address of the contact, on as many lines as you need.",
+        "Add": "Empties the fields for a new contact. Submit keeps it, Cancel drops it.",
+        "Submit": "Keeps the contact that you typed or edited.",
+        "Cancel": "Drops what you typed and shows the previous contact again.",
+    },
+)
 def build(qt):
     session = Session(qt, TITLE, MAIN)
     try:

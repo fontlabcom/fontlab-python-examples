@@ -2,12 +2,31 @@
 # Adapted from Michael Herrmann, pyqt/examples: src/11 PyQt Thread example/02_multithreaded.py.
 # Modified for FontLab PythonQt; see ports/pyqt-examples-LICENSE.md and catalog/ports.json.
 # this_file: Scripts/Network/Worker Thread Chat.py
-"""Worker Thread Chat: compare bounded message delivery through a local UDP peer."""
+"""Chat with yourself: a background thread receives the messages.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 from fontlab_python_lessons.network_demos import build_chat
 
 
+@S.fly_layout(
+    message="notice",
+    actions=("send",),
+    primary="send",
+    rows=(("name", "message"),),
+    captions={
+        "name": "Name",
+        "message": "Message",
+    },
+    help={
+        "name": "The name that appears before your messages.",
+        "message": "The text to send. Press Return or click Send.",
+        "messages": "The messages that came back through the local connection.",
+        "send": "Sends the message to this window through a local connection.",
+    },
+)
 def build(qt):
     return build_chat(qt, "multithreaded")
 

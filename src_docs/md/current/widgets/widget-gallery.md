@@ -6,7 +6,10 @@ categories: ["Widgets"]
 
 # Widget Gallery
 
-Show widget gallery using FontLab PythonQt; no font data is changed.
+The most common Qt controls in one window. Choose a style to compare how
+they look.
+
+No font data is changed.
 
 Run **Widgets > Widget Gallery** from FontLab's Scripts menu.
 
@@ -14,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `949c4c0cefe2bdfc5b40f2e5481d97c364b39e2c7389af2e26ac95e40b7dc98d`
+SHA256: `b6023221f32c228e2738c5988e5ab487931b951f57a674c9f08b1649d07bfd77`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Widgets/Widget%20Gallery.py)
+Local source: `Scripts/Widgets/Widget Gallery.py`. These bytes are uncommitted; no immutable source link is available.

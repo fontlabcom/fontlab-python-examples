@@ -2,7 +2,10 @@
 # SPDX-License-Identifier: MIT
 # Adapted from Michael Herrmann's pyqt/examples, src/01 PyQt QLabel/main.py.
 # See ports/pyqt-examples-LICENSE.md and catalog/ports.json for exact provenance.
-"""Original Hello World QLabel, using FontLab's existing application loop."""
+"""The smallest example: a text in a window.
+
+No font data is changed.
+"""
 
 from typing import Any
 

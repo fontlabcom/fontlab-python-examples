@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # Clean-room implementation from clean-room-specs/aad57160cfd51894.md
 # this_file: Scripts/Network/Fortune Server.py
-"""Fortune Server with an owned local peer; no external server or font needed."""
+"""A small server that sends a short text to each client on this computer.
+
+It talks only to a peer inside this window; no server or font is needed.
+"""
 
 import queue
 import socket
@@ -204,6 +207,9 @@ def configure(s):
     s.keep("cancel", cancel)
 
 
+@S.fly_layout(
+    message="status",
+)
 def build(qt):
     with Session(qt, TITLE, MAIN) as session:
         configure(session)

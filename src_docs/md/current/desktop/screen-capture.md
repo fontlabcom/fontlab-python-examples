@@ -6,7 +6,9 @@ categories: ["Desktop"]
 
 # Screen Capture
 
-Screen Capture: modeless PythonQt demonstration; no font data is changed.
+Take a picture of the main screen, after a delay if you like, and save it.
+
+No font data is changed.
 
 Run **Desktop > Screen Capture** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `63f4403d735497a21ec31b266d447bf5970edde58953144c0d17fb1598de5870`
+SHA256: `fa9352bd3755837372023a4673419805870d88ef81fe6ca51db9a0e83dd6776b`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Desktop/Screen%20Capture.py)
+Local source: `Scripts/Desktop/Screen Capture.py`. These bytes are uncommitted; no immutable source link is available.

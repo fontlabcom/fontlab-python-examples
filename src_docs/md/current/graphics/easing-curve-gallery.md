@@ -6,7 +6,10 @@ categories: ["Graphics"]
 
 # Easing Curve Gallery
 
-Show easing curve gallery using FontLab PythonQt; no font data is changed.
+See how each easing curve moves an object. Choose a curve, a path and its
+settings.
+
+No font data is changed.
 
 Run **Graphics > Easing Curve Gallery** from FontLab's Scripts menu.
 
@@ -14,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `a5f86600fbbe0e84829f48994363af4e2a2a302f83a103a8870ea539224d5d6c`
+SHA256: `c516d1f845de8d59fa7374f03f8c8493f14d4e7de685cb8440e0fcb91932b592`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Graphics/Easing%20Curve%20Gallery.py)
+Local source: `Scripts/Graphics/Easing Curve Gallery.py`. These bytes are uncommitted; no immutable source link is available.

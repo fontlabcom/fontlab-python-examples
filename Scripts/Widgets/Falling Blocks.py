@@ -2,7 +2,11 @@
 # Clean-room implementation from clean-room-specs/e63bffc17abf2fde.md
 # this_file: Scripts/Widgets/Falling Blocks.py
 
-"""Show falling blocks using FontLab PythonQt; no font data is changed."""
+"""A small game: move and turn the falling blocks with the arrow keys until a
+line is full.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
@@ -95,6 +99,17 @@ class Game:
         self.place(distance)
 
 
+@S.fly_layout(
+    picture="canvas",
+    height=400,
+    actions=("pause", "start"),
+    primary="start",
+    rows=(("next_preview", "score", "level", "lines"),),
+    help={
+        "start": "Starts a new game. Then use the arrow keys.",
+        "pause": "Stops the game for a moment. Click again to go on.",
+    },
+)
 def build(qt):
     with S.Session(qt, "Falling blocks") as s:
         s.vertical()
@@ -113,6 +128,7 @@ def build(qt):
 
         def paint(p, w, h):
             size = max(1, min(w // 10, h // 22))
+            p.translate((w - 10 * size) // 2, 0)
             cells = [list(row) for row in game.board]
             if game.playing:
                 for dx, dy in game.shape:
@@ -156,7 +172,7 @@ def build(qt):
                 pieces=game.pieces,
             )
             pix = s.g.QPixmap(100, 60)
-            pix.fill(s.g.QColor("#ffffff"))
+            pix.fill(s.g.QColor(0, 0, 0, 0))
             p = s.g.QPainter(pix)
             try:
                 p.setBrush(s.g.QColor(colors[game.next + 1]))

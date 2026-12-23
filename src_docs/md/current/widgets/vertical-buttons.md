@@ -6,7 +6,9 @@ categories: ["Widgets"]
 
 # Vertical Buttons
 
-Original two buttons, arranged Top then Bottom in QVBoxLayout.
+Two buttons in a vertical layout, one above the other.
+
+No font data is changed.
 
 Run **Widgets > Vertical Buttons** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `e4cbd9b6610f458b9e420ad85dd2b0adca91457fb8164a4f1fb2418c1e3f83ff`
+SHA256: `ed6c6ffb8043d9596ba1e56619540ce845c9d574175bc197155f64ac86d4706e`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Widgets/Vertical%20Buttons.py)
+Local source: `Scripts/Widgets/Vertical Buttons.py`. These bytes are uncommitted; no immutable source link is available.

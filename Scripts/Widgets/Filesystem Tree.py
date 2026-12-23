@@ -2,14 +2,22 @@
 # SPDX-License-Identifier: MIT
 # Adapted from Michael Herrmann, pyqt/examples: src/12 QTreeView example in Python/main.py.
 # See ports/pyqt-examples-LICENSE.md and catalog/ports.json for provenance.
-"""Show filesystem tree using FontLab PythonQt; no font data is changed."""
+"""Show your home folder as a tree.
+
+No font data is changed.
+"""
 
 from pathlib import Path
 from typing import Any
 
-from fontlab_python_lessons.qt_demos import ExampleHandle
+from fontlab_python_lessons.qt_demos import ExampleHandle, fly_layout
 
 
+@fly_layout(
+    help={
+        "*": "Click a triangle to open a folder. Nothing can be changed here.",
+    },
+)
 def build(qt: Any) -> ExampleHandle:
     view = qt.QtGui.QTreeView()
     model = qt.QtGui.QDirModel(view)

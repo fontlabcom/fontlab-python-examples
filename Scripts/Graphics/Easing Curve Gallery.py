@@ -2,11 +2,15 @@
 # Clean-room implementation from clean-room-specs/bd6c8feb783ba845.md
 # this_file: Scripts/Graphics/Easing Curve Gallery.py
 
-"""Show easing curve gallery using FontLab PythonQt; no font data is changed."""
+"""See how each easing curve moves an object. Choose a curve, a path and its
+settings.
+
+No font data is changed.
+"""
 
 from contextlib import contextmanager
 
-from fontlab_python_lessons.qt_demos import ExampleHandle
+from fontlab_python_lessons.qt_demos import ExampleHandle, fly_layout
 
 
 def value(obj, name):
@@ -113,6 +117,24 @@ CURVES = (
 )
 
 
+@fly_layout(
+    picture="view",
+    height=230,
+    rows=(("path", "period", "amplitude", "overshoot"),),
+    captions={
+        "path": "Path",
+        "period": "Period",
+        "amplitude": "Amplitude",
+        "overshoot": "Overshoot",
+    },
+    help={
+        "curves": "Click a curve to see its movement in the picture.",
+        "path": "The way the object takes: a straight line or a circle.",
+        "period": "The length of one swing. Only elastic curves use it.",
+        "amplitude": "The size of the swing. Only elastic and bounce curves use it.",
+        "overshoot": "How far the object goes past the end. Only the Back curves use it.",
+    },
+)
 def build(qt):
     core, gui = qt.QtCore, qt.QtGui
     with owned(qt, "Easing gallery") as (handle, layout):
@@ -127,7 +149,6 @@ def build(qt):
         layout.addWidget(path)
         controls = {}
         for name, initial in (("period", 0.3), ("amplitude", 1.0), ("overshoot", 1.7)):
-            layout.addWidget(gui.QLabel(name, handle.widget))
             spin = gui.QDoubleSpinBox(handle.widget)
             spin.setRange(0.01, 10.0)
             spin.setSingleStep(0.1)

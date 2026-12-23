@@ -6,7 +6,9 @@ categories: ["Insights"]
 
 # Owned Dock
 
-Demonstrate owned dock with owned sample data and modeless UI.
+Show and hide a dock panel inside a window of your own.
+
+No font data is changed.
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 
@@ -16,6 +18,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `eb894c1101d005064f1be61c584c941cd0e0b42d93dffc0f3dd1451c6ac1936e`
+SHA256: `2270a4f5e3681a9c09c8e86abf3a9befd2b154cc87497f27ee08b975671bc309`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Insights/Owned%20Dock.py)
+Local source: `Scripts/Insights/Owned Dock.py`. These bytes are uncommitted; no immutable source link is available.

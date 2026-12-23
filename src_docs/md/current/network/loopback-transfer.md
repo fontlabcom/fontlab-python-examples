@@ -6,7 +6,9 @@ categories: ["Network"]
 
 # Loopback Transfer
 
-Loopback Transfer with an owned local peer; no external server or font needed.
+Send 50 MB from this window to itself and watch both ends.
+
+It talks only to a peer inside this window; no server or font is needed.
 
 Run **Network > Loopback Transfer** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `2c83272fbf2eddb63a433d4be62a7fd1a4cb57d77a41f89ef8ebee6489bd258e`
+SHA256: `ee4dc967587ec11414eb7bd456151155da20b1fb3d44572c4cbbc43a813cc0cc`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Network/Loopback%20Transfer.py)
+Local source: `Scripts/Network/Loopback Transfer.py`. These bytes are uncommitted; no immutable source link is available.

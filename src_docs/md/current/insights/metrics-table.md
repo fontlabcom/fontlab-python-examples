@@ -6,7 +6,9 @@ categories: ["Insights"]
 
 # Metrics Table
 
-Demonstrate metrics table with owned sample data and modeless UI.
+Show glyph metrics with a table model of your own.
+
+No font data is changed.
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 
@@ -16,6 +18,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `8285191e5cbf0f75ad16d68d7a886c0fd399faa988a7f02e9a09dbf4559286db`
+SHA256: `844c179f37fa253c85678af909a83e7b15fa9b95108ac9336a7f8b15b5d5d698`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Insights/Metrics%20Table.py)
+Local source: `Scripts/Insights/Metrics Table.py`. These bytes are uncommitted; no immutable source link is available.

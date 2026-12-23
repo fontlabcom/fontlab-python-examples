@@ -6,7 +6,9 @@ categories: ["Network"]
 
 # Datagram Receiver
 
-Datagram Receiver with an owned local peer; no external server or font needed.
+Receive short messages that arrive through the local network connection.
+
+It talks only to a peer inside this window; no server or font is needed.
 
 Run **Network > Datagram Receiver** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `ca91677e4601a852f365ce1de03399137c816f1a05e0651e4e0c73ddd289edb0`
+SHA256: `a90e5fef7a57ab23638c50162156c54ddf55e4d2ebc8eb7e592070157a377eb0`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Network/Datagram%20Receiver.py)
+Local source: `Scripts/Network/Datagram Receiver.py`. These bytes are uncommitted; no immutable source link is available.

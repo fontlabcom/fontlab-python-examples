@@ -169,6 +169,9 @@ def attach_peer(s, serve):
     s.handle.cleanup.append(peer.close)
     s.keep("peer", peer)
     peer.start()
+    # FontLab holds the interpreter lock between Python calls. A short sleep lets the
+    # peer's thread run; without it no request is ever answered.
+    s.timer("peer_turn", lambda: time.sleep(0.002), 10)
     s.state["endpoint"] = [peer.host, peer.port]
     return peer
 
@@ -309,7 +312,10 @@ def build_chat(qt, variant):
         text = s.keep("messages", s.g.QPlainTextEdit(s.window))
         text.setReadOnly(True)
         s.add(text)
-        status = s.label("Messages travel only to this panel's loopback socket.")
+        status = s.keep(
+            "notice",
+            s.label("Messages travel only to this panel's loopback socket."),
+        )
         receiver = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         s.h.cleanup.append(receiver.close)
         receiver.bind(("127.0.0.1", 0))

@@ -2,13 +2,21 @@
 # SPDX-License-Identifier: MIT
 # Adapted from Michael Herrmann's pyqt/examples, src/03 QVBoxLayout PyQt6/main.py.
 # See ports/pyqt-examples-LICENSE.md and catalog/ports.json for exact provenance.
-"""Original two buttons, arranged Top then Bottom in QVBoxLayout."""
+"""Two buttons in a vertical layout, one above the other.
+
+No font data is changed.
+"""
 
 from typing import Any
 
-from fontlab_python_lessons.qt_demos import ExampleHandle
+from fontlab_python_lessons.qt_demos import ExampleHandle, fly_layout
 
 
+@fly_layout(
+    help={
+        "*": "A sample button. It does nothing.",
+    },
+)
 def build(qt: Any) -> ExampleHandle:
     window = qt.QtGui.QWidget()
     buttons = []

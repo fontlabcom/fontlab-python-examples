@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # Clean-room implementation from clean-room-specs/e1f313d96e43adff.md
 # this_file: Scripts/Tutorials/Address Collection Stage 1.py
-"""Address Collection Stage 1 in a retained modeless FontLab panel. Setup: Lessons and Fly App."""
+"""Stage 1 of 7: a window with two fields and their labels.
+
+Setup: Lessons and Fly App.
+"""
 
 TITLE = "Address collection — stage 1"
 MAIN = False
@@ -10,7 +13,7 @@ STAGE = 1
 from pathlib import Path
 from tempfile import mkdtemp
 
-from fontlab_python_lessons.qt_demos import ExampleHandle
+from fontlab_python_lessons.qt_demos import ExampleHandle, fly_layout
 
 
 def value(obj, name):
@@ -160,6 +163,12 @@ class Session:
         return self.handle
 
 
+@fly_layout(
+    help={
+        "name": "The name of the contact. Click Add or Edit first; then you can type here.",
+        "address": "The address of the contact, on as many lines as you need.",
+    },
+)
 def build(qt):
     session = Session(qt, TITLE, MAIN)
     try:

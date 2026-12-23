@@ -2,11 +2,14 @@
 # Clean-room implementation from clean-room-specs/de30d23621025fe6.md
 # this_file: Scripts/Graphics/Animated App Chooser.py
 
-"""Show animated app chooser using FontLab PythonQt; no font data is changed."""
+"""Click a picture: it grows to the middle while the others move aside.
+
+No font data is changed.
+"""
 
 from contextlib import contextmanager
 
-from fontlab_python_lessons.qt_demos import ExampleHandle
+from fontlab_python_lessons.qt_demos import ExampleHandle, fly_layout
 
 
 @contextmanager
@@ -88,6 +91,13 @@ def animate_property(qt, handle, machine, obj, prop, duration=700, pause=0):
     return motion
 
 
+@fly_layout(
+    picture="view",
+    height=360,
+    help={
+        "*": "Click to bring this picture to the middle.",
+    },
+)
 def build(qt):
     core, gui = qt.QtCore, qt.QtGui
     with owned(qt, "Application selector") as (handle, layout):

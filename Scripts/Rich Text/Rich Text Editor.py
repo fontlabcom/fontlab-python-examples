@@ -1,13 +1,16 @@
 # SPDX-License-Identifier: Apache-2.0
 # Clean-room implementation from clean-room-specs/b34b2f696a977e74.md
 # this_file: Scripts/Rich Text/Rich Text Editor.py
-"""Rich Text Editor in a retained modeless FontLab panel. Setup: Lessons and Fly App."""
+"""A text editor with fonts, sizes, colours, lists and pictures.
+
+Setup: Lessons and Fly App.
+"""
 
 from contextlib import contextmanager
 from pathlib import Path
 from tempfile import mkdtemp
 
-from fontlab_python_lessons.qt_demos import ExampleHandle
+from fontlab_python_lessons.qt_demos import ExampleHandle, fly_layout
 
 
 def value(obj, name):
@@ -99,6 +102,16 @@ import re
 import shutil
 
 
+@fly_layout(
+    message="status",
+    help={
+        "family": "The font of the selected text.",
+        "size": "The size of the selected text in points.",
+        "styles": "Makes the paragraph a list or a heading.",
+        "editor": "Type and format text here.",
+        "*": "Formats the selected text, as the menu command with this name.",
+    },
+)
 def build(qt):
     core, gui = qt.QtCore, qt.QtGui
     with owned(qt, "Rich editor") as (handle, layout):

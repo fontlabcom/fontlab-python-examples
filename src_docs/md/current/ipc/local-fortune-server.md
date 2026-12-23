@@ -6,7 +6,9 @@ categories: ["IPC"]
 
 # Local Fortune Server
 
-Local Fortune Server. Setup: FontLab 9, Fly App and Lessons; no font needed.
+A small server that sends short texts through a local socket.
+
+Setup: FontLab 9, Fly App and Lessons; no font needed.
 
 Run **IPC > Local Fortune Server** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `7ddae6303e4fa12252ffcae58c3fc9872099edd63d73901e91c1db4f1b96c858`
+SHA256: `cb606f447ef03423b1006d1e51421c728f6c9f7258d14addda6e9a78289dac2a`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/IPC/Local%20Fortune%20Server.py)
+Local source: `Scripts/IPC/Local Fortune Server.py`. These bytes are uncommitted; no immutable source link is available.

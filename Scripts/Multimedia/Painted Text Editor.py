@@ -2,11 +2,28 @@
 # Adapted from Michael Herrmann, pyqt/examples: src/10 QPainter Python example/main.py.
 # See ports/pyqt-examples-LICENSE.md and catalog/ports.json for provenance.
 # this_file: Scripts/Multimedia/Painted Text Editor.py
-"""Paint click marks over an editable document; save new UTF-8 files safely."""
+"""Paint on top of a text field: click the text to leave marks, and go on
+typing.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
 
+@S.fly_layout(
+    message="status",
+    actions=("discard", "open", "save"),
+    primary="save",
+    rows=(("clear_marks",),),
+    help={
+        "open": "Opens a text file in UTF-8. Save or drop your own text first.",
+        "save": "Saves the text as a new file. It never replaces an existing file.",
+        "discard": "Drops your unsaved edits, so that the window can close.",
+        "clear_marks": "Removes the painted marks. The text stays.",
+        "text": "Type here. A click leaves a mark that is not part of the text.",
+    },
+)
 def build(qt):
     with S.Session(qt, "Painted Text Editor") as s:
         s.vertical()
@@ -39,7 +56,10 @@ def build(qt):
             lambda: (holes.clear(), text.viewport().update()),
         )
         s.add(text)
-        status = s.label("Open a UTF-8 file or type text. Save creates a new file.")
+        status = s.keep(
+            "status",
+            s.label("Open a UTF-8 file or type text. Save creates a new file."),
+        )
 
         def open_file(path):
             if text.document().isModified():

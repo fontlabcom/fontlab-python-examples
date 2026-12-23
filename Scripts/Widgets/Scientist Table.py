@@ -2,11 +2,14 @@
 # SPDX-License-Identifier: MIT
 # Adapted from Michael Herrmann, pyqt/examples: src/14 QAbstractTableModel example/main.py.
 # See ports/pyqt-examples-LICENSE.md and catalog/ports.json for provenance.
-"""Show scientist table using FontLab PythonQt; no font data is changed."""
+"""A table with three scientists and what they are known for.
+
+No font data is changed.
+"""
 
 from typing import Any
 
-from fontlab_python_lessons.qt_demos import ExampleHandle
+from fontlab_python_lessons.qt_demos import ExampleHandle, fly_layout
 
 HEADERS = ["Scientist name", "Birthdate", "Contribution"]
 ROWS = [
@@ -16,6 +19,11 @@ ROWS = [
 ]
 
 
+@fly_layout(
+    help={
+        "*": "Drag a column edge to make a column wider.",
+    },
+)
 def build(qt: Any) -> ExampleHandle:
     core = qt.QtCore
 

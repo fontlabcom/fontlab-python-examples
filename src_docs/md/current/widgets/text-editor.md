@@ -6,7 +6,10 @@ categories: ["Widgets"]
 
 # Text Editor
 
-Edit UTF-8 text and save new files; refuse Close while edits are unsaved.
+A small text editor that asks you to save or drop your text before it
+closes.
+
+No font data is changed.
 
 Run **Widgets > Text Editor** from FontLab's Scripts menu.
 
@@ -14,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `e68523dbc19fc2b57c92b20e6f6ff9c3402d87edda454777f70f73f20948803d`
+SHA256: `77a209f4654d1108c56994bc2a452d5b54d1cbda204539e4c8304aac2d0eeaf7`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Widgets/Text%20Editor.py)
+Local source: `Scripts/Widgets/Text Editor.py`. These bytes are uncommitted; no immutable source link is available.

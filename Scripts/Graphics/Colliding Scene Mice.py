@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # Clean-room implementation from clean-room-specs/fcfaf9667206bbd6.md
 # this_file: Scripts/Graphics/Colliding Scene Mice.py
-"""Show colliding scene mice using FontLab PythonQt; no font data is changed."""
+"""Mice run around by themselves and keep away from each other.
+
+No font data is changed.
+"""
 
 TITLE = "Moving scene"
 MAIN = False
@@ -10,7 +13,7 @@ KIND = "mice"
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from fontlab_python_lessons.qt_demos import ExampleHandle
+from fontlab_python_lessons.qt_demos import ExampleHandle, fly_layout
 
 
 def value(obj, name):
@@ -160,6 +163,10 @@ class Session:
         return self.handle
 
 
+@fly_layout(
+    picture="view",
+    height=400,
+)
 def build(qt):
     session = Session(qt, TITLE, MAIN)
     try:

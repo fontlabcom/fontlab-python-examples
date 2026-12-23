@@ -6,7 +6,9 @@ categories: ["Network"]
 
 # Local Tile Map
 
-Local Tile Map with an owned local peer; no external server or font needed.
+A map made of small tiles that load as you move. Drag the map to move it.
+
+It talks only to a peer inside this window; no server or font is needed.
 
 Run **Network > Local Tile Map** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `39e243751810a8f5483a8b5c3dd0c1550f15b53b82f26d285bad4078e4e40571`
+SHA256: `28d7067de1cd35020de1ca88dac50a631e6121e8ecc665c76a18d2958ddab27c`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Network/Local%20Tile%20Map.py)
+Local source: `Scripts/Network/Local Tile Map.py`. These bytes are uncommitted; no immutable source link is available.

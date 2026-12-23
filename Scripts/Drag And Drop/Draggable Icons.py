@@ -2,7 +2,10 @@
 # Clean-room implementation from clean-room-specs/5781fa4ba55c884f.md
 # this_file: Scripts/Drag And Drop/Draggable Icons.py
 
-"""Draggable Icons: modeless PythonQt demonstration; no font data is changed."""
+"""Drag the icons within a panel, or from one panel to the other.
+
+No font data is changed.
+"""
 
 TITLE = "Drag tiles"
 MAIN = False

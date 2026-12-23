@@ -6,7 +6,9 @@ categories: ["Tutorials"]
 
 # Address Collection Stage 1
 
-Address Collection Stage 1 in a retained modeless FontLab panel. Setup: Lessons and Fly App.
+Stage 1 of 7: a window with two fields and their labels.
+
+Setup: Lessons and Fly App.
 
 Run **Tutorials > Address Collection Stage 1** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `dd7c3600726ebd1f0a9f375828b2cde2867336297197d9134dda6f8e0cc2271a`
+SHA256: `302b66554e9525536113ba9876e4ff463df16901d228a3601454fe2a6303a68a`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Tutorials/Address%20Collection%20Stage%201.py)
+Local source: `Scripts/Tutorials/Address Collection Stage 1.py`. These bytes are uncommitted; no immutable source link is available.

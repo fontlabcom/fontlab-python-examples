@@ -2,7 +2,11 @@
 # Clean-room implementation from clean-room-specs/43c6c2f6f5f036d3.md
 # this_file: Scripts/Drag And Drop/Deferred Picture Export.py
 
-"""Deferred Picture Export: modeless PythonQt demonstration; no font data is changed."""
+"""Drag a picture to another program. The PNG file is made only when that
+program asks for it.
+
+No font data is changed.
+"""
 
 TITLE = "Deferred picture export"
 MAIN = False
@@ -10,7 +14,7 @@ MAIN = False
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from fontlab_python_lessons.qt_demos import ExampleHandle
+from fontlab_python_lessons.qt_demos import ExampleHandle, fly_layout
 
 
 def value(obj, name):
@@ -160,6 +164,14 @@ class Session:
         return self.handle
 
 
+@fly_layout(
+    picture="preview",
+    height=200,
+    primary="Export",
+    help={
+        "Export": "Drag from this button to a program that takes pictures.",
+    },
+)
 def build(qt):
     session = Session(qt, TITLE, MAIN)
     try:
@@ -230,10 +242,6 @@ def configure(s):
     preview = s.keep("preview", gui.QLabel(s.panel))
     preview.setPixmap(picture())
     s.layout.addWidget(preview)
-    instructions = gui.QLabel(
-        "Drag Export to an image target; pixels are prepared on demand.", s.panel
-    )
-    s.layout.addWidget(instructions)
     button = s.keep("Export", Export("Export", s.panel))
     s.layout.addWidget(button)
     s.keep("mime_factory", DeferredMime)

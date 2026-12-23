@@ -6,7 +6,9 @@ categories: ["Widgets"]
 
 # Hello Label
 
-Original Hello World QLabel, using FontLab's existing application loop.
+The smallest example: a text in a window.
+
+No font data is changed.
 
 Run **Widgets > Hello Label** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `bbb5ac973eac00702b068bbe1db49c9991e1684515faef2395037e01662cb1ca`
+SHA256: `df9a78d8fe4603bc2460ef634c751ea798232cf09460158676713a4800481c82`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Widgets/Hello%20Label.py)
+Local source: `Scripts/Widgets/Hello Label.py`. These bytes are uncommitted; no immutable source link is available.

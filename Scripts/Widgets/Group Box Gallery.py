@@ -2,11 +2,25 @@
 # Clean-room implementation from clean-room-specs/f702b62aa47629ad.md
 # this_file: Scripts/Widgets/Group Box Gallery.py
 
-"""Show group box gallery using FontLab PythonQt; no font data is changed."""
+"""The kinds of group boxes and what they do to the controls inside.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
 
+@S.fly_layout(
+    help={
+        "normal": "An ordinary push button. It does nothing here.",
+        "toggle": "A button that stays down until you click it again.",
+        "flat": "A button without a frame.",
+        "popup": "A button that opens a menu.",
+        "tri": "A check box with a third state between on and off.",
+        "independent": "A check box in a group of radio buttons. It does not change them.",
+        "*": "A sample control. Click it to see how it behaves in its group.",
+    },
+)
 def build(qt):
     with S.Session(qt, "Group boxes") as s:
         s.vertical()

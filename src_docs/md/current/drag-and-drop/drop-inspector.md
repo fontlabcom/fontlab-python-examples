@@ -6,7 +6,9 @@ categories: ["Drag And Drop"]
 
 # Drop Inspector
 
-Drop Inspector: modeless PythonQt demonstration; no font data is changed.
+Drop anything here to see which data formats it carries.
+
+No font data is changed.
 
 Run **Drag And Drop > Drop Inspector** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `093c13ce65628cfd50334bf67f6462a75012ea20c9db2a9bfa3894a19d062157`
+SHA256: `90177502fa11c53868c5104ea7068d175a91723bae478467d3ba792e5eda98c1`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Drag%20And%20Drop/Drop%20Inspector.py)
+Local source: `Scripts/Drag And Drop/Drop Inspector.py`. These bytes are uncommitted; no immutable source link is available.

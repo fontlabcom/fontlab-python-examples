@@ -2,7 +2,10 @@
 # Clean-room implementation from clean-room-specs/a3b3cbe51c1506c6.md
 # this_file: Scripts/Widgets/Animated Checker Player.py
 
-"""Show animated checker player using FontLab PythonQt; no font data is changed."""
+"""Play an animated GIF file, one frame at a time or at another speed.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
@@ -50,6 +53,26 @@ def animation():
     return bytes(data + b";")
 
 
+@S.fly_layout(
+    picture="preview",
+    height=200,
+    actions=("open", "stop", "pause", "play"),
+    primary="play",
+    rows=(("frame", "speed", "fit"),),
+    captions={
+        "frame": "Frame",
+        "speed": "Speed, %",
+    },
+    help={
+        "frame": "Drag to go to a frame of the animation.",
+        "speed": "100 is the normal speed; 200 is twice as fast.",
+        "fit": "Makes the picture as large as its area.",
+        "open": "Opens another animation file.",
+        "play": "Starts the animation from the first frame.",
+        "pause": "Stops at this frame. Click again to go on.",
+        "stop": "Stops the animation and goes back to the first frame.",
+    },
+)
 def build(qt):
     with S.Session(qt, "Animated checker player") as s:
         s.vertical()

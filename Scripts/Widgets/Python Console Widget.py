@@ -2,11 +2,24 @@
 # Clean-room implementation from clean-room-specs/5125860585e98b3a.md
 # this_file: Scripts/Widgets/Python Console Widget.py
 
-"""Show python console widget using FontLab PythonQt; no font data is changed."""
+"""Type a Python expression and press Return. The arrow keys bring back earlier
+ones.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
 
+@S.fly_layout(
+    rows=(("entry",),),
+    captions={
+        "entry": "Expression",
+    },
+    help={
+        "entry": "One Python expression, such as 6 * 7. The result appears in the status line.",
+    },
+)
 def build(qt):
     history = []
     cursor = [0]
@@ -39,6 +52,7 @@ def build(qt):
             history.append(expression)
             cursor[0] = len(history)
             s.state.update(history=list(history), result=repr(result), error="")
+            s.h.say(repr(result))
 
         s.link(entry, "returnPressed()", evaluate)
         s.keep("evaluate", evaluate)

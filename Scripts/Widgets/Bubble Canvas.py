@@ -2,13 +2,21 @@
 # Clean-room implementation from clean-room-specs/9941e3c752b3a3b7.md
 # this_file: Scripts/Widgets/Bubble Canvas.py
 
-"""Show bubble canvas using FontLab PythonQt; no font data is changed."""
+"""Bubbles rise all the time. Press the mouse button to make a new one; hold it
+and the bubble grows.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
 import random
 
 
+@S.fly_layout(
+    picture="canvas",
+    height=360,
+)
 def build(qt):
     with S.Session(qt, "Bubble component") as s:
         s.vertical()

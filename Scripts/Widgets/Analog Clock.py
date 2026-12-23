@@ -2,7 +2,10 @@
 # Clean-room implementation from clean-room-specs/d6dc56a5318ffe71.md
 # this_file: Scripts/Widgets/Analog Clock.py
 
-"""Show analog clock using FontLab PythonQt; no font data is changed."""
+"""A clock that is drawn new each second.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
@@ -123,6 +126,10 @@ def clock(qt, designer=False, shaped=False):
         return s.h
 
 
+@S.fly_layout(
+    picture="canvas",
+    height=360,
+)
 def build(qt):
     return clock(qt)
 

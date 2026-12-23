@@ -2,7 +2,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # Original code; inspiration only (no reference code copied):
 # _reference/kateliev_TypeRig/Scripts/TypeRig Tools/TR-DeltaPreview.py:21 — source licence unresolved; see catalog/insights.json.
-"""Demonstrate contour canvas with owned sample data and modeless UI.
+"""Draw a contour with QPainterPath, the simplest way to paint a glyph shape in
+your own widget.
+
+No font data is changed.
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 """
@@ -13,6 +16,9 @@ from fontlab_python_lessons.qt_demos import ExampleHandle
 from fontlab_python_lessons import qt_demos as S
 
 
+@S.fly_layout(
+    picture="canvas",
+)
 def build(qt: Any) -> ExampleHandle:
     with S.Session(qt, "Synthetic contour — QPainterPath") as session:
         session.vertical()

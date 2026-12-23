@@ -6,7 +6,10 @@ categories: ["Widgets"]
 
 # Shaped Clock
 
-Show the shaped clock with its original interactive clock controls.
+A round clock in a window without a frame. Drag it to move it; right-click
+it to close it.
+
+No font data is changed.
 
 Run **Widgets > Shaped Clock** from FontLab's Scripts menu.
 
@@ -14,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `302d98200badbc78eed6342e98a2a86e68dbc1b6dfabd53637e3d144af2c8a74`
+SHA256: `3039746808f1b7452218265376d53ea11ed620808f8b4ecc0cffd9201b0c0151`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Widgets/Shaped%20Clock.py)
+Local source: `Scripts/Widgets/Shaped Clock.py`. These bytes are uncommitted; no immutable source link is available.

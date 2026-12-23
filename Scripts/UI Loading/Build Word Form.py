@@ -1,7 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 # Clean-room implementation from clean-room-specs/5a8e48d2a1396cea.md
 # this_file: Scripts/UI Loading/Build Word Form.py
-"""Build Word Form. Setup: FontLab 9, Fly App and Lessons; no font needed."""
+"""A form with a word list, built in Python. Compare it with the two Load Word
+Form examples.
+
+Setup: FontLab 9, Fly App and Lessons; no font needed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
@@ -31,6 +35,16 @@ def button(qt, handle, layout, name, callback):
 WORDS = ("amber", "birch", "cloud", "dawn")
 
 
+@S.fly_layout(
+    actions=("Add", "Clear"),
+    primary="Add",
+    help={
+        "items": "The words that you added.",
+        "Add": "Adds four sample words to the list.",
+        "Clear": "Removes all words from the list.",
+        "OK": "Closes this window. The list is not kept.",
+    },
+)
 def build(qt):
     with S.Session(qt, "Owned word list") as session:
         handle, layout = session.h, session.vertical()

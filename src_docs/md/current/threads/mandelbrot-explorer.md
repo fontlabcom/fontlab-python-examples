@@ -6,7 +6,10 @@ categories: ["Threads"]
 
 # Mandelbrot Explorer
 
-Mandelbrot Explorer. Setup: FontLab 9, Fly App and Lessons; no font needed.
+Explore the Mandelbrot set. A background thread computes the picture in
+passes, coarse first.
+
+Setup: FontLab 9, Fly App and Lessons; no font needed.
 
 Run **Threads > Mandelbrot Explorer** from FontLab's Scripts menu.
 
@@ -14,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `c71e5a2799a139af90fbe2ab237245735da2bee218467737e8f02d2d863ef29e`
+SHA256: `c97f55cc80fe90c491a4d7e8878f4e31877cbb9a38be325458186bbbb5eae205`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Threads/Mandelbrot%20Explorer.py)
+Local source: `Scripts/Threads/Mandelbrot Explorer.py`. These bytes are uncommitted; no immutable source link is available.

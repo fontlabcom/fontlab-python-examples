@@ -2,11 +2,14 @@
 # Clean-room implementation from clean-room-specs/b7283d74afb78218.md
 # this_file: Scripts/Graphics/Moving Blocks.py
 
-"""Show moving blocks using FontLab PythonQt; no font data is changed."""
+"""Four blocks move to a new random arrangement again and again.
+
+No font data is changed.
+"""
 
 from contextlib import contextmanager
 
-from fontlab_python_lessons.qt_demos import ExampleHandle
+from fontlab_python_lessons.qt_demos import ExampleHandle, fly_layout
 
 
 @contextmanager
@@ -86,6 +89,10 @@ def animate_property(qt, handle, machine, obj, prop, duration=700, pause=0):
     return motion
 
 
+@fly_layout(
+    picture="view",
+    height=320,
+)
 def build(qt):
     core, gui = qt.QtCore, qt.QtGui
     with owned(qt, "Moving blocks") as (handle, layout):

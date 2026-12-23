@@ -6,7 +6,9 @@ categories: ["Graphics"]
 
 # Colliding Scene Mice
 
-Show colliding scene mice using FontLab PythonQt; no font data is changed.
+Mice run around by themselves and keep away from each other.
+
+No font data is changed.
 
 Run **Graphics > Colliding Scene Mice** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `f39f8325915014844b7ba05b0431abd099bce2acc1d55004607ae0801a13f779`
+SHA256: `aa086afe1a73c1eb53dc0a24e66c3abd719ee33f4767e50b75e987cdaf5f3761`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Graphics/Colliding%20Scene%20Mice.py)
+Local source: `Scripts/Graphics/Colliding Scene Mice.py`. These bytes are uncommitted; no immutable source link is available.

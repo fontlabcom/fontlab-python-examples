@@ -6,7 +6,9 @@ categories: ["Drag And Drop"]
 
 # Word Magnets
 
-Word Magnets: modeless PythonQt demonstration; no font data is changed.
+Move word magnets around to make a sentence.
+
+No font data is changed.
 
 Run **Drag And Drop > Word Magnets** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `a600d6c83eb367a863dd749590062fd8d2befd66538a115ad6e3e4b6030eeee2`
+SHA256: `c299e3e0101dd443a84483a84b7019ac396d2b6da74bb76ef6ac5053564935aa`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Drag%20And%20Drop/Word%20Magnets.py)
+Local source: `Scripts/Drag And Drop/Word Magnets.py`. These bytes are uncommitted; no immutable source link is available.

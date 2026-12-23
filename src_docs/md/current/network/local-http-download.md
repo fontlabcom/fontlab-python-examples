@@ -6,7 +6,9 @@ categories: ["Network"]
 
 # Local HTTP Download
 
-Local HTTP Download with an owned local peer; no external server or font needed.
+Download a file from a small web server inside this window and save it.
+
+It talks only to a peer inside this window; no server or font is needed.
 
 Run **Network > Local HTTP Download** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `5dbf612217eb502cdc1dbd7d401d91cdfa4fca6a50c99b4417e00d3752f93d2d`
+SHA256: `fa25415210b457120bed159e5f7ca0a8f4135dea73803ffbba842d4fe0523081`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Network/Local%20HTTP%20Download.py)
+Local source: `Scripts/Network/Local HTTP Download.py`. These bytes are uncommitted; no immutable source link is available.

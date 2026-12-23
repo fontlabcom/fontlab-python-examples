@@ -2,7 +2,11 @@
 # Clean-room implementation from clean-room-specs/675c9f79650d7507.md
 # this_file: Scripts/Layouts/Flow Layout.py
 
-"""Show flow layout using FontLab PythonQt; no font data is changed."""
+"""Buttons in rows like words in a text. Make the window narrower and they
+wrap.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
@@ -22,6 +26,11 @@ def arrange(width, sizes, margin=10, spacing=8):
     return rects, y + row_height + margin
 
 
+@S.fly_layout(
+    help={
+        "*": "A sample button. It only shows how the row wraps.",
+    },
+)
 def build(qt):
     with S.Session(qt, "Wrapping buttons") as s:
         buttons = []

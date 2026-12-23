@@ -6,7 +6,9 @@ categories: ["Network"]
 
 # Fortune Server
 
-Fortune Server with an owned local peer; no external server or font needed.
+A small server that sends a short text to each client on this computer.
+
+It talks only to a peer inside this window; no server or font is needed.
 
 Run **Network > Fortune Server** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `1fd6b4f0c164b7a9731c7f200f7b3663305895e3b5dbd6ed391811e32ea63b16`
+SHA256: `9890ebbe7b2b06bc126823f096c7b042381ea96852c96d719d6037d15138c05b`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Network/Fortune%20Server.py)
+Local source: `Scripts/Network/Fortune Server.py`. These bytes are uncommitted; no immutable source link is available.

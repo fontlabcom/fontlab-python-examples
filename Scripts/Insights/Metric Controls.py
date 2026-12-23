@@ -2,7 +2,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # Original code; inspiration only (no reference code copied):
 # _reference/kateliev_TypeRig/Lib/typerig/proxy/fl/gui/widgets.py:327 — source licence unresolved; see catalog/insights.json.
-"""Demonstrate metric controls with owned sample data and modeless UI.
+"""Keep a number field and a slider at the same value without an endless loop
+of signals.
+
+No font data is changed.
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 """
@@ -13,6 +16,16 @@ from fontlab_python_lessons.qt_demos import ExampleHandle
 from fontlab_python_lessons import qt_demos as S
 
 
+@S.fly_layout(
+    rows=(("spin", "slider"),),
+    captions={
+        "spin": "Advance",
+    },
+    help={
+        "spin": "A sample advance width. The slider follows it.",
+        "slider": "Drag to change the sample advance width. The number follows it.",
+    },
+)
 def build(qt: Any) -> ExampleHandle:
     gui = qt.QtGui
     with S.Session(

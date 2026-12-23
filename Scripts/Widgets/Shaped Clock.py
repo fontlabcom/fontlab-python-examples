@@ -3,7 +3,11 @@
 # this_file: Scripts/Widgets/Shaped Clock.py
 
 
-"""Show the shaped clock with its original interactive clock controls."""
+"""A round clock in a window without a frame. Drag it to move it; right-click
+it to close it.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 

@@ -2,7 +2,10 @@
 # Clean-room implementation from clean-room-specs/fa6823667fdb918f.md
 # this_file: Scripts/Drag And Drop/Drop Inspector.py
 
-"""Drop Inspector: modeless PythonQt demonstration; no font data is changed."""
+"""Drop anything here to see which data formats it carries.
+
+No font data is changed.
+"""
 
 TITLE = "Drop inspector"
 MAIN = False
@@ -10,7 +13,7 @@ MAIN = False
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from fontlab_python_lessons.qt_demos import ExampleHandle
+from fontlab_python_lessons.qt_demos import ExampleHandle, fly_layout
 
 
 def value(obj, name):
@@ -160,6 +163,13 @@ class Session:
         return self.handle
 
 
+@fly_layout(
+    actions=("Clear",),
+    help={
+        "formats": "One row for each data format of the last drop, with the start of its data.",
+        "Clear": "Empties the drop area and the table.",
+    },
+)
 def build(qt):
     session = Session(qt, TITLE, MAIN)
     try:

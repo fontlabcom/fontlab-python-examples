@@ -3,17 +3,35 @@
 # Adapted from Michael Herrmann, pyqt/examples: src/09 Qt dark theme/main.py.
 # See ports/pyqt-examples-LICENSE.md and catalog/ports.json for provenance.
 
-"""Edit UTF-8 text and save new files; refuse Close while edits are unsaved."""
+"""A text editor with a dark style of its own. The rest of FontLab keeps its
+look.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
 
+@S.fly_layout(
+    message="status",
+    rows=(("open", "save", "discard"),),
+    primary="save",
+    help={
+        "open": "Opens a text file in UTF-8. Save or drop your own text first.",
+        "save": "Saves the text as a new file. It never replaces an existing file.",
+        "discard": "Drops your unsaved edits, so that the window can close.",
+        "text": "Type here. The window closes only when the text is saved or dropped.",
+    },
+)
 def build(qt):
     with S.Session(qt, "Text Editor") as s:
         s.vertical()
         text = s.keep("text", s.g.QPlainTextEdit(s.window))
         s.add(text)
-        status = s.label("Open a UTF-8 file or type text. Save creates a new file.")
+        status = s.keep(
+            "status",
+            s.label("Open a UTF-8 file or type text. Save creates a new file."),
+        )
 
         def open_file(path):
             if text.document().isModified():

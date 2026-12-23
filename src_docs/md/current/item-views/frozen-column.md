@@ -6,7 +6,9 @@ categories: ["Item Views"]
 
 # Frozen Column
 
-Frozen Column: modeless PythonQt demonstration; no font data is changed.
+Keep the first column of a table in view while you scroll to the right.
+
+No font data is changed.
 
 Run **Item Views > Frozen Column** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `16b784468f56dbd055951b8ed45528ce55b4d98f0daf0393e03334e69d3572d2`
+SHA256: `31f490d9075d2a423c158bfae826aa08e456d8a18cda77ce9a5d27ee7a3606f5`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Item%20Views/Frozen%20Column.py)
+Local source: `Scripts/Item Views/Frozen Column.py`. These bytes are uncommitted; no immutable source link is available.

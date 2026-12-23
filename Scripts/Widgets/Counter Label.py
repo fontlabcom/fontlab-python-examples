@@ -2,11 +2,19 @@
 # Clean-room implementation from clean-room-specs/1321540b04f33117.md
 # this_file: Scripts/Widgets/Counter Label.py
 
-"""Show counter label using FontLab PythonQt; no font data is changed."""
+"""A widget that shows a number as large as the window allows. Other code can
+set the number.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
 
+@S.fly_layout(
+    picture="canvas",
+    height=240,
+)
 def build(qt):
     with S.Session(qt, "Counter component") as s:
         s.vertical()

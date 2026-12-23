@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # Clean-room implementation from clean-room-specs/409f3d46a9555f23.md
 # this_file: Scripts/Network/Local HTTP Download.py
-"""Local HTTP Download with an owned local peer; no external server or font needed."""
+"""Download a file from a small web server inside this window and save it.
+
+It talks only to a peer inside this window; no server or font is needed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 from fontlab_python_lessons.qt_demos import value
@@ -141,6 +144,19 @@ def configure(s):
     s.keep("cancel", cancel)
 
 
+@S.fly_layout(
+    message="status",
+    actions=("Download",),
+    primary="Download",
+    rows=(("url",),),
+    captions={
+        "url": "Address",
+    },
+    help={
+        "url": "The address of the sample file. Other addresses are refused.",
+        "Download": "Downloads the sample file to the folder of this example.",
+    },
+)
 def build(qt):
     with Session(qt, TITLE, MAIN) as session:
         configure(session)

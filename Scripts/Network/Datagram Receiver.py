@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # Clean-room implementation from clean-room-specs/0bba8a80541ab04f.md
 # this_file: Scripts/Network/Datagram Receiver.py
-"""Datagram Receiver with an owned local peer; no external server or font needed."""
+"""Receive short messages that arrive through the local network connection.
+
+It talks only to a peer inside this window; no server or font is needed.
+"""
 
 import socket
 from fontlab_python_lessons import qt_demos as S
@@ -71,6 +74,9 @@ def configure(s):
     s.keep("poll", poll)
 
 
+@S.fly_layout(
+    message="status",
+)
 def build(qt):
     with Session(qt, TITLE, MAIN) as session:
         configure(session)

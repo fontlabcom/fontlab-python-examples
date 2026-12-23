@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # Clean-room implementation from clean-room-specs/ebf87d5f5390b0fd.md
 # this_file: Scripts/Network/Loopback Transfer.py
-"""Loopback Transfer with an owned local peer; no external server or font needed."""
+"""Send 50 MB from this window to itself and watch both ends.
+
+It talks only to a peer inside this window; no server or font is needed.
+"""
 
 import queue
 import time
@@ -150,6 +153,13 @@ def configure(s):
     s.keep("poll", poll)
 
 
+@S.fly_layout(
+    actions=("Start",),
+    primary="Start",
+    help={
+        "Start": "Starts the transfer. It stays inside this computer.",
+    },
+)
 def build(qt):
     with Session(qt, TITLE, MAIN) as session:
         configure(session)

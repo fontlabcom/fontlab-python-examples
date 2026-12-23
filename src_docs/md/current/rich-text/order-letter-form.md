@@ -6,7 +6,9 @@ categories: ["Rich Text"]
 
 # Order Letter Form
 
-Order Letter Form in a retained modeless FontLab panel. Setup: Lessons and Fly App.
+Fill in an order form and get a formatted letter that you can print.
+
+Setup: Lessons and Fly App.
 
 Run **Rich Text > Order Letter Form** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `c1a78ed5ba5d609603de79d1e50c32367ea8a76f806db0be049196b1a306105c`
+SHA256: `8fbe55c491a9d8f66d2e8944c320354a7845d63436689f5ea6b335f5871705e3`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Rich%20Text/Order%20Letter%20Form.py)
+Local source: `Scripts/Rich Text/Order Letter Form.py`. These bytes are uncommitted; no immutable source link is available.

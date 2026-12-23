@@ -6,7 +6,10 @@ categories: ["Insights"]
 
 # Contour Canvas
 
-Demonstrate contour canvas with owned sample data and modeless UI.
+Draw a contour with QPainterPath, the simplest way to paint a glyph shape in
+your own widget.
+
+No font data is changed.
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 
@@ -16,6 +19,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `892fef81791fce5602c5c617899ea872684377807319ec517de2f479b1ad18b3`
+SHA256: `4b6494a025b3afa89fd0de861a6c568bd786d21bd45c8663a880bd58904ae2af`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Insights/Contour%20Canvas.py)
+Local source: `Scripts/Insights/Contour Canvas.py`. These bytes are uncommitted; no immutable source link is available.

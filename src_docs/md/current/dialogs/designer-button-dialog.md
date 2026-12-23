@@ -6,7 +6,10 @@ categories: ["Dialogs"]
 
 # Designer Button Dialog
 
-Load an inline Designer UI and its OK/Cancel connections via QUiLoader.
+Load a window from a Qt Designer form. Its OK and Cancel buttons are
+connected in the form, not in Python.
+
+No font data is changed.
 
 Run **Dialogs > Designer Button Dialog** from FontLab's Scripts menu.
 
@@ -14,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `0e3a8302a947d2be6fba37b7dfe8b856305d4fd66c4ca916fb0fd39d09c20799`
+SHA256: `fbfe196fbf2ffb6b8153f9a677390e79fa39359cfe03fd8fd6e09a7f74d026fb`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Dialogs/Designer%20Button%20Dialog.py)
+Local source: `Scripts/Dialogs/Designer Button Dialog.py`. These bytes are uncommitted; no immutable source link is available.

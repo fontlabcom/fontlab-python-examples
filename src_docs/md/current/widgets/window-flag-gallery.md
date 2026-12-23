@@ -6,7 +6,10 @@ categories: ["Widgets"]
 
 # Window Flag Gallery
 
-Show window flag gallery using FontLab PythonQt; no font data is changed.
+Choose what kind of window to open and which parts its frame has. A second
+window shows the result.
+
+No font data is changed.
 
 Run **Widgets > Window Flag Gallery** from FontLab's Scripts menu.
 
@@ -14,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `8b88595f6992c30cceca9c45da4a1fe1a5893e82fd4a6b955ff3d27d0d7b97b2`
+SHA256: `d07c8828730875e61026f0fa173bb38e58d0ab2ebf9150191745f6713c0346dc`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Widgets/Window%20Flag%20Gallery.py)
+Local source: `Scripts/Widgets/Window Flag Gallery.py`. These bytes are uncommitted; no immutable source link is available.

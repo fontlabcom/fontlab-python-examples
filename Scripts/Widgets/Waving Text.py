@@ -2,13 +2,27 @@
 # Clean-room implementation from clean-room-specs/509e781f1267967f.md
 # this_file: Scripts/Widgets/Waving Text.py
 
-"""Show waving text using FontLab PythonQt; no font data is changed."""
+"""Letters that move up and down like a wave and change their colour.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
 import math
 
 
+@S.fly_layout(
+    picture="canvas",
+    height=200,
+    rows=(("entry",),),
+    captions={
+        "entry": "Text",
+    },
+    help={
+        "entry": "The text to show in the picture.",
+    },
+)
 def build(qt):
     with S.Session(qt, "Waving text") as s:
         s.vertical()

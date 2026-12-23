@@ -6,7 +6,10 @@ categories: ["Widgets"]
 
 # Clock Component
 
-Show the clock component with its original interactive clock controls.
+A clock widget that you can use again in other windows, with a setting for
+the time zone.
+
+No font data is changed.
 
 Run **Widgets > Clock Component** from FontLab's Scripts menu.
 
@@ -14,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `1cf0df5f1bed59dc1bc35c81b116d581d26cc23be0a53bd608f62c8391e7666d`
+SHA256: `5d1ba76d5d96ee62c95e14d9f46800c742aa98fa2d14f20330b0dac1253feb5c`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Widgets/Clock%20Component.py)
+Local source: `Scripts/Widgets/Clock Component.py`. These bytes are uncommitted; no immutable source link is available.

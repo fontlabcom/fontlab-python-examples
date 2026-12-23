@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # Clean-room implementation from clean-room-specs/98f207907001ce47.md
 # this_file: Scripts/Network/Threaded Fortune Server.py
-"""Threaded Fortune Server with an owned local peer; no external server or font needed."""
+"""A small server that answers each client in a thread of its own.
+
+It talks only to a peer inside this window; no server or font is needed.
+"""
 
 import queue
 import socket
@@ -204,6 +207,9 @@ def configure(s):
     s.keep("cancel", cancel)
 
 
+@S.fly_layout(
+    message="status",
+)
 def build(qt):
     with Session(qt, TITLE, MAIN) as session:
         configure(session)

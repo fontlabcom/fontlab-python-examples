@@ -2,11 +2,15 @@
 # Clean-room implementation from clean-room-specs/29f6a7d0a3bb6813.md
 # this_file: Scripts/Graphics/Animated States.py
 
-"""Show animated states using FontLab PythonQt; no font data is changed."""
+"""A small form and its pictures move between three arrangements when you click
+the button in the scene.
+
+No font data is changed.
+"""
 
 from contextlib import contextmanager
 
-from fontlab_python_lessons.qt_demos import ExampleHandle
+from fontlab_python_lessons.qt_demos import ExampleHandle, fly_layout
 
 
 @contextmanager
@@ -88,6 +92,14 @@ def animate_property(qt, handle, machine, obj, prop, duration=700, pause=0):
     return motion
 
 
+@fly_layout(
+    picture="view",
+    height=400,
+    help={
+        "cycle": "Moves everything to the next of the three arrangements.",
+        "*": "A part of the moving form. It works while it moves.",
+    },
+)
 def build(qt):
     core, gui = qt.QtCore, qt.QtGui
     with owned(qt, "Scene states") as (handle, layout):

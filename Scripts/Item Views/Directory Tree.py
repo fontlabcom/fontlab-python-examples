@@ -2,11 +2,19 @@
 # Clean-room implementation from clean-room-specs/4b8851287931abd0.md
 # this_file: Scripts/Item Views/Directory Tree.py
 
-"""Directory Tree: modeless PythonQt demonstration; no font data is changed."""
+"""Show a folder as a tree with Qt's file system model.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
 
+@S.fly_layout(
+    help={
+        "tree": "The files of a temporary folder. Click a column title to sort.",
+    },
+)
 def build(qt):
     with S.Session(qt, "Deferred sample directory") as s:
         s.vertical()

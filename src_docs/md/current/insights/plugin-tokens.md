@@ -6,7 +6,9 @@ categories: ["Insights"]
 
 # Plugin Tokens
 
-Demonstrate plugin tokens with owned sample data and modeless UI.
+Add a menu to a window and remove it again without leaving anything behind.
+
+No font data is changed.
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 
@@ -16,6 +18,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `0ecd791694bf14f906da1f192f42968a7c4be00afde0ee5e66163a8b3110db9c`
+SHA256: `c2e6c5c38378bce693bade2b82942b23440f9ccbcf7843aaf6cb02ae34392488`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Insights/Plugin%20Tokens.py)
+Local source: `Scripts/Insights/Plugin Tokens.py`. These bytes are uncommitted; no immutable source link is available.

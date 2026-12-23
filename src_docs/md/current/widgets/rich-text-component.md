@@ -6,7 +6,9 @@ categories: ["Widgets"]
 
 # Rich Text Component
 
-Show rich text component using FontLab PythonQt; no font data is changed.
+A text field that shows formatted text and can give it back as HTML.
+
+No font data is changed.
 
 Run **Widgets > Rich Text Component** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `6d6e31b79bf8da41cc418044ac842d7af41bbac6d50f8b3401b5c9bcff166bdb`
+SHA256: `6ede47c1363c352a59a00eb7e13856f07d2893f043bc019e51a2702fa3fb462f`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Widgets/Rich%20Text%20Component.py)
+Local source: `Scripts/Widgets/Rich Text Component.py`. These bytes are uncommitted; no immutable source link is available.

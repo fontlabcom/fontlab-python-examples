@@ -6,7 +6,10 @@ categories: ["Insights"]
 
 # Metric Controls
 
-Demonstrate metric controls with owned sample data and modeless UI.
+Keep a number field and a slider at the same value without an endless loop
+of signals.
+
+No font data is changed.
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 
@@ -16,6 +19,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `96fb3f3bd2c18ecc68b303c080faae5d8977fa3270227b62bd9fb55994231165`
+SHA256: `fcf5a8b4550aa7ed7f6d89c24bf16a747e61eec6e8b7c53bacbb2b101df2a167`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Insights/Metric%20Controls.py)
+Local source: `Scripts/Insights/Metric Controls.py`. These bytes are uncommitted; no immutable source link is available.

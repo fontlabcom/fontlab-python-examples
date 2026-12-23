@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # Original code; inspiration only (source grant unresolved; no code copied):
 # _reference/RobotLocomotion_director/src/python/director/mainwindowapp.py:444
-"""Demonstrate metrics undo with owned sample data and modeless UI.
+"""Change a number, then undo and redo it with Qt's own undo stack.
+
+No font data is changed.
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 """
@@ -13,6 +15,21 @@ from fontlab_python_lessons.qt_demos import ExampleHandle
 from fontlab_python_lessons import qt_demos as S
 
 
+@S.fly_layout(
+    message="status",
+    actions=("undo", "redo", "apply"),
+    primary="apply",
+    rows=(("advance",),),
+    captions={
+        "advance": "Advance",
+    },
+    help={
+        "advance": "A sample advance width in font units. The font does not change.",
+        "apply": "Keeps the number as one undo step of this window.",
+        "undo": "Takes back the last change in this window.",
+        "redo": "Makes the change again that you took back.",
+    },
+)
 def build(qt: Any) -> ExampleHandle:
     stack_type = qt.QtGui.QUndoStack
     command_type = qt.QtGui.QUndoCommand

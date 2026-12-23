@@ -6,7 +6,9 @@ categories: ["Tutorials"]
 
 # Address Collection Stage 6
 
-Address Collection Stage 6 in a retained modeless FontLab panel. Setup: Lessons and Fly App.
+Stage 6 of 7: save the contacts and load them again.
+
+Setup: Lessons and Fly App.
 
 Run **Tutorials > Address Collection Stage 6** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `a585305eb290c158ee81606ec68f2f9d765cb58be41c762eed24dfe7f75af900`
+SHA256: `75f05c93ac62797e8c5b39e88012de7defb21e114e7c5b36940578065b7bcb21`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Tutorials/Address%20Collection%20Stage%206.py)
+Local source: `Scripts/Tutorials/Address Collection Stage 6.py`. These bytes are uncommitted; no immutable source link is available.

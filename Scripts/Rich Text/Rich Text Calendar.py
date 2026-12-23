@@ -1,13 +1,16 @@
 # SPDX-License-Identifier: Apache-2.0
 # Clean-room implementation from clean-room-specs/c56cf1699b07b350.md
 # this_file: Scripts/Rich Text/Rich Text Calendar.py
-"""Rich Text Calendar in a retained modeless FontLab panel. Setup: Lessons and Fly App."""
+"""Make a calendar page as formatted text.
+
+Setup: Lessons and Fly App.
+"""
 
 """Independent FontLab example with an explicitly owned lifetime."""
 
 from contextlib import contextmanager
 
-from fontlab_python_lessons.qt_demos import ExampleHandle
+from fontlab_python_lessons.qt_demos import ExampleHandle, fly_layout
 
 
 def value(obj, name):
@@ -53,6 +56,20 @@ import calendar
 import datetime
 
 
+@fly_layout(
+    rows=(("month", "year", "size"),),
+    captions={
+        "month": "Month",
+        "year": "Year",
+        "size": "Text size",
+    },
+    help={
+        "month": "The month to show on the page.",
+        "year": "The year to show on the page.",
+        "size": "The size of the numbers in points.",
+        "editor": "The calendar as text. You can edit and copy it.",
+    },
+)
 def build(qt):
     gui = qt.QtGui
     with owned(qt, "Calendar") as (handle, layout):
@@ -95,6 +112,7 @@ def build(qt):
                         selected = gui.QTextCharFormat(form)
                         if (y, m, day) == (today.year, today.month, today.day):
                             selected.setBackground(gui.QBrush(gui.QColor("#ffe3a1")))
+                            selected.setForeground(gui.QBrush(gui.QColor("#222222")))
                         cell.insertText(str(day), selected)
             title = f"{calendar.month_name[m]} {y}"
             handle.widget.setWindowTitle(title)

@@ -6,7 +6,10 @@ categories: ["Network"]
 
 # Blocking Fortune Client
 
-Blocking Fortune Client with an owned local peer; no external server or font needed.
+Ask a server for a text in a background thread that may wait, so the window
+does not.
+
+It talks only to a peer inside this window; no server or font is needed.
 
 Run **Network > Blocking Fortune Client** from FontLab's Scripts menu.
 
@@ -14,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `3090b01f7cf07d76c65af74537cb92db4d9c28e8f317885138c22d49f89a0dda`
+SHA256: `a13c9cefe95e46c8e150af413119faa5ba35fa8e560f088172d9ff76c10f1713`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Network/Blocking%20Fortune%20Client.py)
+Local source: `Scripts/Network/Blocking Fortune Client.py`. These bytes are uncommitted; no immutable source link is available.

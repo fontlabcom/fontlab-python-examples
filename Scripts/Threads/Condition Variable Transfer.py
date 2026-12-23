@@ -1,7 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 # Clean-room implementation from clean-room-specs/27709a02d37b9ba9.md
 # this_file: Scripts/Threads/Condition Variable Transfer.py
-"""Condition Variable Transfer. Setup: FontLab 9, Fly App and Lessons; no font needed."""
+"""Two threads share a small buffer. A wait condition says when there is
+something to read.
+
+Setup: FontLab 9, Fly App and Lessons; no font needed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
@@ -131,6 +135,15 @@ class Transfer:
                     raise RuntimeError("Owned transfer worker did not stop")
 
 
+@S.fly_layout(
+    actions=("Stop", "Start"),
+    primary="Start",
+    help={
+        "Start": "Starts the two threads and shows what they pass to each other.",
+        "Stop": "Stops both threads before they finish.",
+        "log": "What the receiving thread got, in the order of arrival.",
+    },
+)
 def build(qt):
     with S.Session(qt, "Condition-variable transfer") as session:
         handle, layout = session.h, session.vertical()

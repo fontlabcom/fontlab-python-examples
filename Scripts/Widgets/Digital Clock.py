@@ -2,7 +2,10 @@
 # Clean-room implementation from clean-room-specs/3040b9f6b267a196.md
 # this_file: Scripts/Widgets/Digital Clock.py
 
-"""Show digital clock using FontLab PythonQt; no font data is changed."""
+"""A clock made with Qt's LCD number widget.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
@@ -13,6 +16,10 @@ def display_time(hour, minute, second):
     return f"{hour:02d}" + (":" if second % 2 == 0 else " ") + f"{minute:02d}"
 
 
+@S.fly_layout(
+    picture="lcd",
+    height=220,
+)
 def build(qt):
     with S.Session(qt, "Digital clock") as s:
         s.vertical()

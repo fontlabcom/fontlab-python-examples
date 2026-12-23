@@ -2,7 +2,10 @@
 # Clean-room implementation from clean-room-specs/e62ce3eb648cfb4c.md
 # this_file: Scripts/Widgets/Shape Tooltips.py
 
-"""Show shape tooltips using FontLab PythonQt; no font data is changed."""
+"""Move the pointer over a shape to see its name; drag a shape to move it.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
@@ -26,6 +29,16 @@ def hit(shapes, x, y):
     return None
 
 
+@S.fly_layout(
+    picture="canvas",
+    height=260,
+    rows=(("Circle", "Square", "Triangle"),),
+    help={
+        "Circle": "Adds a circle to the picture.",
+        "Square": "Adds a square to the picture.",
+        "Triangle": "Adds a triangle to the picture.",
+    },
+)
 def build(qt):
     with S.Session(qt, "Shapes and hover help") as s:
         s.vertical()
@@ -91,13 +104,13 @@ def build(qt):
         s.add(face)
 
         def create(kind):
-            width = max(1, int(S.value(face, "width")))
-            height = max(1, int(S.value(face, "height")))
+            width = max(400, int(S.value(face, "width")))
+            height = max(200, int(S.value(face, "height")))
             shapes.append(
                 [
                     kind,
-                    rng.uniform(0, width),
-                    rng.uniform(0, height),
+                    rng.uniform(24, width - 24),
+                    rng.uniform(24, height - 24),
                     24.0,
                     rng.choice(["#609caf", "#bd8955", "#8c78b6"]),
                 ]

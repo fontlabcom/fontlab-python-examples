@@ -6,7 +6,9 @@ categories: ["Insights"]
 
 # Metrics Undo
 
-Demonstrate metrics undo with owned sample data and modeless UI.
+Change a number, then undo and redo it with Qt's own undo stack.
+
+No font data is changed.
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 
@@ -16,6 +18,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `59a0e80b245f6926110eaf11b336b04edef5be0acdeb2adf9efa293388b67722`
+SHA256: `279516651c967582479a00f328119d1068758fbd527f7a9c5b8a5404e5e2c06f`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Insights/Metrics%20Undo.py)
+Local source: `Scripts/Insights/Metrics Undo.py`. These bytes are uncommitted; no immutable source link is available.

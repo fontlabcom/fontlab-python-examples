@@ -6,7 +6,10 @@ categories: ["Multimedia"]
 
 # Painted Text Editor
 
-Paint click marks over an editable document; save new UTF-8 files safely.
+Paint on top of a text field: click the text to leave marks, and go on
+typing.
+
+No font data is changed.
 
 Run **Multimedia > Painted Text Editor** from FontLab's Scripts menu.
 
@@ -14,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `2ada7eaaaa37a3b69252acb15c21ce2eaa9689d897c5be15b0bf4b882e12021d`
+SHA256: `a13efbd0e4aa93234909e5594bc3316b7561f810aec5c1ea55d858b6db09092a`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Multimedia/Painted%20Text%20Editor.py)
+Local source: `Scripts/Multimedia/Painted Text Editor.py`. These bytes are uncommitted; no immutable source link is available.

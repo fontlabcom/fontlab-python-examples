@@ -2,7 +2,10 @@
 # Clean-room implementation from clean-room-specs/cf15c3e91cdd8ded.md
 # this_file: Scripts/Item Views/Mounted Storage.py
 
-"""Mounted Storage: modeless PythonQt demonstration; no font data is changed."""
+"""List the disks of this computer with their size and free space.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
@@ -15,6 +18,11 @@ def human_size(size):
         number /= 1024
 
 
+@S.fly_layout(
+    help={
+        "volumes": "One row for each disk. Drag a column edge to read long names.",
+    },
+)
 def build(qt):
     with S.Session(qt, "Mounted storage (read only)") as s:
         s.vertical()
@@ -36,6 +44,10 @@ def build(qt):
         )
         s.state.update(loading=True, rows=[])
 
+        def plain(raw):
+            raw = raw.data() if hasattr(raw, "data") else raw
+            return raw.decode("utf-8", "replace") if isinstance(raw, bytes) else str(raw)
+
         def load():
             rows = []
             for volume in s.c.QStorageInfo.mountedVolumes():
@@ -43,8 +55,8 @@ def build(qt):
                     [
                         str(volume.rootPath()),
                         str(volume.displayName()),
-                        str(volume.device()),
-                        str(volume.fileSystemType()),
+                        plain(volume.device()),
+                        plain(volume.fileSystemType()),
                         human_size(volume.bytesTotal()),
                         human_size(volume.bytesFree()),
                         human_size(volume.bytesAvailable()),

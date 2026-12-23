@@ -1,7 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 # Clean-room implementation from clean-room-specs/912e5c751b20ce97.md
 # this_file: Scripts/Drawing/Concentric Circles.py
-"""Show concentric circles using FontLab PythonQt; no font data is changed."""
+"""Compare circles drawn with whole and with fractional coordinates, with and
+without smooth edges.
+
+No font data is changed.
+"""
 
 TITLE = "Painter exploration"
 MAIN = False
@@ -10,7 +14,7 @@ KIND = "circles"
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from fontlab_python_lessons.qt_demos import ExampleHandle
+from fontlab_python_lessons.qt_demos import ExampleHandle, fly_layout
 
 
 def value(obj, name):
@@ -160,6 +164,10 @@ class Session:
         return self.handle
 
 
+@fly_layout(
+    picture="canvas",
+    height=340,
+)
 def build(qt):
     session = Session(qt, TITLE, MAIN)
     try:

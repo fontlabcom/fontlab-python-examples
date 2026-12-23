@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # Original code; inspiration only (source grant unresolved; no code copied):
 # _reference/exp111_pyTSon-Scripts/include/pluginhost.py:420
-"""Demonstrate plugin tokens with owned sample data and modeless UI.
+"""Add a menu to a window and remove it again without leaving anything behind.
+
+No font data is changed.
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 """
@@ -13,6 +15,15 @@ from fontlab_python_lessons.qt_demos import ExampleHandle
 from fontlab_python_lessons import qt_demos as S
 
 
+@S.fly_layout(
+    message="status",
+    actions=("unload", "install"),
+    primary="install",
+    help={
+        "install": "Adds a menu named Sample plug-in to the top of this window.",
+        "unload": "Removes the menu and disconnects its command.",
+    },
+)
 def build(qt: Any) -> ExampleHandle:
     gui = qt.QtGui
     with S.Session(qt, "Owned menu plug-in registry", gui.QMainWindow()) as session:

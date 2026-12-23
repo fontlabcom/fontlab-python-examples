@@ -2,11 +2,24 @@
 # Clean-room implementation from clean-room-specs/84cb59e07adfae2c.md
 # this_file: Scripts/Widgets/Line Edit Gallery.py
 
-"""Show line edit gallery using FontLab PythonQt; no font data is changed."""
+"""What a text field can do: hide the text, check it, align it or lock it.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
 
+@S.fly_layout(
+    help={
+        "echo": "How the field shows what you type.",
+        "validator": "Which text the field accepts.",
+        "alignment": "Where the text stands in the field.",
+        "mask": "A pattern that the text must follow.",
+        "access": "Whether you can change the text.",
+        "*": "Type here to try the setting above.",
+    },
+)
 def build(qt):
     with S.Session(qt, "Line edit behaviors") as s:
         s.vertical()

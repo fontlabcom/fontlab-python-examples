@@ -6,7 +6,10 @@ categories: ["Widgets"]
 
 # Counter Label
 
-Show counter label using FontLab PythonQt; no font data is changed.
+A widget that shows a number as large as the window allows. Other code can
+set the number.
+
+No font data is changed.
 
 Run **Widgets > Counter Label** from FontLab's Scripts menu.
 
@@ -14,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `854b770d26f73b50bbe895e835db313115c7ddfd867951b964e866d6032f1d1f`
+SHA256: `04bb66b18d619d58d1e1fdc290f804d407e66be53bf7527ea3370af3425c0f4e`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Widgets/Counter%20Label.py)
+Local source: `Scripts/Widgets/Counter Label.py`. These bytes are uncommitted; no immutable source link is available.

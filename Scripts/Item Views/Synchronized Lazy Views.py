@@ -2,7 +2,11 @@
 # Clean-room implementation from clean-room-specs/090c76a87351e771.md
 # this_file: Scripts/Item Views/Synchronized Lazy Views.py
 
-"""Synchronized Lazy Views: modeless PythonQt demonstration; no font data is changed."""
+"""A tree, a table and a list show the same large model. Select a row in one of
+them and the others follow.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
@@ -19,6 +23,11 @@ def pictogram(s, color="#347aab"):
     return pixmap
 
 
+@S.fly_layout(
+    help={
+        "*": "Click a row. The other two views select the same row.",
+    },
+)
 def build(qt):
     with S.Session(qt, "Synchronized lazy views") as s:
         s.vertical()
@@ -81,12 +90,14 @@ def build(qt):
         model = s.keep("model", Lazy(s.window))
         s.h.model = model
         selection = s.keep("selection", s.g.QItemSelectionModel(model, s.window))
+        side = s.g.QHBoxLayout()
+        s.layout.addLayout(side, 1)
         for key, kind in [
             ("tree", "QTreeView"),
             ("table", "QTableView"),
             ("list", "QListView"),
         ]:
-            view = s.view(key, model, kind)
+            view = s.view(key, model, kind, side)
             view.setSelectionModel(selection)
             if key == "tree":
                 view.header().setSectionsMovable(True)

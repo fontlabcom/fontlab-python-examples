@@ -6,6 +6,7 @@ from typing import Any
 
 from fly import qt
 import fly.ap.core.scripting as api
+from fly.ap.qt.help import set_help
 
 from ._dialog import LessonDialog
 from .domain import Snapshot, capture, ensure_current, preview
@@ -15,10 +16,12 @@ from .forms import load_form
 class GlyphMetricsForm(LessonDialog):
     """Load a packaged form; compare a hypothetical width without editing fonts."""
 
+    PREVIEW = "glyph"
+
     def __init__(self, parent: Any = None) -> None:
         LessonDialog.__init__(self, parent, "Glyph Metrics Form", "glyph-metrics-form")
         self.subtitle.setText(
-            "Read actual current-master metrics. Preview only compares a hypothetical advance; it never applies an edit."
+            "See the metrics of a glyph and compare them with another width."
         )
         self.start(self.build)
 
@@ -32,6 +35,15 @@ class GlyphMetricsForm(LessonDialog):
         self.advance_box = controls["advanceBox"]
         self.preview_button = controls["previewButton"]
         self.result_label = controls["resultLabel"]
+        set_help(self.glyph_name, "Glyph", "The glyph to measure in the current master.")
+        set_help(self.advance_box, "Hypothetical advance", "A width to compare with the real one.")
+        set_help(
+            self.preview_button,
+            "Preview Difference",
+            "Shows how much this width differs from the real one. The font stays as it is.",
+        )
+        self.form.layout().setContentsMargins(0, 0, 0, 0)
+        self.set_actions(self.preview_button, primary=self.preview_button)
         self._connect(self.preview_button.clicked, lambda *args: self.preview())
         self._connect(self.glyph_name.currentIndexChanged, lambda *args: self.choose())
 
@@ -62,6 +74,7 @@ class GlyphMetricsForm(LessonDialog):
         if row is not None and row.advance is not None:
             self.advance_box.setValue(row.advance)
         self.result_label.setText("")
+        self.show_glyphs([row.name] if row else [], scanned.master)
         self.status.setText(f"{scanned.master} · {len(scanned.names)} glyphs. No font edits.")
 
     def choose(self) -> None:

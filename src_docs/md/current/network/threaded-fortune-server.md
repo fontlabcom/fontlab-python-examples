@@ -6,7 +6,9 @@ categories: ["Network"]
 
 # Threaded Fortune Server
 
-Threaded Fortune Server with an owned local peer; no external server or font needed.
+A small server that answers each client in a thread of its own.
+
+It talks only to a peer inside this window; no server or font is needed.
 
 Run **Network > Threaded Fortune Server** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `7f0adfaa99ceedeeededd84ea157a449cc5b48070b5b4f5f33a3def5eebc8ad8`
+SHA256: `4e284b1c7e7e59dd38da99d8fa2dc37ee9cb5722ac7c55fedf9398614bf70e0a`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Network/Threaded%20Fortune%20Server.py)
+Local source: `Scripts/Network/Threaded Fortune Server.py`. These bytes are uncommitted; no immutable source link is available.

@@ -1,7 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 # Clean-room implementation from clean-room-specs/0ad3432ccdca7ac0.md
 # this_file: Scripts/IPC/Local Fortune Client.py
-"""Local Fortune Client. Setup: FontLab 9, Fly App and Lessons; no font needed."""
+"""Ask a small server on this computer for a short text, through a local
+socket.
+
+Setup: FontLab 9, Fly App and Lessons; no font needed.
+"""
 
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -69,6 +73,19 @@ def decode(buffer):
     return body[4:].decode("utf-16-be")
 
 
+@S.fly_layout(
+    message="status",
+    actions=("Get Fortune",),
+    primary="Get Fortune",
+    rows=(("server_name",),),
+    captions={
+        "server_name": "Socket",
+    },
+    help={
+        "server_name": "The socket of the server inside this window. Other names are refused.",
+        "Get Fortune": "Asks the server for one short text and shows it in the status line.",
+    },
+)
 def build(qt):
     core, gui = qt.QtCore, qt.QtGui
     network = getattr(qt, "QtNetwork", None)

@@ -6,7 +6,10 @@ categories: ["Widgets"]
 
 # Falling Blocks
 
-Show falling blocks using FontLab PythonQt; no font data is changed.
+A small game: move and turn the falling blocks with the arrow keys until a
+line is full.
+
+No font data is changed.
 
 Run **Widgets > Falling Blocks** from FontLab's Scripts menu.
 
@@ -14,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `946a1fbe89f01d6076954b7dbe1f92a696733723582fb9d91372ef3007113011`
+SHA256: `535d31fd0709025de2294c60fb91200fc2884b67c37939f53656254b2d52cab8`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Widgets/Falling%20Blocks.py)
+Local source: `Scripts/Widgets/Falling Blocks.py`. These bytes are uncommitted; no immutable source link is available.

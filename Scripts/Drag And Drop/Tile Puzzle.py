@@ -2,7 +2,10 @@
 # Clean-room implementation from clean-room-specs/c5b4e385cc921da4.md
 # this_file: Scripts/Drag And Drop/Tile Puzzle.py
 
-"""Tile Puzzle: modeless PythonQt demonstration; no font data is changed."""
+"""Drag the numbered tiles to the board until the picture is complete.
+
+No font data is changed.
+"""
 
 TITLE = "Picture assembly"
 MAIN = True

@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # Original code; inspiration only (no reference code copied):
 # _reference/exp111_pyTSon-Scripts/include/ts3widgets/filetransfer.py:240 — source licence unresolved; see catalog/insights.json.
-"""Demonstrate metrics table with owned sample data and modeless UI.
+"""Show glyph metrics with a table model of your own.
+
+No font data is changed.
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 """
@@ -13,6 +15,11 @@ from fontlab_python_lessons.qt_demos import ExampleHandle
 from fontlab_python_lessons import qt_demos as S
 
 
+@S.fly_layout(
+    help={
+        "*": "Three sample glyphs with their advance width and left sidebearing.",
+    },
+)
 def build(qt: Any) -> ExampleHandle:
     gui, core = qt.QtGui, qt.QtCore
     rows = (("A", 600, 40), ("H", 620, 50), ("O", 640, 30))

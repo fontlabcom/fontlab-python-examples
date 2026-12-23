@@ -2,11 +2,23 @@
 # Clean-room implementation from clean-room-specs/de4979a99c6d0bed.md
 # this_file: Scripts/Widgets/Multiple Page Widget.py
 
-"""Show multiple page widget using FontLab PythonQt; no font data is changed."""
+"""Choose a page from a menu; only this page is visible.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
 
+@S.fly_layout(
+    rows=(("selector",),),
+    captions={
+        "selector": "Page",
+    },
+    help={
+        "selector": "Choose the page to show below.",
+    },
+)
 def build(qt):
     with S.Session(qt, "Multiple pages") as s:
         s.vertical()

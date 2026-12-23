@@ -2,13 +2,27 @@
 # Clean-room implementation from clean-room-specs/67170c89593ad35e.md
 # this_file: Scripts/Item Views/Fetch More Files.py
 
-"""Fetch More Files: modeless PythonQt demonstration; no font data is changed."""
+"""Show a long folder list in parts of 100 files, as you scroll down.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
 import os
 
 
+@S.fly_layout(
+    rows=(("directory",),),
+    captions={
+        "directory": "Folder",
+    },
+    help={
+        "directory": "The folder to list. Type a path and press Return.",
+        "list": "The files of the folder. Scroll to the end to get the next 100.",
+        "log": "Which part of the list was read, and when.",
+    },
+)
 def build(qt):
     with S.Session(qt, "Incremental directory listing") as s:
         s.vertical()
@@ -32,11 +46,9 @@ def build(qt):
                 if role == c.Qt.DisplayRole:
                     return files[index.row()]
                 if role == c.Qt.BackgroundRole:
-                    return s.g.QBrush(
-                        s.g.QColor(
-                            "#f0f4fa" if (index.row() // 100) % 2 == 0 else "#ffffff"
-                        )
-                    )
+                    if (index.row() // 100) % 2:
+                        return None
+                    return s.g.QBrush(s.g.QColor(96, 156, 175, 60))
                 return None
 
             def canFetchMore(self, parent):

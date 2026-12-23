@@ -6,7 +6,9 @@ categories: ["Graphics"]
 
 # Moving Blocks
 
-Show moving blocks using FontLab PythonQt; no font data is changed.
+Four blocks move to a new random arrangement again and again.
+
+No font data is changed.
 
 Run **Graphics > Moving Blocks** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `a0d604d215ba06cbfa56784b239dcb0168213dc0c164d16dc7302cc4d463a12a`
+SHA256: `ed9e6ac2708fba2c4a49245c2a8fb06fc5d594f5e2f20015d5424abb79d0ef1a`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Graphics/Moving%20Blocks.py)
+Local source: `Scripts/Graphics/Moving Blocks.py`. These bytes are uncommitted; no immutable source link is available.

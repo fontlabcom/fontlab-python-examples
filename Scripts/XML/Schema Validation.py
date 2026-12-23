@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # Clean-room implementation from clean-room-specs/1e5d0f7289e1b36e.md
 # this_file: Scripts/XML/Schema Validation.py
-"""Schema Validation. Setup: FontLab 9, Fly App and Lessons; no font needed."""
+"""Check an XML text against an XML schema and see the first error.
+
+Setup: FontLab 9, Fly App and Lessons; no font needed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
@@ -67,6 +70,23 @@ def safe_xml(text):
     return element
 
 
+@S.fly_layout(
+    message="status",
+    actions=("Validate",),
+    primary="Validate",
+    rows=(("family", "variant"),),
+    captions={
+        "family": "Schema",
+        "variant": "Sample",
+    },
+    help={
+        "family": "Which of the sample schemas to use.",
+        "variant": "A sample text that fits the schema, or one with an error.",
+        "schema": "The schema: the rules for the XML text.",
+        "instance": "The XML text to check. You can edit it.",
+        "Validate": "Checks the text and shows the result in the status line.",
+    },
+)
 def build(qt):
     core, gui = qt.QtCore, qt.QtGui
     patterns = getattr(qt, "QtXmlPatterns", None)

@@ -6,7 +6,9 @@ categories: ["Tutorials"]
 
 # Address Collection Stage 7
 
-Address Collection Stage 7 in a retained modeless FontLab panel. Setup: Lessons and Fly App.
+Stage 7 of 7: export a contact for other programs.
+
+Setup: Lessons and Fly App.
 
 Run **Tutorials > Address Collection Stage 7** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `33ed8467b1eb8ebd5cb33ddbc3d746163e838b9c720eba1cf65c85ca5749d80a`
+SHA256: `4df0e8ec4a88af757c529b1815dc584d6070718ff4d63497cd1e19ec402d8583`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Tutorials/Address%20Collection%20Stage%207.py)
+Local source: `Scripts/Tutorials/Address Collection Stage 7.py`. These bytes are uncommitted; no immutable source link is available.

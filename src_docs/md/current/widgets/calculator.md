@@ -6,7 +6,9 @@ categories: ["Widgets"]
 
 # Calculator
 
-Show calculator using FontLab PythonQt; no font data is changed.
+A pocket calculator with a memory.
+
+No font data is changed.
 
 Run **Widgets > Calculator** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `2244a0b1ff9650c0d6e4a87f9a5a2ca1a3a49b9e66fe0cc3ecf13657310ba3a1`
+SHA256: `6008fd115d90f2e490890baa0c4e5d501aec07bc785e29c218cf25f99f2bec60`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Widgets/Calculator.py)
+Local source: `Scripts/Widgets/Calculator.py`. These bytes are uncommitted; no immutable source link is available.

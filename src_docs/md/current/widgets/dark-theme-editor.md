@@ -6,7 +6,10 @@ categories: ["Widgets"]
 
 # Dark Theme Editor
 
-Edit UTF-8 text and save new files; refuse Close while edits are unsaved.
+A text editor with a dark style of its own. The rest of FontLab keeps its
+look.
+
+No font data is changed.
 
 Run **Widgets > Dark Theme Editor** from FontLab's Scripts menu.
 
@@ -14,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `41d32952cbe000ad6f417903e6e4667d85adee74cfa87f0ce94ccb941ab5bb1a`
+SHA256: `dea555fde7b0ab03c9b614a1af74c5a81d262a74d6e1692d03128eacf639a416`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Widgets/Dark%20Theme%20Editor.py)
+Local source: `Scripts/Widgets/Dark Theme Editor.py`. These bytes are uncommitted; no immutable source link is available.

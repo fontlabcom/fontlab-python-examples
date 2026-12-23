@@ -6,7 +6,10 @@ categories: ["Main Windows"]
 
 # Recent Text Files
 
-Recent Text Files in a retained modeless FontLab panel. Setup: Lessons and Fly App.
+A text editor in a main window with menus, a toolbar and a list of recent
+files.
+
+Setup: Lessons and Fly App.
 
 Run **Main Windows > Recent Text Files** from FontLab's Scripts menu.
 
@@ -14,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `f3e52419b8c4570f5dffca735aa1dcc6371bfd7bd4dfd4fc19f95678a3fd87e4`
+SHA256: `98a9aa4719288b2667da85811a40c404070aeaa0840dbc40ec8ee071015d0ee5`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Main%20Windows/Recent%20Text%20Files.py)
+Local source: `Scripts/Main Windows/Recent Text Files.py`. These bytes are uncommitted; no immutable source link is available.

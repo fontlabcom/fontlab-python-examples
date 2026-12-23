@@ -6,7 +6,9 @@ categories: ["Item Views"]
 
 # Fetch More Files
 
-Fetch More Files: modeless PythonQt demonstration; no font data is changed.
+Show a long folder list in parts of 100 files, as you scroll down.
+
+No font data is changed.
 
 Run **Item Views > Fetch More Files** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `531b11213f70bb0201ae69f88147bb9b701db04141e864a85996ac6abbe89594`
+SHA256: `e53d0917213c448ee9974284b6ee805199fb727d1158429826b320d5afd93ba2`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Item%20Views/Fetch%20More%20Files.py)
+Local source: `Scripts/Item Views/Fetch More Files.py`. These bytes are uncommitted; no immutable source link is available.

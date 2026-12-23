@@ -6,7 +6,9 @@ categories: ["Network"]
 
 # Datagram Sender
 
-Datagram Sender with an owned local peer; no external server or font needed.
+Send one short message each second through the local network connection.
+
+It talks only to a peer inside this window; no server or font is needed.
 
 Run **Network > Datagram Sender** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `cb116e1b831d60eff2c4bd274311d3347729d92d14ebaf677f31610c5998d5bd`
+SHA256: `47811d19f1b3dcf315ae6c803d9d7c6dc237ec5665aaaa77db4dc87efc91674b`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Network/Datagram%20Sender.py)
+Local source: `Scripts/Network/Datagram Sender.py`. These bytes are uncommitted; no immutable source link is available.

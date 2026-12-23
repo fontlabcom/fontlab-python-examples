@@ -6,7 +6,9 @@ categories: ["Widgets"]
 
 # Multiple Page Widget
 
-Show multiple page widget using FontLab PythonQt; no font data is changed.
+Choose a page from a menu; only this page is visible.
+
+No font data is changed.
 
 Run **Widgets > Multiple Page Widget** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `e9a1132b62dfb90987cea5375a28a42063e7bbeef217eef2d2e26aaacce448a7`
+SHA256: `bd4b17c3d88796c9de2c0aa95d8e0519a78883e14feab5a4b0a4fd1648a73e61`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Widgets/Multiple%20Page%20Widget.py)
+Local source: `Scripts/Widgets/Multiple Page Widget.py`. These bytes are uncommitted; no immutable source link is available.

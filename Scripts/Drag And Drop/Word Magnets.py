@@ -2,7 +2,10 @@
 # Clean-room implementation from clean-room-specs/da76600eaea7a121.md
 # this_file: Scripts/Drag And Drop/Word Magnets.py
 
-"""Word Magnets: modeless PythonQt demonstration; no font data is changed."""
+"""Move word magnets around to make a sentence.
+
+No font data is changed.
+"""
 
 TITLE = "Drag tiles"
 MAIN = False
@@ -318,10 +321,10 @@ def configure(s):
             label.setText(text)
             if KIND == "magnets":
                 label.setStyleSheet(
-                    "QLabel { background: #e3edda; border: 1px solid #9baa90; border-radius: 8px; padding: 6px; }"
+                    "QLabel { background: #e3edda; border: 1px solid #9baa90; border-radius: 8px; padding: 6px; color: #222; }"
                 )
             else:
-                label.setStyleSheet("QLabel { background: #e8e3d5; padding: 4px; }")
+                label.setStyleSheet("QLabel { background: #e8e3d5; padding: 4px; color: #222; }")
         label.adjustSize()
         label.move(max(0, int(x)), max(0, int(y)))
         label.show()
@@ -388,8 +391,8 @@ def configure(s):
         for word in WORDS[: 50 if KIND == "magnets" else 40]:
             label = add(panels[0], word, x, y)
             x += int(value(label, "width")) + 6
-            if x > 560:
-                x, y = 8, y + 40
+            if x > 280:
+                x, y = 8, y + 36
     s.keep("labels", labels)
     s.keep("add", add)
     s.keep("payload", payload)

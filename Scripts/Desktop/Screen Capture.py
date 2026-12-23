@@ -2,12 +2,30 @@
 # Clean-room implementation from clean-room-specs/65d15d1fbc1b15e9.md
 # this_file: Scripts/Desktop/Screen Capture.py
 
-"""Screen Capture: modeless PythonQt demonstration; no font data is changed."""
+"""Take a picture of the main screen, after a delay if you like, and save it.
+
+No font data is changed.
+"""
 
 from pathlib import Path
 from fontlab_python_lessons import qt_demos as S
 
 
+@S.fly_layout(
+    picture="preview",
+    actions=("save", "new"),
+    primary="new",
+    rows=(("delay", "hide"),),
+    captions={
+        "delay": "Delay, seconds",
+    },
+    help={
+        "delay": "How long to wait before the picture is taken, in seconds.",
+        "hide": "Hides this window while the picture is taken, so that it is not in the picture.",
+        "new": "Takes a picture of the main screen now or after the delay.",
+        "save": "Saves the last picture in the folder of this example.",
+    },
+)
 def build(qt):
     with S.Session(qt, "Explicit screen capture") as s:
         s.vertical()

@@ -1,12 +1,15 @@
 # SPDX-License-Identifier: Apache-2.0
 # Clean-room implementation from clean-room-specs/428c50abcef7adfe.md
 # this_file: Scripts/Rich Text/Source Syntax Highlighter.py
-"""Source Syntax Highlighter in a retained modeless FontLab panel. Setup: Lessons and Fly App."""
+"""Colour source code while you type, also in comments with several lines.
+
+Setup: Lessons and Fly App.
+"""
 
 from contextlib import contextmanager
 from pathlib import Path
 
-from fontlab_python_lessons.qt_demos import ExampleHandle
+from fontlab_python_lessons.qt_demos import ExampleHandle, fly_layout
 
 
 def value(obj, name):
@@ -138,6 +141,12 @@ def spans(text, inside=False):
     return result, inside
 
 
+@fly_layout(
+    message="status",
+    help={
+        "editor": "Type C++ code here. Keywords, names and comments get their colours at once.",
+    },
+)
 def build(qt):
     gui = qt.QtGui
     with owned(qt, "Source colorizer") as (handle, layout):

@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # Original code; inspiration only (source grant unresolved; no code copied):
 # _reference/RobotLocomotion_director/src/python/director/affordancepanel.py:39
-"""Demonstrate loaded glyph form with owned sample data and modeless UI.
+"""Load a form that was drawn in Qt Designer and use its fields from Python.
+
+No font data is changed.
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 """
@@ -37,6 +39,21 @@ def _load(qt: Any, parent: Any) -> Any:
             loader.deleteLater()
 
 
+@S.fly_layout(
+    message="result",
+    actions=("apply",),
+    primary="apply",
+    rows=(("glyph_name", "advance"),),
+    captions={
+        "glyph_name": "Glyph",
+        "advance": "Advance",
+    },
+    help={
+        "glyph_name": "A glyph name. It is only a sample; the font does not change.",
+        "advance": "A sample advance width in font units.",
+        "apply": "Reads both fields and shows them in the status line.",
+    },
+)
 def build(qt: Any) -> ExampleHandle:
     with S.Session(qt, "Loaded sample glyph form", qt.QtGui.QWidget()) as session:
         handle = session.h

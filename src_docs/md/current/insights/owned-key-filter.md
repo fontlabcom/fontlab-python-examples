@@ -6,7 +6,9 @@ categories: ["Insights"]
 
 # Owned Key Filter
 
-Demonstrate owned key filter with owned sample data and modeless UI.
+Watch the keys that are typed in one field without taking them away from it.
+
+No font data is changed.
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 
@@ -16,6 +18,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `77458e4352f57b4f6a0bada3d29f519fd86b86e1cf921b46cdcb5985a12a9ba6`
+SHA256: `9c52bebfbc53df5115c43ba583b0ceb0cf6a5e5a83073015a491bc55af9e1acd`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Insights/Owned%20Key%20Filter.py)
+Local source: `Scripts/Insights/Owned Key Filter.py`. These bytes are uncommitted; no immutable source link is available.

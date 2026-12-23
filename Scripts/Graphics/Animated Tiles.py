@@ -2,11 +2,14 @@
 # Clean-room implementation from clean-room-specs/1cf57c0f2ac8880a.md
 # this_file: Scripts/Graphics/Animated Tiles.py
 
-"""Show animated tiles using FontLab PythonQt; no font data is changed."""
+"""Many tiles fly to a new formation, one after the other.
+
+No font data is changed.
+"""
 
 from contextlib import contextmanager
 
-from fontlab_python_lessons.qt_demos import ExampleHandle
+from fontlab_python_lessons.qt_demos import ExampleHandle, fly_layout
 
 
 @contextmanager
@@ -119,6 +122,18 @@ def positions(name):
     return result
 
 
+@fly_layout(
+    picture="view",
+    height=400,
+    rows=(("Grid", "Ellipse", "Figure eight", "Scatter", "Center"),),
+    help={
+        "Grid": "Arranges the tiles in rows and columns.",
+        "Ellipse": "Arranges the tiles on an ellipse.",
+        "Figure eight": "Arranges the tiles on a figure eight.",
+        "Scatter": "Puts each tile in a random place.",
+        "Center": "Brings all tiles to the middle.",
+    },
+)
 def build(qt):
     core, gui = qt.QtCore, qt.QtGui
     with owned(qt, "Tile formations") as (handle, layout):

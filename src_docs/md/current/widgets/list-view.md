@@ -6,7 +6,9 @@ categories: ["Widgets"]
 
 # List View
 
-Show list view using FontLab PythonQt; no font data is changed.
+A list with three items, shown by a model.
+
+No font data is changed.
 
 Run **Widgets > List View** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `96681d208692eaa58a8a5c8ff709f104fbbdc80918a94618024068f80a93eb7f`
+SHA256: `6aaaf445a52a92b76eaaef4ae05605472b896f0f03dfa10020d7582099b4118c`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Widgets/List%20View.py)
+Local source: `Scripts/Widgets/List View.py`. These bytes are uncommitted; no immutable source link is available.

@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # Original code; inspiration only (no reference code copied):
 # _reference/exp111_pyTSon-Scripts/include/ts3widgets/filetransfer.py:660 — source licence unresolved; see catalog/insights.json.
-"""Demonstrate glyph list with owned sample data and modeless UI.
+"""Filter a list of glyph names with a list model.
+
+No font data is changed.
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 """
@@ -13,6 +15,18 @@ from fontlab_python_lessons.qt_demos import ExampleHandle
 from fontlab_python_lessons import qt_demos as S
 
 
+@S.fly_layout(
+    rows=(("filter", "apply"),),
+    captions={
+        "filter": "Starts with",
+    },
+    primary="apply",
+    help={
+        "filter": "The first letters of the names to show. Leave it empty to show all.",
+        "apply": "Shows only the names that start with these letters.",
+        "view": "The names that fit. They are samples, not the glyphs of your font.",
+    },
+)
 def build(qt: Any) -> ExampleHandle:
     gui = qt.QtGui
     names = ("A", "Aacute", "H", "O", "space")

@@ -6,7 +6,10 @@ categories: ["Insights"]
 
 # Callback Errors
 
-Demonstrate callback errors with owned sample data and modeless UI.
+Type a number that is too large, or a word: the error appears in the status
+line and the window goes on.
+
+No font data is changed.
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 
@@ -16,6 +19,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `e0b505363696a29db93276cef84e96ea0456a66cec2cb98930e444e8f3cd70df`
+SHA256: `dde893ffaf58b652bfb8a73896858a2d39e0b15c458d87ee655dbcb5936084df`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Insights/Callback%20Errors.py)
+Local source: `Scripts/Insights/Callback Errors.py`. These bytes are uncommitted; no immutable source link is available.

@@ -43,14 +43,24 @@
 #############################################################################
 
 
-"""Show widget gallery using FontLab PythonQt; no font data is changed."""
+"""The most common Qt controls in one window. Choose a style to compare how
+they look.
+
+No font data is changed.
+"""
 
 from typing import Any
 
-from fontlab_python_lessons.qt_demos import apply_style
+from fontlab_python_lessons.qt_demos import apply_style, fly_layout
 from fontlab_python_lessons.qt_demos import ExampleHandle
 
 
+@fly_layout(
+    primary="Default Push Button",
+    help={
+        "*": "A sample control. Change the style at the top to see its other looks.",
+    },
+)
 def build(qt: Any) -> ExampleHandle:
     QCheckBox = qt.QtGui.QCheckBox
     QComboBox = qt.QtGui.QComboBox

@@ -6,7 +6,9 @@ categories: ["Widgets"]
 
 # Shape Tooltips
 
-Show shape tooltips using FontLab PythonQt; no font data is changed.
+Move the pointer over a shape to see its name; drag a shape to move it.
+
+No font data is changed.
 
 Run **Widgets > Shape Tooltips** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `b44722190ea456eedee1dc3d289c5e7d8baf1951fa379f079bca0c4ea3d72e5e`
+SHA256: `0dea3e89cf80eda0d0b9d4ca79de6bb3d415ce8c0d39e1b18a56ff62571034f1`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Widgets/Shape%20Tooltips.py)
+Local source: `Scripts/Widgets/Shape Tooltips.py`. These bytes are uncommitted; no immutable source link is available.

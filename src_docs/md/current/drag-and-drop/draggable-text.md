@@ -6,7 +6,9 @@ categories: ["Drag And Drop"]
 
 # Draggable Text
 
-Draggable Text: modeless PythonQt demonstration; no font data is changed.
+Drag the words to new places, or drop text from another program.
+
+No font data is changed.
 
 Run **Drag And Drop > Draggable Text** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `5a713e93c26cdfc4592e70bff80f5bc5fe6e114cd99eb5add822093a91bcd0cb`
+SHA256: `09e5519fe058d5a01242c28da594e1dd1d8ca2972028823c76a90a0077354033`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Drag%20And%20Drop/Draggable%20Text.py)
+Local source: `Scripts/Drag And Drop/Draggable Text.py`. These bytes are uncommitted; no immutable source link is available.

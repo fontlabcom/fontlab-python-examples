@@ -6,7 +6,9 @@ categories: ["Desktop"]
 
 # Tray Notifications
 
-Tray Notifications: modeless PythonQt demonstration; no font data is changed.
+Put an icon in the system menu bar and send a notification from it.
+
+No font data is changed.
 
 Run **Desktop > Tray Notifications** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `796039beccecd4576e7a82cd530bf8d762b000e0a16a8827d3de8581a6964ac5`
+SHA256: `86009ea7e966afd3cbb02d018cf31cce8f24bb26532642c5eb74c50e82d1e974`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Desktop/Tray%20Notifications.py)
+Local source: `Scripts/Desktop/Tray Notifications.py`. These bytes are uncommitted; no immutable source link is available.

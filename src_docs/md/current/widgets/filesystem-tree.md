@@ -6,7 +6,9 @@ categories: ["Widgets"]
 
 # Filesystem Tree
 
-Show filesystem tree using FontLab PythonQt; no font data is changed.
+Show your home folder as a tree.
+
+No font data is changed.
 
 Run **Widgets > Filesystem Tree** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `43d5b05cbc61e0161ec8c26c63ff067147757f2e83f347b0def6fc9196574779`
+SHA256: `b801faa3f23cc6ff94462bde880422acb0a3946ddaec50c48986719fef2e5f4b`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Widgets/Filesystem%20Tree.py)
+Local source: `Scripts/Widgets/Filesystem Tree.py`. These bytes are uncommitted; no immutable source link is available.

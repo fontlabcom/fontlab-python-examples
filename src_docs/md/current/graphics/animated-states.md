@@ -6,7 +6,10 @@ categories: ["Graphics"]
 
 # Animated States
 
-Show animated states using FontLab PythonQt; no font data is changed.
+A small form and its pictures move between three arrangements when you click
+the button in the scene.
+
+No font data is changed.
 
 Run **Graphics > Animated States** from FontLab's Scripts menu.
 
@@ -14,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `1955b2f092dce069b533790303aa113e0f12f54d7017410ba12c1560f1beb884`
+SHA256: `2654d3bc344bb9fb2517e9a54b25b79fceb803c56569243d4bf01d8a48efc4a0`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Graphics/Animated%20States.py)
+Local source: `Scripts/Graphics/Animated States.py`. These bytes are uncommitted; no immutable source link is available.

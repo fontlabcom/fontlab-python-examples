@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # Clean-room implementation from clean-room-specs/eba98690c141a070.md
 # this_file: Scripts/Main Windows/Single Document Windows.py
-"""Single Document Windows in a retained modeless FontLab panel. Setup: Lessons and Fly App."""
+"""A text editor that opens each document in a window of its own.
+
+Setup: Lessons and Fly App.
+"""
 
 TITLE = "Owned document workspace"
 MAIN = True
@@ -10,7 +13,7 @@ MODE = "sdi"
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from fontlab_python_lessons.qt_demos import ExampleHandle
+from fontlab_python_lessons.qt_demos import ExampleHandle, fly_layout
 
 
 def value(obj, name):
@@ -170,6 +173,12 @@ class Session:
         return self.handle
 
 
+@fly_layout(
+    help={
+        "editor": "Type or paste text here. The menus and the toolbar work on this text.",
+        "*": "This button does the same as the menu command with its name.",
+    },
+)
 def build(qt):
     session = Session(qt, TITLE, MAIN)
     try:

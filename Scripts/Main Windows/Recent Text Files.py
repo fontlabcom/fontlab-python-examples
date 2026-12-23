@@ -1,7 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 # Clean-room implementation from clean-room-specs/09afeea11be83f4f.md
 # this_file: Scripts/Main Windows/Recent Text Files.py
-"""Recent Text Files in a retained modeless FontLab panel. Setup: Lessons and Fly App."""
+"""A text editor in a main window with menus, a toolbar and a list of recent
+files.
+
+Setup: Lessons and Fly App.
+"""
 
 TITLE = "Owned document workspace"
 MAIN = True
@@ -10,7 +14,7 @@ MODE = "recent"
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from fontlab_python_lessons.qt_demos import ExampleHandle
+from fontlab_python_lessons.qt_demos import ExampleHandle, fly_layout
 
 
 def value(obj, name):
@@ -170,6 +174,12 @@ class Session:
         return self.handle
 
 
+@fly_layout(
+    help={
+        "editor": "Type or paste text here. The menus and the toolbar work on this text.",
+        "*": "This button does the same as the menu command with its name.",
+    },
+)
 def build(qt):
     session = Session(qt, TITLE, MAIN)
     try:

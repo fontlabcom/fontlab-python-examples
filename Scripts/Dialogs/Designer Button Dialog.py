@@ -2,11 +2,15 @@
 # SPDX-License-Identifier: MIT
 # Adapted from Michael Herrmann's pyqt/examples, src/05 Qt Designer Python/main.py.
 # See ports/pyqt-examples-LICENSE.md and catalog/ports.json for exact provenance.
-"""Load an inline Designer UI and its OK/Cancel connections via QUiLoader."""
+"""Load a window from a Qt Designer form. Its OK and Cancel buttons are
+connected in the form, not in Python.
+
+No font data is changed.
+"""
 
 from typing import Any
 
-from fontlab_python_lessons.qt_demos import ExampleHandle
+from fontlab_python_lessons.qt_demos import ExampleHandle, fly_layout
 
 
 def _load(qt: Any) -> Any:
@@ -30,6 +34,13 @@ def _load(qt: Any) -> Any:
             loader.deleteLater()
 
 
+@fly_layout(
+    primary="OK",
+    help={
+        "OK": "Accepts the form and closes the window.",
+        "Cancel": "Rejects the form and closes the window.",
+    },
+)
 def build(qt: Any) -> ExampleHandle:
     window = _load(qt)
     handle = ExampleHandle(window, lambda: {"result": int(window.result())})

@@ -6,7 +6,9 @@ categories: ["Drag And Drop"]
 
 # Tile Puzzle
 
-Tile Puzzle: modeless PythonQt demonstration; no font data is changed.
+Drag the numbered tiles to the board until the picture is complete.
+
+No font data is changed.
 
 Run **Drag And Drop > Tile Puzzle** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `970109c7bf1de1909b2bff718d6e3f8ff2e96cb6569fbab679a8a3b435697760`
+SHA256: `6c72dc32f6d980a4f54ba60fcd1e6859219861129bf90a67bd1911e566081071`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Drag%20And%20Drop/Tile%20Puzzle.py)
+Local source: `Scripts/Drag And Drop/Tile Puzzle.py`. These bytes are uncommitted; no immutable source link is available.

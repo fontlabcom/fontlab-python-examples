@@ -2,7 +2,10 @@
 # Clean-room implementation from clean-room-specs/878fe9f714df3b5e.md
 # this_file: Scripts/Item Views/Tile Puzzle.py
 
-"""Tile Puzzle: modeless PythonQt demonstration; no font data is changed."""
+"""Drag the tiles from the list to the board until the picture is complete.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
@@ -11,6 +14,12 @@ import random
 MIME = "application/x-fontlab-cleanroom-tile"
 
 
+@S.fly_layout(
+    help={
+        "pieces": "The tiles that are not on the board yet. Drag them to the board.",
+        "board": "Drop a tile on a cell. Drag it again to move it.",
+    },
+)
 def build(qt):
     with S.Session(qt, "Five by five tile puzzle") as s:
         s.vertical()
@@ -183,8 +192,11 @@ def build(qt):
 
         list_model = s.keep("pieces_model", Pieces(s.window))
         board_model = s.keep("board_model", Board(s.window))
-        list_view = s.view("pieces", list_model, "QListView")
-        board_view = s.view("board", board_model)
+        side = g.QHBoxLayout()
+        s.layout.addLayout(side, 1)
+        list_view = s.view("pieces", list_model, "QListView", side)
+        board_view = s.view("board", board_model, layout=side)
+        board_view.setMinimumSize(300, 290)
         list_view.setViewMode(g.QListView.IconMode)
         board_view.horizontalHeader().setDefaultSectionSize(50)
         board_view.verticalHeader().setDefaultSectionSize(50)

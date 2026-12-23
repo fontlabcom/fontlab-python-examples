@@ -6,7 +6,9 @@ categories: ["Insights"]
 
 # Signal Lifetime
 
-Demonstrate signal lifetime with owned sample data and modeless UI.
+Connect a button so that the connection ends with the window.
+
+No font data is changed.
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 
@@ -16,6 +18,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `9409e8a53b309ae494ad0d4554de65ed73ab012b35667d5c14eedb7a36e92996`
+SHA256: `e2639bbb715f2e5719926c24b2cf6a2a2dde4d875f489a7c884fa7c99b7608b1`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Insights/Signal%20Lifetime.py)
+Local source: `Scripts/Insights/Signal Lifetime.py`. These bytes are uncommitted; no immutable source link is available.

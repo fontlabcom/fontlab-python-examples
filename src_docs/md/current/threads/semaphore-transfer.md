@@ -6,7 +6,10 @@ categories: ["Threads"]
 
 # Semaphore Transfer
 
-Semaphore Transfer. Setup: FontLab 9, Fly App and Lessons; no font needed.
+Two threads share a small buffer. Two semaphores count the free and the used
+places.
+
+Setup: FontLab 9, Fly App and Lessons; no font needed.
 
 Run **Threads > Semaphore Transfer** from FontLab's Scripts menu.
 
@@ -14,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `b7891f61f07f76b2505631d5307ccff19612e1976a4c843c9da93c9a99571d72`
+SHA256: `5eaf8e43953b5b16c2a65c17aab494897801731a485da4e24f1d474b0e3c226a`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Threads/Semaphore%20Transfer.py)
+Local source: `Scripts/Threads/Semaphore Transfer.py`. These bytes are uncommitted; no immutable source link is available.

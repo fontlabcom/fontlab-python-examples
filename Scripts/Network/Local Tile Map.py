@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # Clean-room implementation from clean-room-specs/d8803c2afaabf3d5.md
 # this_file: Scripts/Network/Local Tile Map.py
-"""Local Tile Map with an owned local peer; no external server or font needed."""
+"""A map made of small tiles that load as you move. Drag the map to move it.
+
+It talks only to a peer inside this window; no server or font is needed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 from fontlab_python_lessons.qt_demos import value
@@ -214,6 +217,19 @@ def configure(s):
     s.timer("initial_tiles", fetch, 0, once=True)
 
 
+@S.fly_layout(
+    picture="map",
+    height=360,
+    rows=(("City", "Night", "Information"),),
+    captions={
+        "City": "Place",
+    },
+    help={
+        "City": "Moves the map to one of the sample places.",
+        "Night": "Changes between the day and the night colours.",
+        "Information": "Says where the tiles come from.",
+    },
+)
 def build(qt):
     with Session(qt, TITLE, MAIN) as session:
         configure(session)

@@ -3,7 +3,11 @@
 # this_file: Scripts/Widgets/Clock Component.py
 
 
-"""Show the clock component with its original interactive clock controls."""
+"""A clock widget that you can use again in other windows, with a setting for
+the time zone.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
@@ -118,7 +122,6 @@ def clock(qt, designer=False, shaped=False):
             face.update()
 
         field = s.spin("offset_hours", -12, 12, 0)
-        s.label("Hour offset from local time")
         s.link(field, "valueChanged(int)", offset)
         s.keep("set_offset", offset)
         s.keep("reset", lambda: offset(0))
@@ -127,6 +130,17 @@ def clock(qt, designer=False, shaped=False):
         return s.h
 
 
+@S.fly_layout(
+    picture="canvas",
+    height=320,
+    rows=(("offset_hours",),),
+    captions={
+        "offset_hours": "Hours from local time",
+    },
+    help={
+        "offset_hours": "Moves the clock by whole hours, for example to another time zone.",
+    },
+)
 def build(qt):
     return clock(qt, designer=True, shaped=False)
 

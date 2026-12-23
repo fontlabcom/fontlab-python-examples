@@ -1,7 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # Clean-room implementation from clean-room-specs/4d19e62d93dd761c.md
 # this_file: Scripts/Tutorials/Address Collection Stage 4.py
-"""Address Collection Stage 4 in a retained modeless FontLab panel. Setup: Lessons and Fly App."""
+"""Stage 4 of 7: change and remove contacts.
+
+Setup: Lessons and Fly App.
+"""
 
 TITLE = "Address collection — stage 4"
 MAIN = False
@@ -10,7 +13,7 @@ STAGE = 4
 from pathlib import Path
 from tempfile import mkdtemp
 
-from fontlab_python_lessons.qt_demos import ExampleHandle
+from fontlab_python_lessons.qt_demos import ExampleHandle, fly_layout
 
 
 def value(obj, name):
@@ -160,6 +163,21 @@ class Session:
         return self.handle
 
 
+@fly_layout(
+    rows=(("Add", "Submit", "Cancel"), ("Previous", "Next", "Edit", "Remove")),
+    primary="Add",
+    help={
+        "name": "The name of the contact. Click Add or Edit first; then you can type here.",
+        "address": "The address of the contact, on as many lines as you need.",
+        "Add": "Empties the fields for a new contact. Submit keeps it, Cancel drops it.",
+        "Submit": "Keeps the contact that you typed or edited.",
+        "Cancel": "Drops what you typed and shows the previous contact again.",
+        "Next": "Shows the next contact in alphabetical order.",
+        "Previous": "Shows the previous contact in alphabetical order.",
+        "Edit": "Lets you change the contact on show. Submit keeps the change.",
+        "Remove": "Asks first, then removes the contact on show from the list.",
+    },
+)
 def build(qt):
     session = Session(qt, TITLE, MAIN)
     try:

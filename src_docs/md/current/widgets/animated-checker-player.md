@@ -6,7 +6,9 @@ categories: ["Widgets"]
 
 # Animated Checker Player
 
-Show animated checker player using FontLab PythonQt; no font data is changed.
+Play an animated GIF file, one frame at a time or at another speed.
+
+No font data is changed.
 
 Run **Widgets > Animated Checker Player** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `36b82f2803642bd8f262ad31d5c9d10b405b8cf6bf8b19e0da94b17851a29b7b`
+SHA256: `c09fa4157b9e300bcdd01b482fc73dc252903b6be3d2dcbaba5fcfe8268a12cc`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Widgets/Animated%20Checker%20Player.py)
+Local source: `Scripts/Widgets/Animated Checker Player.py`. These bytes are uncommitted; no immutable source link is available.

@@ -2,13 +2,21 @@
 # SPDX-License-Identifier: MIT
 # Adapted from Michael Herrmann, pyqt/examples: src/13 PyQt6 QListView/main.py.
 # See ports/pyqt-examples-LICENSE.md and catalog/ports.json for provenance.
-"""Show list view using FontLab PythonQt; no font data is changed."""
+"""A list with three items, shown by a model.
+
+No font data is changed.
+"""
 
 from typing import Any
 
-from fontlab_python_lessons.qt_demos import ExampleHandle
+from fontlab_python_lessons.qt_demos import ExampleHandle, fly_layout
 
 
+@fly_layout(
+    help={
+        "*": "Three sample items. Double-click an item to change its text.",
+    },
+)
 def build(qt: Any) -> ExampleHandle:
     view = qt.QtGui.QListView()
     model = qt.QtGui.QStringListModel(  # PythonQt places it in QtGui

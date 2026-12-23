@@ -30,4 +30,6 @@ def launch(name: str) -> Any:
 
     from .ui import dialog_type
 
-    return show_script_dialog(dialog_type(name), "examples-" + name)
+    dialog = show_script_dialog(dialog_type(name), "examples-" + name)
+    dialog.fit()
+    return dialog

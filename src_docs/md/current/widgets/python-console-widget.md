@@ -6,7 +6,10 @@ categories: ["Widgets"]
 
 # Python Console Widget
 
-Show python console widget using FontLab PythonQt; no font data is changed.
+Type a Python expression and press Return. The arrow keys bring back earlier
+ones.
+
+No font data is changed.
 
 Run **Widgets > Python Console Widget** from FontLab's Scripts menu.
 
@@ -14,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `366e26f96b391f50ce1f3cd81018396ce2e77b7dd8eb80dd622bdc8b3bbdfb9e`
+SHA256: `233ac8951ccb346e5000c716456aceb4f24963a7e11b5dd0b1bcaed7fc3c3ed3`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Widgets/Python%20Console%20Widget.py)
+Local source: `Scripts/Widgets/Python Console Widget.py`. These bytes are uncommitted; no immutable source link is available.

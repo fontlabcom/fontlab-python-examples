@@ -6,7 +6,9 @@ categories: ["OpenGL"]
 
 # Raster And OpenGL Painting
 
-Compare the same animated QPainter scene on raster and OpenGL surfaces.
+The same moving drawing twice: painted by Qt and painted by OpenGL.
+
+No font data is changed.
 
 Run **OpenGL > Raster And OpenGL Painting** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `641c4679a0fe7174964a402d963992bb27582818a5e29e24fe599b89e4105e74`
+SHA256: `6879a28fc1a0fd91d33b046dadf196dea1172f79f4899c6d3b88488c79b35f76`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/OpenGL/Raster%20And%20OpenGL%20Painting.py)
+Local source: `Scripts/OpenGL/Raster And OpenGL Painting.py`. These bytes are uncommitted; no immutable source link is available.

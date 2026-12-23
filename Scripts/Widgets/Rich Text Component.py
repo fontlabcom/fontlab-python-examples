@@ -2,11 +2,19 @@
 # Clean-room implementation from clean-room-specs/bcfa5de0140286d5.md
 # this_file: Scripts/Widgets/Rich Text Component.py
 
-"""Show rich text component using FontLab PythonQt; no font data is changed."""
+"""A text field that shows formatted text and can give it back as HTML.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
 
+@S.fly_layout(
+    help={
+        "text": "Formatted text. You can edit it.",
+    },
+)
 def build(qt):
     with S.Session(qt, "Rich text component") as s:
         s.vertical()

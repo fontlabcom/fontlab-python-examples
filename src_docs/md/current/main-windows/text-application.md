@@ -6,7 +6,9 @@ categories: ["Main Windows"]
 
 # Text Application
 
-Text Application in a retained modeless FontLab panel. Setup: Lessons and Fly App.
+A complete small text editor with menus, a toolbar and a status bar.
+
+Setup: Lessons and Fly App.
 
 Run **Main Windows > Text Application** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `a9a53b30c820a2209764a4491cdb0ba31340c49edfa508b53d7f3a0f88367709`
+SHA256: `5b84049d66f2951d3a6cfd676e2031ef6212a34c691487545baa20980e23f5cf`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Main%20Windows/Text%20Application.py)
+Local source: `Scripts/Main Windows/Text Application.py`. These bytes are uncommitted; no immutable source link is available.

@@ -2,11 +2,24 @@
 # Clean-room implementation from clean-room-specs/136c45cc9f97c218.md
 # this_file: Scripts/Widgets/Window Flag Gallery.py
 
-"""Show window flag gallery using FontLab PythonQt; no font data is changed."""
+"""Choose what kind of window to open and which parts its frame has. A second
+window shows the result.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
 
+@S.fly_layout(
+    help={
+        "FramelessWindowHint": "Opens the second window without a frame.",
+        "WindowStaysOnTopHint": "Keeps the second window above all others.",
+        "WindowTitleHint": "Gives the second window a title bar.",
+        "WindowCloseButtonHint": "Gives the second window a close button.",
+        "*": "The kind of the second window. It opens again with this kind.",
+    },
+)
 def build(qt):
     with S.Session(qt, "Window flags") as s:
         s.vertical()

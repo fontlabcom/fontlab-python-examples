@@ -6,7 +6,9 @@ categories: ["Widgets"]
 
 # Button And Alert
 
-Original Click-to-alert behavior with asynchronous, example-window modality.
+A button that opens a message. The rest of FontLab stays usable.
+
+No font data is changed.
 
 Run **Widgets > Button And Alert** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `eed4d70257dabc960c6e979ee653eb1a9d40d56cfbf3bcb69a6ec11194d07352`
+SHA256: `1717eea35afcb0f9b6d931554da8e347cbe3ff939b826ec4d2674605b3cb9e0a`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Widgets/Button%20And%20Alert.py)
+Local source: `Scripts/Widgets/Button And Alert.py`. These bytes are uncommitted; no immutable source link is available.

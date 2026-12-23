@@ -2,11 +2,25 @@
 # Clean-room implementation from clean-room-specs/7ba49e67588b1329.md
 # this_file: Scripts/Widgets/Date And Time Editor.py
 
-"""Show date and time editor using FontLab PythonQt; no font data is changed."""
+"""Two date fields that open a calendar.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
 
+@S.fly_layout(
+    rows=(("date", "datetime"),),
+    captions={
+        "date": "Date",
+        "datetime": "Date and time",
+    },
+    help={
+        "date": "Click the arrow to choose a day in the calendar.",
+        "datetime": "Click the arrow to choose a day; type the time.",
+    },
+)
 def build(qt):
     with S.Session(qt, "Popup date editors") as s:
         s.vertical()

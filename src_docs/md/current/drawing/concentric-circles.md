@@ -6,7 +6,10 @@ categories: ["Drawing"]
 
 # Concentric Circles
 
-Show concentric circles using FontLab PythonQt; no font data is changed.
+Compare circles drawn with whole and with fractional coordinates, with and
+without smooth edges.
+
+No font data is changed.
 
 Run **Drawing > Concentric Circles** from FontLab's Scripts menu.
 
@@ -14,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `f786e7db5bdd9f04c91c3c0d85b1ae8b09235e8683cf95b07c172a162f0c5050`
+SHA256: `421bc1b212a76993a0ce760f4d6f2e43d29719172a58eef75f7dbbd753e0896f`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Drawing/Concentric%20Circles.py)
+Local source: `Scripts/Drawing/Concentric Circles.py`. These bytes are uncommitted; no immutable source link is available.

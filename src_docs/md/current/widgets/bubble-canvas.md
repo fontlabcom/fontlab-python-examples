@@ -6,7 +6,10 @@ categories: ["Widgets"]
 
 # Bubble Canvas
 
-Show bubble canvas using FontLab PythonQt; no font data is changed.
+Bubbles rise all the time. Press the mouse button to make a new one; hold it
+and the bubble grows.
+
+No font data is changed.
 
 Run **Widgets > Bubble Canvas** from FontLab's Scripts menu.
 
@@ -14,6 +17,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `ee8a95c87579d202e6f391f11b5360f3e3ffabbcbb9153acd99394952f78f394`
+SHA256: `67c3554ee40575ea923474c7ffd3651f66c1ed2d55558bd3cbfb418062ab4f4e`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Widgets/Bubble%20Canvas.py)
+Local source: `Scripts/Widgets/Bubble Canvas.py`. These bytes are uncommitted; no immutable source link is available.

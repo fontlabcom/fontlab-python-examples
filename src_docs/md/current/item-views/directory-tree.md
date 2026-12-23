@@ -6,7 +6,9 @@ categories: ["Item Views"]
 
 # Directory Tree
 
-Directory Tree: modeless PythonQt demonstration; no font data is changed.
+Show a folder as a tree with Qt's file system model.
+
+No font data is changed.
 
 Run **Item Views > Directory Tree** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `715864db026605d91e39f168d7cc81b6196fbfb944c462ae911f2b573d278252`
+SHA256: `cd4ae9068280ff4e2f61047f9200115a70fa05e737f0d67332b87f22b2359a7e`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Item%20Views/Directory%20Tree.py)
+Local source: `Scripts/Item Views/Directory Tree.py`. These bytes are uncommitted; no immutable source link is available.

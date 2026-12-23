@@ -6,7 +6,9 @@ categories: ["Widgets"]
 
 # Scientist Table
 
-Show scientist table using FontLab PythonQt; no font data is changed.
+A table with three scientists and what they are known for.
+
+No font data is changed.
 
 Run **Widgets > Scientist Table** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `9ce66207331465930a474bf1123bdb2e037a251fe1f7092167231db1132cb9ec`
+SHA256: `0591b44eddff004980c0fb94496ce4c6be1781138ef5e64170757456ba179b4c`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Widgets/Scientist%20Table.py)
+Local source: `Scripts/Widgets/Scientist Table.py`. These bytes are uncommitted; no immutable source link is available.

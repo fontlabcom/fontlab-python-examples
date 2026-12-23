@@ -1,7 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 # Clean-room implementation from clean-room-specs/79f3a23172968ad2.md
 # this_file: Scripts/Network/Blocking Fortune Client.py
-"""Blocking Fortune Client with an owned local peer; no external server or font needed."""
+"""Ask a server for a text in a background thread that may wait, so the window
+does not.
+
+It talks only to a peer inside this window; no server or font is needed.
+"""
 
 import queue
 import socket
@@ -204,6 +208,21 @@ def configure(s):
     s.keep("cancel", cancel)
 
 
+@S.fly_layout(
+    message="status",
+    actions=("Get Fortune",),
+    primary="Get Fortune",
+    rows=(("host", "port"),),
+    captions={
+        "host": "Host",
+        "port": "Port",
+    },
+    help={
+        "host": "The address of the server inside this window. Other addresses are refused.",
+        "port": "The port of the server inside this window. Other ports are refused.",
+        "Get Fortune": "Asks the server for one short text and shows it in the status line.",
+    },
+)
 def build(qt):
     with Session(qt, TITLE, MAIN) as session:
         configure(session)

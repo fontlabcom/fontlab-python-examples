@@ -2,13 +2,20 @@
 # Clean-room implementation from clean-room-specs/b823a76f79197d84.md
 # this_file: Scripts/Graphics/Scene Lighting Effect.py
 
-"""Show scene lighting effect using FontLab PythonQt; no font data is changed."""
+"""A moving light changes the soft shadow of each block.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
 import math
 
 
+@S.fly_layout(
+    picture="view",
+    height=400,
+)
 def build(qt):
     with S.Session(qt, "Moving light and soft shadows") as s:
         s.vertical()

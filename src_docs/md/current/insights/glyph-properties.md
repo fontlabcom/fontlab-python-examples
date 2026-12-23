@@ -6,7 +6,9 @@ categories: ["Insights"]
 
 # Glyph Properties
 
-Demonstrate glyph properties with owned sample data and modeless UI.
+Store your own data on a widget with a Qt property and read it back.
+
+No font data is changed.
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 
@@ -16,6 +18,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `317185dc74eaf8a455454c39fe8ad50ebb7724418999d5debc657a93c971fd3e`
+SHA256: `a3c23ea15034459b4636e7f93a0407d9f001c07051a997f276f6e920a612cefa`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Insights/Glyph%20Properties.py)
+Local source: `Scripts/Insights/Glyph Properties.py`. These bytes are uncommitted; no immutable source link is available.

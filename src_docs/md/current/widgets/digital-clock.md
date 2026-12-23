@@ -6,7 +6,9 @@ categories: ["Widgets"]
 
 # Digital Clock
 
-Show digital clock using FontLab PythonQt; no font data is changed.
+A clock made with Qt's LCD number widget.
+
+No font data is changed.
 
 Run **Widgets > Digital Clock** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `06a4f4c57e1e6fd1e0d2d22ee5eb8524b5897eda95e537a76b8fd434a32473ca`
+SHA256: `349681a851ae165e028a8adf968f1ec9b62d6267baeaba5409c7ec6c092451a2`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Widgets/Digital%20Clock.py)
+Local source: `Scripts/Widgets/Digital Clock.py`. These bytes are uncommitted; no immutable source link is available.

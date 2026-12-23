@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # Original code; inspiration only (no reference code copied):
 # _reference/RobotLocomotion_director/src/python/director/robotposegui.py:610 — source licence unresolved; see catalog/insights.json.
-"""Demonstrate sandbox settings with owned sample data and modeless UI.
+"""Save a setting in a temporary file, away from the preferences of FontLab.
+
+No font data is changed.
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 """
@@ -13,6 +15,20 @@ from fontlab_python_lessons.qt_demos import ExampleHandle
 from fontlab_python_lessons import qt_demos as S
 
 
+@S.fly_layout(
+    message="status",
+    actions=("reset", "save"),
+    primary="save",
+    rows=(("input",),),
+    captions={
+        "input": "Sample text",
+    },
+    help={
+        "input": "The text to keep as a setting.",
+        "save": "Writes the text to a temporary settings file.",
+        "reset": "Removes the setting and puts the first text back.",
+    },
+)
 def build(qt: Any) -> ExampleHandle:
     gui, core = qt.QtGui, qt.QtCore
     key = "proof/sample"
@@ -30,7 +46,7 @@ def build(qt: Any) -> ExampleHandle:
         save = gui.QPushButton("Save sample", window)
         reset = gui.QPushButton("Reset owned sample", window)
         label = gui.QLabel(
-            "Temporary INI file; removed when this example closes", window
+            "Kept in a temporary file", window
         )
         layout = gui.QVBoxLayout(window)
         for control in (editor, save, reset, label):
@@ -53,7 +69,9 @@ def build(qt: Any) -> ExampleHandle:
 
         handle.connect_old(save, "clicked()", persist)
         handle.connect_old(reset, "clicked()", lambda: persist(True))
-        handle.controls.update(input=editor, save=save, reset=reset)
+        handle.controls.update(
+            input=editor, save=save, reset=reset, status=label
+        )
         handle.inspect_ui = lambda: {
             "sample": str(S.value(editor, "text")),
             "saved": str(settings.value(key, "Hamburgefontsiv")),

@@ -3,6 +3,7 @@
 # this_file: lessons/src/fontlab_python_lessons/qt_demos.py
 """Shared lifetime and controls retained from the licensed visual demos."""
 
+from dataclasses import dataclass, field
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from collections.abc import Callable
@@ -25,6 +26,7 @@ class ExampleHandle:
         self.after_close: list[Callable] = []
         self.model: Any = None
         self.controls: dict[str, Any] = {}
+        self.say: Callable[[str], Any] = lambda text: None  # the window shows it
 
     def connect(self, signal: Any, slot: Callable) -> None:
         """Retain the exact signal/slot pair until explicit disconnection."""
@@ -96,6 +98,19 @@ def value(obj, name):
     return result() if callable(result) else result
 
 
+class _State(dict):
+    """The plain data of a demo. A new ``error`` also goes to the status text."""
+
+    def __init__(self, handle):
+        dict.__init__(self)
+        self.handle = handle
+
+    def __setitem__(self, key, value):
+        dict.__setitem__(self, key, value)
+        if key == "error" and value:
+            self.handle.say(str(value))
+
+
 class Session:
     """Keep Python state outside wrappers and close partially built UI."""
 
@@ -103,7 +118,7 @@ class Session:
         self.qt, self.g, self.c = qt, qt.QtGui, qt.QtCore
         self.window = window if window is not None else self.g.QWidget()
         self.h = ExampleHandle(self.window, self.snapshot)
-        self.state, self.controls = {}, self.h.controls
+        self.state, self.controls = _State(self.h), self.h.controls
         self._temp, self.layout = None, None
         self.window.setWindowTitle(title)
         self.window.setAttribute(self.c.Qt.WA_QuitOnClose, False)
@@ -334,42 +349,61 @@ def apply_style(widget, style):
         apply_style(child, style)
 
 
+@dataclass(frozen=True)
+class FlyLayout:
+    """Where the parts of a demo go in its window; see ``fly_layout``."""
+
+    picture: str = ""
+    height: int = 300
+    message: str = ""
+    actions: tuple[str, ...] = ()
+    primary: str = ""
+    rows: tuple[tuple[str, ...], ...] = ()
+    captions: dict[str, str] = field(default_factory=dict)
+    help: dict[str, str] = field(default_factory=dict)
+
+
+def fly_layout(**parts: Any) -> Callable:
+    """Say where the parts of a demo go; write it above the builder. All parts are optional.
+
+    A part is the name under which the builder kept a widget in ``controls``, or
+    the text of a button. ``picture`` goes to the preview at the top, ``height``
+    pixels high at first. ``message`` is the label for messages: it becomes the
+    status text. ``actions`` go to the action bar, and ``primary`` is the blue
+    button. ``rows`` puts small controls side by side; ``captions`` names them.
+    A Quit button is hidden, because the window has Close.
+    ``help`` gives the F1 text of a control, and ``"*"`` that of all others.
+    The builder itself does not change, so it also works without this window.
+    """
+
+    def mark(build: Callable) -> Callable:
+        build.fly_layout = FlyLayout(**parts)
+        return build
+
+    return mark
+
+
 def launch(build, key, title):
-    """Use the existing App parent and registry for a historical demo builder."""
+    """Open a demo builder in a Fly window; use App's parent and registry.
+
+    The line above the controls is the first paragraph of the script's docstring.
+    A frameless demo keeps its own bare window, because that is what it shows.
+    """
     from PythonQt import QtCore, QtGui, private
     from types import SimpleNamespace
 
-    qt = SimpleNamespace(QtCore=QtCore, QtGui=QtGui, private=private)
     import fly.ap.core.scripting as scripting
 
-    class Panel(qt.QtGui.QWidget):
-        def __init__(self, parent):
-            qt.QtGui.QWidget.__init__(self, parent, qt.QtCore.Qt.Window)
-            self.setWindowTitle(title)
-            self.setAttribute(qt.QtCore.Qt.WA_QuitOnClose, False)
-            self.resize(680, 520)
-            self.handle = build(qt)
-            shaped = bool(self.handle.widget.windowFlags() & qt.QtCore.Qt.FramelessWindowHint)
-            if shaped:
-                self.setWindowFlags(self.windowFlags() | qt.QtCore.Qt.FramelessWindowHint)
-            self.handle.widget.setParent(self)
-            if shaped:
-                self.handle.widget.clearMask()
-            layout = qt.QtGui.QVBoxLayout(self)
-            layout.addWidget(self.handle.widget)
+    from .demo_window import DemoWindow
 
-        def closeEvent(self, event):
-            try:
-                can_close = self.handle.controls.get("can_close")
-                if can_close is not None and not can_close():
-                    event.ignore()
-                    return
-                self.handle.close()
-            except Exception as error:
-                print("Cannot close example:", error)
-                event.ignore()
-                return
-            event.accept()
-            self.deleteLater()
+    qt = SimpleNamespace(QtCore=QtCore, QtGui=QtGui, private=private)
+    opened = []
 
-    return scripting.show_script_dialog(Panel, key)
+    def make(parent):
+        opened.append(DemoWindow(parent, build, title, qt))
+        return opened[0]
+
+    window = scripting.show_script_dialog(make, key)
+    if opened:  # otherwise the earlier window refused to close and stays
+        window.open()
+    return window

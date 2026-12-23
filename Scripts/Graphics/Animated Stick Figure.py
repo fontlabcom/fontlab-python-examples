@@ -2,11 +2,14 @@
 # Clean-room implementation from clean-room-specs/243ae486f9528e8c.md
 # this_file: Scripts/Graphics/Animated Stick Figure.py
 
-"""Show animated stick figure using FontLab PythonQt; no font data is changed."""
+"""A stick figure that moves between three poses.
+
+No font data is changed.
+"""
 
 from contextlib import contextmanager
 
-from fontlab_python_lessons.qt_demos import ExampleHandle
+from fontlab_python_lessons.qt_demos import ExampleHandle, fly_layout
 
 
 def value(obj, name):
@@ -121,6 +124,10 @@ def keyframe(activity, phase):
     return pose
 
 
+@fly_layout(
+    picture="view",
+    height=400,
+)
 def build(qt):
     core, gui = qt.QtCore, qt.QtGui
     with owned(qt, "Joint motion studio") as (handle, layout):

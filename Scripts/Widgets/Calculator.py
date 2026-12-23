@@ -2,7 +2,10 @@
 # Clean-room implementation from clean-room-specs/356e4e807f1e789f.md
 # this_file: Scripts/Widgets/Calculator.py
 
-"""Show calculator using FontLab PythonQt; no font data is changed."""
+"""A pocket calculator with a memory.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
@@ -109,6 +112,21 @@ class Arithmetic:
         return self.text
 
 
+@S.fly_layout(
+    help={
+        "display": "The number that you typed, or the last result.",
+        "=": "Finishes the calculation and shows the result.",
+        "MC": "Empties the memory of the calculator.",
+        "MR": "Puts the number from the memory in the display.",
+        "MS": "Keeps the number from the display in the memory.",
+        "M+": "Adds the number from the display to the memory.",
+        "C": "Clears everything, also the operation that waits.",
+        "CE": "Clears only the number in the display.",
+        "Back": "Removes the last digit of the number.",
+        "±": "Changes the sign of the number.",
+        "*": "A key of the calculator. It works as on a pocket calculator.",
+    },
+)
 def build(qt):
     with S.Session(qt, "Calculator") as s:
         s.vertical()

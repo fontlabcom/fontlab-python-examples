@@ -2,7 +2,10 @@
 # Clean-room implementation from clean-room-specs/c1b878b63f80e733.md
 # this_file: Scripts/Desktop/Tray Notifications.py
 
-"""Tray Notifications: modeless PythonQt demonstration; no font data is changed."""
+"""Put an icon in the system menu bar and send a notification from it.
+
+No font data is changed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
@@ -19,6 +22,27 @@ def pictogram(s, color="#347aab"):
     return pixmap
 
 
+@S.fly_layout(
+    actions=("message",),
+    primary="message",
+    rows=(("show", "icon"), ("type", "duration"), ("title",), ("body",)),
+    captions={
+        "icon": "Icon",
+        "type": "Kind",
+        "duration": "Duration, seconds",
+        "title": "Title",
+        "body": "Text",
+    },
+    help={
+        "show": "Shows the icon in the system menu bar. Notifications need it.",
+        "icon": "The colour of the icon in the menu bar.",
+        "type": "The kind of notification. The system may show a different sign for each kind.",
+        "duration": "How long the notification stays, in seconds. The system may ignore this.",
+        "title": "The first line of the notification.",
+        "body": "The text of the notification.",
+        "message": "Sends the notification. Turn on the tray icon first.",
+    },
+)
 def build(qt):
     with S.Session(qt, "Explicit tray notifications", qt.QtGui.QDialog()) as s:
         s.vertical()

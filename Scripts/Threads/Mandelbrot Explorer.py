@@ -1,7 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 # Clean-room implementation from clean-room-specs/0788354954c8e613.md
 # this_file: Scripts/Threads/Mandelbrot Explorer.py
-"""Mandelbrot Explorer. Setup: FontLab 9, Fly App and Lessons; no font needed."""
+"""Explore the Mandelbrot set. A background thread computes the picture in
+passes, coarse first.
+
+Setup: FontLab 9, Fly App and Lessons; no font needed.
+"""
 
 from fontlab_python_lessons import qt_demos as S
 
@@ -46,6 +50,10 @@ def scanline(width, height, row, center, scale, limit):
     return result
 
 
+@S.fly_layout(
+    picture="canvas",
+    height=360,
+)
 def build(qt):
     core, gui = qt.QtCore, qt.QtGui
     with S.Session(qt, "Fractal explorer") as session:
@@ -78,7 +86,7 @@ def build(qt):
                 painter = gui.QPainter(self)
                 try:
                     if state["image"] is not None:
-                        painter.drawImage(self.rect(), state["image"])
+                        painter.drawImage(value(self, "rect"), state["image"])
                 except Exception as error:
                     print("Fractal painting failed:", error)
                 finally:

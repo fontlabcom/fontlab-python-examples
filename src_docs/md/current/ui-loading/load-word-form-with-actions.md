@@ -6,7 +6,9 @@ categories: ["UI Loading"]
 
 # Load Word Form With Actions
 
-Load Word Form With Actions. Setup: FontLab 9, Fly App and Lessons; no font needed.
+Load the word form from a Designer file and connect its buttons in Python.
+
+Setup: FontLab 9, Fly App and Lessons; no font needed.
 
 Run **UI Loading > Load Word Form With Actions** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `1382426f238cae5cfe639e480de396aee5a6a45b061cd45ada148a4fe28668c1`
+SHA256: `6463d192b86bd97035d6b76e10495a875dd5b0ccba7defcf361f655f48f45480`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/UI%20Loading/Load%20Word%20Form%20With%20Actions.py)
+Local source: `Scripts/UI Loading/Load Word Form With Actions.py`. These bytes are uncommitted; no immutable source link is available.

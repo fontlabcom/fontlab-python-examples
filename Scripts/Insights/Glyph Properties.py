@@ -2,7 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0
 # Original code; inspiration only (no reference code copied):
 # _reference/Belsepubi_naali/bin/pymodules/core/componentpropertyadder.py:53 — source licence unresolved; see catalog/insights.json.
-"""Demonstrate glyph properties with owned sample data and modeless UI.
+"""Store your own data on a widget with a Qt property and read it back.
+
+No font data is changed.
 
 Setup: FontLab 9, Fly App and fontlab-python-lessons. No open font is required.
 """
@@ -13,6 +15,14 @@ from fontlab_python_lessons.qt_demos import ExampleHandle
 from fontlab_python_lessons import qt_demos as S
 
 
+@S.fly_layout(
+    message="label",
+    actions=("button",),
+    primary="button",
+    help={
+        "button": "Changes the stored role between default and alternate.",
+    },
+)
 def build(qt: Any) -> ExampleHandle:
     gui = qt.QtGui
     with S.Session(qt, "Synthetic glyph — Qt properties", gui.QWidget()) as session:

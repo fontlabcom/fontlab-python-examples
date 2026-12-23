@@ -6,7 +6,9 @@ categories: ["Graphics"]
 
 # Animated Tiles
 
-Show animated tiles using FontLab PythonQt; no font data is changed.
+Many tiles fly to a new formation, one after the other.
+
+No font data is changed.
 
 Run **Graphics > Animated Tiles** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `07965bfae99659a3bde0457e036043656d39d62259a83ab5175b39b80e532817`
+SHA256: `39d503705b070e2d565ec12d520b4a552c4573ef6680e0f70aa6999459a42ba8`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Graphics/Animated%20Tiles.py)
+Local source: `Scripts/Graphics/Animated Tiles.py`. These bytes are uncommitted; no immutable source link is available.

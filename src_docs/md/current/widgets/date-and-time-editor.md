@@ -6,7 +6,9 @@ categories: ["Widgets"]
 
 # Date And Time Editor
 
-Show date and time editor using FontLab PythonQt; no font data is changed.
+Two date fields that open a calendar.
+
+No font data is changed.
 
 Run **Widgets > Date And Time Editor** from FontLab's Scripts menu.
 
@@ -14,6 +16,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `78f49d47321f0f63a59558559b73935fb0b62fac3871467ded9ef7ef76f54383`
+SHA256: `f4038350efbf2069a088972f7b45fb0ca51b0b871024cd6f07718db9f50ca744`
 
-[Python source at `382ce0046e4c`](https://github.com/fontlabcom/fontlab-python-examples/blob/382ce0046e4cf9dc843bbb77947bb07235ac60aa/Scripts/Widgets/Date%20And%20Time%20Editor.py)
+Local source: `Scripts/Widgets/Date And Time Editor.py`. These bytes are uncommitted; no immutable source link is available.
