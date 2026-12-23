@@ -23,7 +23,7 @@ def main() -> Any:
     """Launch this installed lesson once and retain its report window."""
     from fontlab_python_lessons.getgo import launch
 
-    return launch("batch_transform")
+    return launch('batch_transform')
 
 
 if __name__ == "__main__":

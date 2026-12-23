@@ -2,6 +2,13 @@
 this_file: CHANGELOG.md
 ---
 
+## 2026-12-23 — Issue 280 T52 — Pinned GetGo files restored
+
+- v1.2.13 reformatted 26 GetGo menu scripts and the packaged GetGo
+  `manifest.json`, so they no longer matched the recorded SHA-256 values. The
+  recorded bytes are in Git history (`cd149b5`, `26f4579`, `c0f9223`) and are
+  restored. Only quotes and indentation differed. Do not format these files.
+
 ## 2026-12-23 — Issue 280 T14b — Copy Layers From Font
 
 - Mask mode now uses App's shared panel for FontLab 9.2 embedded masks.
