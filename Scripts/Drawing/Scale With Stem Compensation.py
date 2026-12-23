@@ -406,55 +406,63 @@ def panel_type() -> type:
     import fly.ap.masters.angles.model as master_angles  # noqa: PLR0402
     import fly.ap.core.scripting as scripting  # noqa: PLR0402
     from fly import qt
+    from fly.ap.qt.properties import value
+    from fly.ap.ui import FlyWidget, set_help
 
     gui = qt.QtGui
 
-    class ScalePanel(gui.QDialog):
-        def __init__(self, parent: Any = None) -> None:
-            gui.QDialog.__init__(self, parent)
-            self._connections: list[Any] = []
-            self.setWindowTitle(TITLE)
-            self.resize(1100, 680)
-            self.stack_box = gui.QVBoxLayout(self)
-            self.suffix_field = gui.QLineEdit(".scaled")
-            self.stack_box.addWidget(gui.QLabel("New layer suffix"))
-            self.stack_box.addWidget(self.suffix_field)
-            self.master_table = gui.QTableWidget(0, len(HEADERS))
-            self.master_table.setHorizontalHeaderLabels(list(HEADERS))
-            self.stack_box.addWidget(self.master_table)
-            self.preview_field = gui.QPlainTextEdit()
-            self.preview_field.setReadOnly(True)
-            self.stack_box.addWidget(self.preview_field)
-            self.confirm_box = gui.QCheckBox("I confirm the previewed new layers")
-            self.stack_box.addWidget(self.confirm_box)
-            self.status = gui.QLabel(
-                "Select glyphs, check master rows, edit measured stems and Preview."
-            )
-            self.stack_box.addWidget(self.status)
+    class ScalePanel(FlyWidget):
+        """One row per master, the planned layers and a confirmed Create Layers."""
+
+        big = True
+
+        def __init__(self) -> None:
+            super().__init__(TITLE)
+
+        def build(self) -> None:
+            page = self.add_page("Scale")
             self.plan_data: Any = None
             self.identity: int | None = None
             self.names: list[str] = []
-            for label, action in (
-                ("Use Selection / Reload Masters", self.reload_selection),
-                ("Preview", self.preview_scale),
-                ("Create Layers", self.create_layers),
-            ):
-                button = gui.QPushButton(label)
-                self.stack_box.addWidget(button)
-                scripting.connect_guarded(
-                    self, button.clicked, lambda *args, call=action: call()
-                )
-            for signal in (
-                self.suffix_field.textChanged,
-                self.master_table.cellChanged,
-            ):
-                scripting.connect_guarded(self, signal, lambda *args: self.invalidate())
+            self.suffix_field = page.process_row(
+                "New layer suffix",
+                gui.QLineEdit(".scaled", page.widget),
+                "Added to each master name to name the new layer.",
+            )
+            self.master_table = gui.QTableWidget(0, len(HEADERS), page.widget)
+            self.master_table.setHorizontalHeaderLabels(list(HEADERS))
+            set_help(
+                self.master_table,
+                "Masters",
+                "Check the masters and type the measured stems, scales and slant.",
+            )
+            page.process.addWidget(self.master_table, 1)
+            self.preview_field = gui.QPlainTextEdit(page.widget)
+            self.preview_field.setReadOnly(True)
+            set_help(self.preview_field, "Preview", "The layers that Create Layers adds.")
+            page.process.addWidget(self.preview_field, 1)
+            self.confirm_box = gui.QCheckBox("I confirm the previewed new layers", page.widget)
+            set_help(self.confirm_box, "Confirm", "Create Layers needs this tick.")
+            page.process.addWidget(self.confirm_box)
+            self.connect(self.suffix_field.textChanged, lambda *args: self.invalidate())
+            self.connect(self.master_table.cellChanged, lambda *args: self.invalidate())
+            self.connect(self.confirm_box.toggled, lambda *args: self.update_actions())
+            self.set_actions(
+                page,
+                refresh=self.reload_selection,
+                preview=self.preview_scale,
+                apply=self.create_layers,
+                ready=lambda: self.plan_data is not None
+                and bool(self.confirm_box.isChecked()),
+                apply_label="Create Layers",
+            )
             self.reload_selection()
 
         def invalidate(self) -> None:
             self.plan_data = None
             self.confirm_box.setChecked(False)
             self.preview_field.setPlainText("")
+            self.update_actions()
 
         def reload_selection(self) -> None:
             package = scripting.current_package()
@@ -475,11 +483,10 @@ def panel_type() -> type:
                 self.master_table.setRowCount(len(masters))
                 for row, master in enumerate(masters):
                     check = gui.QCheckBox()
+                    set_help(check, master, "Scale this master.")
                     check.setChecked(master == str(package.master))
                     self.master_table.setCellWidget(row, 0, check)
-                    scripting.connect_guarded(
-                        self, check.toggled, lambda *args: self.invalidate()
-                    )
+                    self.connect(check.toggled, lambda *args: self.invalidate())
                     values = [
                         master,
                         masters[0],
@@ -494,17 +501,17 @@ def panel_type() -> type:
                         "1",
                         f"{-angles[master]:g}",
                     ]
-                    for col, value in enumerate(values, 1):
-                        self.master_table.setItem(row, col, gui.QTableWidgetItem(value))
+                    for col, cell in enumerate(values, 1):
+                        self.master_table.setItem(row, col, gui.QTableWidgetItem(cell))
             self.invalidate()
             self.identity, self.names = identity, names
-            self.status.setText(
+            self.set_status(
                 f"{len(self.names)} glyphs selected. Replace example stems with measured values."
             )
 
         def configurations(self) -> list[dict[str, Any]]:
             configs = []
-            for row in range(self.master_table.rowCount):
+            for row in range(value(self.master_table, "rowCount")):
                 if not self.master_table.cellWidget(row, 0).isChecked():
                     continue
                 values = [
@@ -533,7 +540,7 @@ def panel_type() -> type:
                 self.identity,
                 self.names,
                 self.configurations(),
-                str(self.suffix_field.text),
+                str(value(self.suffix_field, "text")),
             )
             self.preview_field.setPlainText(
                 "\n".join(
@@ -546,13 +553,18 @@ def panel_type() -> type:
                     for r in self.plan_data["rows"]
                 )
             )
+            planned = sum(not r["note"] for r in self.plan_data["rows"])
+            self.set_status(
+                f"{planned} layers planned. Tick the confirmation, then Create Layers."
+            )
+            self.update_actions()
 
         def create_layers(self) -> None:
             if self.plan_data is None:
                 raise ValueError("Preview first.")
             try:
                 result = apply_plan(self.plan_data, bool(self.confirm_box.isChecked()))
-                self.status.setText(
+                self.set_status(
                     f"Created {result['changed']} layers; kept {result['kept']}. One Undo step."
                     + (
                         " · " + result["pending_note"]
@@ -563,19 +575,17 @@ def panel_type() -> type:
             finally:
                 self.plan_data = None
                 self.confirm_box.setChecked(False)
-
-        def closeEvent(self, event: Any) -> None:
-            scripting.close_script_dialog(self, event, KEY)
+                self.update_actions()
 
     return ScalePanel
 
 
 def main() -> None:
-    """Contain startup errors; the App guards all owned callbacks."""
-    import fly.ap.core.scripting as scripting  # noqa: PLR0402
+    """Contain startup errors; the window reports errors of its own actions."""
+    from fontlab_python_lessons.script_window import show_window
 
     try:
-        scripting.show_script_dialog(panel_type(), KEY)
+        show_window(panel_type()(), KEY)
     except (ValueError, RuntimeError) as error:
         print(f"{TITLE}: {error}")
 

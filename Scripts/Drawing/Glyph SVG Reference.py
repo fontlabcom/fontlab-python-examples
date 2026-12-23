@@ -158,79 +158,60 @@ def reference_matrix(
 
 
 def panel_type(qt: Any) -> type:
-    """Build an owned vector scene; leave painting and item lifetimes with Qt."""
-    import fly.ap.core.signals.scope as signals
-    import fly.ap.qt.properties as properties
+    """The window class; it needs the App window, so it is made inside FontLab."""
+    from fly.ap.qt.properties import value
+    from fly.ap.ui import FlyWidget, set_help
 
     gui, core = qt.QtGui, qt.QtCore
 
-    class Panel(gui.QWidget):
-        """Compare current geometry with a source file in a vector scene."""
+    class Panel(FlyWidget):
+        """The current glyph in blue over a local SVG file."""
 
-        def __init__(self, parent: Any) -> None:
-            gui.QWidget.__init__(self, parent, core.Qt.Window)
-            self.reference_item = None
-            self.reference_boxes = None
+        big = True
+
+        def __init__(self) -> None:
+            super().__init__(TITLE)
+
+        def build(self) -> None:
+            page = self.add_page("Compare")
+            self.reference_item = self.reference_boxes = None
             self.view_caption = ""
-            self.scope = signals.Scope(self.failure)
-            self.terminal = signals.Scope(self.failure)
-            self.terminal.connect(
-                self.destroyed, lambda *args: self.destroyed_cleanup()
+            self.source_entry = page.add_row(
+                page.process,
+                "SVG reference",
+                gui.QLineEdit(page.widget),
+                "An absolute path to a static SVG file.",
+                stretch=True,
             )
-            self.setWindowTitle(TITLE)
-            self.setAttribute(core.Qt.WA_QuitOnClose, False)
-            self.resize(780, 600)
-            self.stack = gui.QVBoxLayout(self)
-            self.stack.setContentsMargins(18, 18, 18, 18)
-            intro = gui.QLabel(
-                "Blue current glyph over SVG. Choose Fit Silhouette or Font Units (SVG user unit = font unit; baseline y=0).",
-                self,
-            )
-            intro.setWordWrap(True)
-            intro.setTextFormat(core.Qt.PlainText)
-            self.stack.addWidget(intro)
-            self.source_entry = gui.QLineEdit(self)
-            self.source_entry.setPlaceholderText("Absolute path to an SVG reference")
-            self.stack.addWidget(self.source_entry)
-            self.toolbar = gui.QHBoxLayout()
-            self.stack.addLayout(self.toolbar)
-            self.opacity_control = gui.QDoubleSpinBox(self)
+            self.opacity_control = gui.QDoubleSpinBox(page.widget)
             self.opacity_control.setRange(0.0, 1.0)
             self.opacity_control.setDecimals(2)
+            self.opacity_control.setSingleStep(0.05)
             self.opacity_control.setValue(0.35)
-            self.toolbar.addWidget(gui.QLabel("Reference opacity", self))
-            self.toolbar.addWidget(self.opacity_control)
-            self.mode_choice = gui.QComboBox(self)
+            page.process_row("Reference opacity", self.opacity_control, "0 hides the reference, 1 is opaque.")
+            self.mode_choice = page.process_row(
+                "Alignment",
+                gui.QComboBox(page.widget),
+                "Fit Silhouette scales the file to the glyph. Font Units reads one SVG unit as one font unit, baseline at y=0.",
+            )
             self.mode_choice.addItems(["Fit Silhouette", "Font Units"])
-            self.toolbar.addWidget(self.mode_choice)
-            self.scope.connect(
-                self.opacity_control.valueChanged, lambda *args: self.change_opacity()
-            )
-            self.scope.connect(
-                self.mode_choice.currentIndexChanged,
-                lambda *args: self.reposition_reference(),
-            )
-            self.canvas = gui.QGraphicsScene(self)
-            self.viewer = gui.QGraphicsView(self.canvas, self)
-            self.stack.addWidget(self.viewer)
-            self.message = gui.QLabel("Open a glyph and choose a reference.", self)
-            self.message.setWordWrap(True)
-            self.message.setTextFormat(core.Qt.PlainText)
-            self.stack.addWidget(self.message)
-            self.add_button("Compare", self.compare)
-            self.add_button("Close", lambda: self.close(), closing=True)
+            self.connect(self.opacity_control.valueChanged, lambda *args: self.change_opacity())
+            self.connect(self.mode_choice.currentIndexChanged, lambda *args: self.reposition_reference())
+            self.canvas = gui.QGraphicsScene(page.widget)
+            self.viewer = gui.QGraphicsView(self.canvas, page.widget)
+            set_help(self.viewer, "Drawing", "The current glyph, in blue, over the reference.")
+            self.preview_height = 340
+            self.set_preview(self.viewer)  # the drawing takes the preview place
+            self.preview_box.show()
+            page.process.addStretch(1)
+            compare = gui.QPushButton("Compare", self.widget)
+            set_help(compare, "Compare", "Reads the current glyph and draws it over the file.")
+            self.connect(compare.clicked, lambda *args: self.compare())
+            self.set_actions(page, more=[compare], primary=compare)
+            self.set_status("Open a glyph and choose a reference.")
 
         def failure(self, error: Exception) -> None:
-            """Show callback errors in the panel, including capture timeouts."""
-            self.message.setText(str(error))
-
-        def add_button(self, text: str, action: Any, *, closing: bool = False) -> None:
-            """Own each callable and keep failed Close disconnections retryable."""
-            control = gui.QPushButton(text, self)
-            self.toolbar.addWidget(control)
-            self.scope.connect(
-                control.clicked, lambda *args: action(), closing=closing, retry=closing
-            )
+            self.set_status(str(error))
 
         def compare(self) -> None:
             """Read both inputs fresh; clear any stale or partly built scene on failure."""
@@ -242,7 +223,7 @@ def panel_type(qt: Any) -> type:
                         "This FontLab Qt build does not expose QGraphicsSvgItem."
                     )
                 filename = reference_file(
-                    str(properties.value(self.source_entry, "text"))
+                    str(value(self.source_entry, "text"))
                 )
                 label, path = capture_outline()
                 flipped = gui.QTransform(1.0, 0.0, 0.0, -1.0, 0.0, 0.0).map(path)
@@ -261,14 +242,14 @@ def panel_type(qt: Any) -> type:
 
                 def box(rectangle: Any) -> tuple[float, ...]:
                     return tuple(
-                        float(properties.value(rectangle, name))
+                        float(value(rectangle, name))
                         for name in ("x", "y", "width", "height")
                     )
 
                 renderer.setAspectRatioMode(core.Qt.IgnoreAspectRatio)
                 self.reference_boxes = (
                     box(source),
-                    box(properties.value(renderer, "viewBoxF")),
+                    box(value(renderer, "viewBoxF")),
                     box(target),
                 )
                 self.reference_item = reference
@@ -299,7 +280,7 @@ def panel_type(qt: Any) -> type:
             try:
                 if self.reference_item is not None:
                     self.reference_item.setOpacity(
-                        float(properties.value(self.opacity_control, "value"))
+                        float(value(self.opacity_control, "value"))
                     )
             except (ValueError, RuntimeError, TimeoutError) as error:
                 self.failure(error)
@@ -310,7 +291,7 @@ def panel_type(qt: Any) -> type:
                 if self.reference_item is None or self.reference_boxes is None:
                     return False
                 font_units = (
-                    int(properties.value(self.mode_choice, "currentIndex")) == 1
+                    int(value(self.mode_choice, "currentIndex")) == 1
                 )
                 matrix = reference_matrix(*self.reference_boxes, font_units)
                 self.reference_item.setTransform(gui.QTransform(*matrix))
@@ -322,7 +303,7 @@ def panel_type(qt: Any) -> type:
                     if font_units
                     else "Fit silhouette: normalized display scale"
                 )
-                self.message.setText(
+                self.set_status(
                     f"{self.view_caption} — snapshot. {mode}; source file unchanged."
                 )
                 return True
@@ -331,46 +312,22 @@ def panel_type(qt: Any) -> type:
                 self.failure(error)
                 return False
 
-        def release(self) -> None:
-            """Forget only this panel's registry entry."""
-            import sys
-
-            registry = getattr(sys, "_fontlab_samples", {})
-            if registry.get(KEY) is self:
-                registry.pop(KEY)
-
-        def destroyed_cleanup(self) -> None:
-            """Release callbacks after external parent destruction."""
-            self.reference_item = None
-            self.reference_boxes = None
-            self.scope.finish(destroyed=True)
-            self.terminal.finish(destroyed=True)
-            self.release()
-
-        def closeEvent(self, event: Any) -> None:
-            """Disconnect before destroying the scene's native SVG renderer."""
-            try:
-                if not self.scope.finish() or not self.terminal.finish():
-                    event.ignore()
-                    return
-                self.clear_scene()
-                self.release()
-                event.accept()
-                self.deleteLater()
-            except (ValueError, RuntimeError, TimeoutError) as error:
-                self.failure(error)
-                event.ignore()
-
     return Panel
+
+def show(window: Any) -> Any:
+    """Float the window and keep it until Close."""
+    from fontlab_python_lessons.script_window import show_window
+
+    show_window(window, KEY)
+    return window
 
 
 def main() -> Any:
     """Open via the host registry; never construct another application."""
-    import fly.ap.core.scripting as scripting  # noqa: PLR0402 - Fly requires module import
     from fly import fl, qt
 
     try:
-        return scripting.show_script_dialog(panel_type(qt), KEY)
+        return show(panel_type(qt)())
     except (ValueError, RuntimeError, TimeoutError) as error:
         import fly.ap.qt.dialogs as qt_dialogs  # noqa: PLR0402 - Fly module import
 

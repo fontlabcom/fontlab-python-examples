@@ -8,7 +8,7 @@
 How: Enumerate QStyle SP_ constants, filter their names and show each icon
 beside its enum name. A selected row produces pasteable PythonQt code.
 Why: Use icons already supplied by the host instead of bundling image assets.
-Usage: Filter by a name such as Dialog or Dir. Preview, then select an icon.
+Usage: Filter by a name such as Dialog or Dir. Press Refresh or Return, then select an icon.
 Copy the code below into a FontLab script. These are Qt standard icons;
 FontLab's private resource icons are outside this browser.
 Benefit: Build consistent script panels without external icon dependencies.
@@ -21,6 +21,8 @@ Idea only; no upstream code or assets included.
 """
 
 from typing import Any
+
+TITLE = "Script Icon Browser"
 
 
 def icon_names(style_type: type, query: str) -> tuple[str, ...]:
@@ -35,107 +37,62 @@ def icon_names(style_type: type, query: str) -> tuple[str, ...]:
 
 
 def main() -> Any:
-    """Open the owned modeless App panel. Import Qt only in the host."""
-    import fly.ap.qt.properties as properties
-    import fly.ap.core.scripting as scripting  # noqa: PLR0402 - Fly requires module imports
+    """Open the icon browser."""
+    from fontlab_python_lessons.script_window import show_window
     from fly import qt
+    from fly.ap.ui import FlyWidget, set_help
+    from fly.ap.qt.properties import value
 
     g = qt.QtGui
-    base = scripting.names_dialog_type()
 
-    class Dialog(base):
-        """Browse host icons and prepare receiver-specific code for a panel method."""
+    class Window(FlyWidget):
+        """Filter the host-style icons and get the code for one of them."""
 
-        def __init__(self, parent: Any) -> None:
-            """Build labelled controls with a selectable plain-text result."""
-            base.__init__(
-                self, parent, "Script Icon Browser", "widgets_script_icon_browser"
-            )
-            self.subtitle.setText(
-                "Browse host-style Qt icons. Select a result for PythonQt code."
-            )
-            self.filter_text = g.QLineEdit()
-            self.filter_text.setPlaceholderText("Icon name contains (optional)")
-            self.icons = g.QListWidget()
+        big = True
+
+        def build(self) -> None:
+            page = self.add_page("Icons")
             self.enum_names: tuple[str, ...] = ()
-            self.root.addWidget(self.filter_text)
-            self.root.addWidget(self.icons)
-            self._connect(
-                self.icons.currentRowChanged, lambda row: self.select_icon(int(row))
+            self.filter_text = page.process_row(
+                "Name contains", g.QLineEdit(), "Part of an icon name, such as Dir."
             )
+            self.icons = g.QListWidget()
+            set_help(self.icons, "Icons", "Click an icon to get its code.")
             self.output = g.QPlainTextEdit()
             self.output.setReadOnly(True)
-            self.status = g.QLabel(
-                "Filter host-style icons, then Preview and select a row."
-            )
-            self.status.setTextFormat(qt.QtCore.Qt.PlainText)
-            self.status.setWordWrap(True)
-            self.root.addWidget(self.output)
-            self.preview_button, self.close_button = (
-                g.QPushButton("Preview / Refresh"),
-                g.QPushButton("Close"),
-            )
-            for control in (self.preview_button, self.status, self.close_button):
-                self.root.addWidget(control)
-            self._connect(self.preview_button.clicked, lambda *args: self.preview())
-            self._connect(self.close_button.clicked, lambda *args: self.close())
-            self.resize(620, 580)
+            set_help(self.output, "Code", "Code for a panel method; select and copy it.")
+            page.process.addWidget(self.icons, 3)
+            page.process.addWidget(self.output, 1)
+            self.connect(self.icons.currentRowChanged, lambda row: self.select_icon(int(row)))
+            self.connect(self.filter_text.returnPressed, self.preview_icons)
+            self.set_actions(page, refresh=self.preview_icons, primary="refresh")
+            self.preview_icons()
 
-        def publish(self, text: str) -> None:
-            """Publish exact result text; refuse Qt character conversion."""
-            if any(c in text for c in ("\x00", "\u00a0", "\u2028", "\u2029", "\r")):
-                raise ValueError(
-                    "Result contains characters Qt cannot preserve exactly."
-                )
-            self.output.setPlainText(text)
-            if str(self.output.toPlainText()) != text:
-                self.output.setPlainText("")
-                raise ValueError("Qt changed the result text; copy refused.")
-
-        def preview(self) -> None:
-            """Refresh available host-style icons; clear failed icon results."""
-            self.status.setText("Reading host-style icons...")
+        def preview_icons(self) -> None:
+            """List the icons that match the filter."""
             self.output.setPlainText("")
-            try:
-                self.build_result()
-            except (ValueError, RuntimeError, TimeoutError) as error:
-                self.output.setPlainText("")
-                self.enum_names = ()
-                self.icons.clear()
-                self.status.setText(str(error))
-
-        def build_result(self) -> None:
-            """Build one complete result from current controls and context."""
-            self.enum_names = ()
             self.icons.clear()
-            self.enum_names = icon_names(
-                g.QStyle, str(properties.value(self.filter_text, "text"))
-            )
-            style = self.style()
+            self.enum_names = icon_names(g.QStyle, str(value(self.filter_text, "text")))
+            style = self.widget.style()
             for name in self.enum_names:
                 item = g.QListWidgetItem(name)
                 item.setIcon(style.standardIcon(getattr(g.QStyle, name)))
                 self.icons.addItem(item)
-            self.status.setText(
-                f"{len(self.enum_names)} standard icons. Select a row to get code."
-            )
+            self.set_status(f"{len(self.enum_names)} standard icons. Select a row to get code.")
 
         def select_icon(self, row: int) -> None:
-            """Read Python-side row state; native item wrappers keep no custom data."""
             self.output.setPlainText("")
-            try:
-                if 0 <= row < len(self.enum_names):
-                    self.publish(
-                        "# Inside a FontLab panel method; self is the panel.\n"
-                        "from fly import qt\n"
-                        + f"icon = self.style().standardIcon(qt.QtGui.QStyle.{self.enum_names[row]})\n"
-                    )
-                    self.status.setText("Icon code ready. Select text and Copy.")
-            except (ValueError, RuntimeError, TimeoutError) as error:
-                self.output.setPlainText("")
-                self.status.setText(str(error))
+            if 0 <= row < len(self.enum_names):
+                self.output.setPlainText(
+                    "# Inside a FontLab panel method; self is the panel.\n"
+                    "from fly import qt\n"
+                    f"icon = self.style().standardIcon(qt.QtGui.QStyle.{self.enum_names[row]})\n"
+                )
+                self.set_status("Icon code ready. Select text and Copy.")
 
-    return scripting.show_script_dialog(Dialog, "widgets_script_icon_browser")
+    window = Window(TITLE, package=lambda: True)  # no font is needed to open it
+    show_window(window, "widgets_script_icon_browser")
+    return window
 
 
 if __name__ == "__main__":

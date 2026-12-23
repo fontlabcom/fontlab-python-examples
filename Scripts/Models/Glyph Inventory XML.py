@@ -76,171 +76,100 @@ def report(rows: Rows) -> str:
 
 
 def show(qt: Any, parent: Any = None, capture: Callable[[], Any] | None = None) -> Any:
-    """Open through the existing host. Keep exact callback and model owners."""
-    import fly.ap.core.signals.scope as signals
-    import fly.ap.qt.properties as properties
+    """Open the retained inventory window; ``parent`` stays for the signature."""
+    from fontlab_python_lessons.script_window import show_window
+    from fly.ap.qt.properties import value
+    from fly.ap.ui import FlyWidget, set_help
 
     if capture is None:
         import fly.ap.glyphs.catalog.model as catalogue
 
         capture = catalogue.capture
-    gui, core = qt.QtGui, qt.QtCore
+    gui = qt.QtGui
 
-    class Panel(gui.QWidget):
-        """Own controls and stage captures before replacing visible results."""
+    class Panel(FlyWidget):
+        """The glyph rows, the XML report and its export."""
 
-        def __init__(self) -> None:
-            gui.QWidget.__init__(
-                self,
-                parent,
-                core.Qt.WindowFlags(core.Qt.Tool | core.Qt.WindowStaysOnTopHint),
-            )
+        big = True
+
+        def build(self) -> None:
+            page = self.add_page("Inventory")
             self.snapshot: Rows = ()
-            self.owned_model: Any = None
-            self.capture_font = capture
-            self.setWindowTitle(TITLE)
-            self.setAttribute(core.Qt.WA_QuitOnClose, False)
-            self.resize(820, 540)
-            self.stack = gui.QVBoxLayout(self)
-            self.stack.setContentsMargins(16, 16, 16, 16)
-            self.stack.setSpacing(8)
-            self.status_line = gui.QLabel(HELP, self)
-            self.status_line.setTextFormat(core.Qt.PlainText)
-            self.status_line.setWordWrap(True)
-            self.stack.addWidget(self.status_line)
-            self.scope = signals.Scope(
-                lambda error: self.status_line.setText(str(error))
+            self.captured = False
+            self.model = gui.QStandardItemModel(page.widget)
+            self.model.setHorizontalHeaderLabels(list(HEADERS))
+            self.table_view = gui.QTableView(page.widget)
+            self.table_view.setModel(self.model)
+            self.table_view.horizontalHeader().setStretchLastSection(True)
+            set_help(self.table_view, "Glyphs", HELP)
+            page.process.addWidget(self.table_view, 1)
+            self.export_field = page.add_row(
+                page.process,
+                "New report file",
+                gui.QLineEdit(page.widget),
+                "An absolute path to a file that does not exist yet.",
+                stretch=True,
             )
+            buttons = [
+                self.button("Copy Report", self.copy_report, "Copies the XML report."),
+                self.button("Export New", self.export_report, "Writes the XML report to the new file."),
+            ]
+            self.set_actions(page, refresh=self.refresh, more=buttons, primary=buttons[-1])
+            self.perform(self.refresh)
 
-        def populate(self) -> None:
-            """Connect only after the module retains this window for cleanup."""
-            self.scope.connect(
-                self.destroyed,
-                lambda *args: self.destroyed_owner(),
-                closing=True,
-                retry=True,
-            )
-            self.table_view = gui.QTableView(self)
-            self.stack.addWidget(self.table_view)
-            self.action_strip = gui.QHBoxLayout()
-            self.stack.addLayout(self.action_strip)
-            self.button("Refresh", self.refresh)
-            self.export_field = gui.QLineEdit(self)
-            self.export_field.setPlaceholderText("Absolute NEW report path")
-            self.stack.addWidget(self.export_field)
-            self.button("Copy Report", self.copy_report)
-            self.button("Export New", self.export_report)
-            self.button("Close", lambda: self.close(), closing=True)
+        def button(self, label: str, action: Any, text: str) -> Any:
+            """One button for the action bar."""
+            button = gui.QPushButton(label, self.widget)
+            set_help(button, label, text)
+            self.connect(button.clicked, lambda *args: self.perform(action))
+            return button
 
-        def button(
-            self, label: str, action: Callable[[], Any], *, closing: bool = False
-        ) -> None:
-            """Own a plain callback that accepts native clicked(bool)."""
-            control = gui.QPushButton(label, self)
-            self.action_strip.addWidget(control)
-            self.scope.connect(
-                control.clicked, lambda *args: action(), closing=closing, retry=closing
-            )
-
-        def stage(self, display: Rows) -> Any:
-            """Build one model per capture. Cell edits never call this function."""
-            model = gui.QStandardItemModel(self)
+        def perform(self, action: Any) -> None:
             try:
-                model.setHorizontalHeaderLabels(list(HEADERS))
-                for row in display:
-                    cells = []
-                    for column, text in enumerate(row):
-                        item = gui.QStandardItem(checked(text))
-                        item.setEditable(False)
-                        cells.append(item)
-                    model.appendRow(cells)
-            except Exception:
-                model.deleteLater()
-                raise
-            return model
-
-        def install(self, model: Any) -> None:
-            """Swap a complete model, then release its obsolete selection owner."""
-            old = self.owned_model
-            selection = self.table_view.selectionModel()
-            self.table_view.setModel(model)
-            self.owned_model = model
-            if selection is not None:
-                selection.deleteLater()
-            if old is not None:
-                old.deleteLater()
+                action()
+            except (ValueError, RuntimeError, TimeoutError, UnicodeError, OSError) as error:
+                self.set_status(str(error))
 
         def refresh(self) -> None:
-            """Capture first. A failed read or model build keeps the prior result."""
+            """Publish the new rows only after all of them passed the text check."""
             rows = tuple(
-                tuple(checked(cell) for cell in row) for row in self.capture_font().rows
+                tuple(checked(cell) for cell in row) for row in capture().rows
             )
-            model = self.stage(build_rows(rows))
-            self.install(model)
-            self.snapshot = rows
-            self.status_line.setText(f"Captured {len(rows)} glyphs.")
+            table = [[checked(text) for text in row] for row in build_rows(rows)]
+            self.model.setRowCount(0)
+            for row in table:
+                cells = [gui.QStandardItem(text) for text in row]
+                for item in cells:
+                    item.setEditable(False)
+                self.model.appendRow(cells)
+            self.snapshot, self.captured = rows, True
+            self.set_status(f"Captured {len(rows)} glyphs.")
 
         def copy_report(self) -> None:
-            """Copy the complete report. Refuse a missing capture."""
-            if self.owned_model is None:
+            if not self.captured:
                 raise ValueError("Refresh first.")
-
             gui.QApplication.clipboard().setText(checked(report(self.snapshot)))
-            self.status_line.setText("Report copied.")
+            self.set_status("Report copied.")
 
         def export_report(self) -> None:
-            """Validate before creating an exclusive UTF-8 output file."""
-            if self.owned_model is None:
+            if not self.captured:
                 raise ValueError("Refresh first.")
-
             content = checked(report(self.snapshot))
-            path = Path(str(properties.value(self.export_field, "text"))).expanduser()
+            path = Path(str(value(self.export_field, "text"))).expanduser()
             if not path.is_absolute():
                 raise ValueError("Enter an absolute new report path.")
             with path.open("x", encoding="utf-8", newline="\n") as stream:
                 stream.write(content)
+            self.set_status("Report exported.")
 
-            self.status_line.setText("Report exported.")
-
-        def destroyed_owner(self) -> None:
-            """Fence retained callbacks when the native parent destroys the panel."""
-            self.scope.finish(destroyed=True)
+        def close(self) -> None:
+            super().close()
             if self in _PANELS:
                 _PANELS.remove(self)
 
-        def closeEvent(self, event: Any) -> None:
-            """Contain cleanup failures and retain ownership for a Close retry."""
-            try:
-                if not self.scope.finish():
-                    event.ignore()
-                    return
-                if hasattr(self, "table_view"):
-                    self.table_view.setItemDelegate(None)
-                    self.table_view.setModel(None)
-                if self.owned_model is not None:
-                    self.owned_model.deleteLater()
-                    self.owned_model = None
-            except Exception as error:  # noqa: BLE001 - contain native cleanup errors
-                self.status_line.setText(f"Close paused: {error}. Retry window Close.")
-                event.ignore()
-                return
-            if self in _PANELS:
-                _PANELS.remove(self)
-            event.accept()
-            self.deleteLater()
-
-    panel = Panel()
+    panel = Panel(TITLE, package=lambda: True)  # the script checks the font itself
     _PANELS.append(panel)
-    try:
-        panel.populate()
-    except Exception:
-        panel.close()
-        raise
-    try:
-        panel.refresh()
-    except (ValueError, RuntimeError, TimeoutError) as error:
-        panel.status_line.setText(str(error))
-    panel.show()
+    show_window(panel)
     return panel
 
 

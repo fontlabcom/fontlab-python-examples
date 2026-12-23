@@ -20,7 +20,6 @@ Independent rewrite. Apache-2.0.
 
 TITLE = "Font Review Notes"
 
-from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -89,135 +88,10 @@ def export_new(filename: str, text: str) -> None:
 
 
 def show(qt: Any, parent: Any) -> Any:
-    """Build one modeless tool; retain every exact connection until safe close."""
-    gui, core = qt.QtGui, qt.QtCore
+    """Open the retained draft window; ``parent`` stays for the original signature."""
+    from fontlab_python_lessons.draft_window import show_draft
 
-    class Panel(gui.QWidget):
-        """Own draft state on a Python subclass, never on a native wrapper."""
-
-        def __init__(self) -> None:
-            """Initialize the owned controls and the local draft state."""
-            gui.QWidget.__init__(
-                self,
-                parent,
-                core.Qt.WindowFlags(core.Qt.Tool | core.Qt.WindowStaysOnTopHint),
-            )
-            self.connections: list[tuple[Any, Callable[..., Any]]] = []
-            self.dirty = False
-            self.closed = False
-            self.highlighter: Any = None
-            self.setWindowTitle(TITLE)
-            self.setAttribute(core.Qt.WA_QuitOnClose, False)
-            self.resize(720, 560)
-            self.stack = gui.QVBoxLayout(self)
-            self.stack.setContentsMargins(18, 18, 18, 18)
-            self.stack.setSpacing(10)
-            self.status = gui.QLabel("Local draft. Font data stays unchanged.", self)
-            self.stack.addWidget(self.status)
-            self.buttons = gui.QHBoxLayout()
-
-        def wire(self, signal: Any, callback: Callable[..., Any]) -> None:
-            """Retain a guarded signal callback until safe disconnection."""
-
-            def route(*args: Any) -> None:
-                """Ignore callbacks after the panel has closed."""
-                if not self.closed:
-                    callback(*args)
-
-            signal.connect(route)
-            self.connections.append((signal, route))
-
-        def button(self, title: str, callback: Callable[[], Any]) -> None:
-            """Add a button that contains callback errors in the status line."""
-            button = gui.QPushButton(title, self)
-            self.buttons.addWidget(button)
-            self.wire(button.clicked, lambda *args: self.run(callback))
-
-        def run(self, callback: Callable[[], Any]) -> None:
-            """Run a UI action and show an error without closing the draft."""
-            try:
-                callback()
-            except Exception as error:  # noqa: BLE001 - contain native callback/lifecycle failures
-                self.status.setText(str(error))
-
-        def edited(self, *args: Any) -> None:
-            """Mark local text changes as unsaved."""
-            self.dirty = True
-            self.status.setText(
-                "Unsaved draft. Export before closing, or Discard and Close."
-            )
-
-        def save(self) -> None:
-            """Validate and export the current draft to a new file."""
-            from fly.ap.qt.properties import value
-
-            content = self.payload()
-            check_text(content)
-            if hasattr(self, "editor"):
-                read_editor_exact(self.editor, gui)
-            export_new(str(value(self.destination, "text")), content)
-            self.dirty = False
-            if hasattr(self, "after_save"):
-                self.after_save()
-            self.status.setText("Export saved. Existing files are never overwritten.")
-
-        def copy_text(self) -> None:
-            """Copy checked plain text using the host clipboard."""
-            content = (
-                self.copy_payload() if hasattr(self, "copy_payload") else self.payload()
-            )
-            check_text(content)
-            if hasattr(self, "editor"):
-                read_editor_exact(self.editor, gui)
-            gui.QApplication.clipboard().setText(content)
-            self.status.setText("Text copied.")
-
-        def discard(self) -> None:
-            """Discard unsaved state and request a safe close."""
-            self.dirty = False
-            self.close()
-
-        def closeEvent(self, event: Any) -> None:
-            """Keep unsaved text open; disconnect callbacks before deletion."""
-            if self.dirty:
-                self.status.setText("Unsaved draft. Export, or use Discard and Close.")
-                event.ignore()
-                return
-            try:
-                while self.connections:
-                    signal, slot = self.connections[-1]
-                    signal.disconnect(slot)
-                    self.connections.pop()
-                if self.highlighter is not None:
-                    self.highlighter.setDocument(None)
-            except Exception as error:  # noqa: BLE001 - contain native callback/lifecycle failures
-                self.status.setText(f"Close paused: {error}. Retry Close.")
-                event.ignore()
-                return
-            self.closed = True
-            event.accept()
-            if self in _PANELS:
-                _PANELS.remove(self)
-            self.deleteLater()
-
-    panel = Panel()
-    _PANELS.append(panel)
-    try:
-        _populate(panel, qt)
-        panel.stack.addLayout(panel.buttons)
-        panel.destination = gui.QLineEdit(panel)
-        panel.destination.setPlaceholderText("Absolute path to a NEW export file")
-        panel.stack.addWidget(panel.destination)
-        panel.button("Copy", panel.copy_text)
-        panel.button("Export New", panel.save)
-        panel.button("Discard and Close", panel.discard)
-        panel.dirty = False
-        panel.show()
-    except Exception:
-        panel.dirty = False
-        panel.close()
-        raise
-    return panel
+    return show_draft(qt, TITLE, _populate, _PANELS)
 
 
 def review_heading(names: tuple[str, ...]) -> str:
@@ -234,16 +108,21 @@ def review_heading(names: tuple[str, ...]) -> str:
 def _populate(panel: Any, qt: Any) -> None:
     """Use literal text so pasted HTML cannot become document markup."""
     from fly.ap.qt.properties import value
+    from fly.ap.ui import set_help
 
     gui = qt.QtGui
-    panel.editor = gui.QPlainTextEdit(panel)
+    panel.editor = gui.QPlainTextEdit(panel.page.widget)
     panel.editor.setPlaceholderText(
         "# Review notes\n- [ ] Check spacing\n- [ ] Check accents"
     )
-    panel.stack.addWidget(panel.editor)
-    panel.source = gui.QLineEdit(panel)
+    set_help(panel.editor, "Notes", "The review notes, as plain text.")
+    panel.stack.addWidget(panel.editor, 1)
+    panel.source = gui.QLineEdit(panel.page.widget)
     panel.source.setPlaceholderText("Absolute UTF-8 notes source path")
-    panel.stack.addWidget(panel.source)
+    set_help(panel.source, "Source file", "An absolute path to UTF-8 notes to load.")
+    source_row = gui.QHBoxLayout()
+    source_row.addWidget(panel.source, 1)
+    panel.stack.addLayout(source_row)
 
     def load() -> None:
         """Load checked UTF-8 text while retaining the previous draft on failure."""
@@ -278,14 +157,19 @@ def _populate(panel: Any, qt: Any) -> None:
 
     panel.wire(panel.editor.textChanged, panel.edited)
     panel.payload = lambda: read_editor_exact(panel.editor, gui)
-    panel.button("Load", load)
+    panel.button("Load", load, "Replaces the notes with the source file.", source_row)
     panel.button(
         "Font Heading",
         lambda: panel.editor.insertPlainText(
             check_text(review_heading(capture_names()))
         ),
+        "Inserts a heading with the glyph count of the current font.",
     )
-    panel.button("Checklist", lambda: panel.editor.insertPlainText("\n- [ ] "))
+    panel.button(
+        "Checklist",
+        lambda: panel.editor.insertPlainText("\n- [ ] "),
+        "Inserts an empty checklist line.",
+    )
 
 
 def main() -> None:

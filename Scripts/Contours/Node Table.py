@@ -347,60 +347,47 @@ def select_nodes(
 
 
 def show(qt: Any, parent: Any) -> Any:
-    """Open an owned editable table; drain callbacks on Close or setup failure."""
-    import fly.ap.core.signals.scope as signals
-    import fly.ap.qt.properties as properties
+    """Open the retained node table; ``parent`` stays for the original signature."""
+    from fontlab_python_lessons.script_window import show_window
+    from fly.ap.qt.properties import value
+    from fly.ap.ui import FlyWidget, set_help
 
     gui, core = qt.QtGui, qt.QtCore
 
-    class Panel(gui.QWidget):
-        """Keep cell edits until Apply or Refresh; synchronize selection explicitly."""
+    class Panel(FlyWidget):
+        """The nodes of the current glyph, edited in cells and written as one step."""
 
-        def __init__(self) -> None:
-            gui.QWidget.__init__(
-                self,
-                parent,
-                core.Qt.WindowFlags(core.Qt.Tool | core.Qt.WindowStaysOnTopHint),
-            )
-            self.setWindowTitle(TITLE)
-            self.setAttribute(core.Qt.WA_QuitOnClose, False)
-            self.resize(800, 560)
-            self.stack_box = gui.QVBoxLayout(self)
-            self.status_line = gui.QLabel(
-                "Shape-local X/Y. Refresh discards cell edits.", self
-            )
-            self.stack_box.addWidget(self.status_line)
-            self.signal_scope = signals.Scope(
-                lambda error: self.status_line.setText(str(error))
-            )
+        big = True
+
+        def build(self) -> None:
+            page = self.add_page("Nodes")
             self.snapshot_data: Snapshot | None = None
-
-        def build_controls(self) -> None:
-            """Build fallible controls under the outer owned-window cleanup guard."""
-            self.node_table = gui.QTableWidget(0, 7, self)
+            self.node_table = gui.QTableWidget(0, 7, page.widget)
             self.node_table.setHorizontalHeaderLabels(
                 ["Shape", "Contour", "Node", "X", "Y", "Type", "State"]
             )
             self.node_table.setSelectionBehavior(gui.QAbstractItemView.SelectRows)
             self.node_table.setSelectionMode(gui.QAbstractItemView.ExtendedSelection)
-            self.stack_box.addWidget(self.node_table)
-            for text, action in (
-                ("Refresh", self.refresh_nodes),
-                ("Read Canvas Selection", self.read_selection),
-                ("Apply", self.write_cells),
-            ):
-                button = gui.QPushButton(text, self)
-                self.stack_box.addWidget(button)
-                self.signal_scope.connect(
-                    button.clicked, lambda *args, call=action: call()
-                )
-            self.signal_scope.connect(
-                self.node_table.itemSelectionChanged,
-                lambda *args: self.write_selection(),
+            self.node_table.horizontalHeader().setStretchLastSection(True)
+            set_help(
+                self.node_table,
+                "Nodes",
+                "Shape-local X and Y: edit cells, then Apply. A selected row selects its node.",
             )
-            self.signal_scope.connect(
-                self.destroyed, lambda *args: self.release_owner()
+            page.process.addWidget(self.node_table, 1)
+            self.connect(self.node_table.itemSelectionChanged, self.write_selection)
+            read = gui.QPushButton("Read Canvas Selection", self.widget)
+            set_help(read, "Read Canvas Selection", "Selects the rows of the selected nodes.")
+            self.connect(read.clicked, lambda *args: self.read_selection())
+            self.set_actions(
+                page,
+                refresh=self.refresh_nodes,
+                apply=self.write_cells,
+                ready=lambda: self.snapshot_data is not None,
+                apply_label="Apply",
+                more=[read],
             )
+            self.refresh_nodes()
 
         def fill_nodes(self, snapshot: Snapshot, kept: dict[Key, str]) -> None:
             """Publish every row; only safe coordinate cells are editable."""
@@ -434,13 +421,13 @@ def show(qt: Any, parent: Any) -> Any:
             """Read current-layer rows; clear stale state on capture failure."""
             try:
                 self.fill_nodes(capture_nodes(), {})
-                self.status_line.setText(
+                self.set_status(
                     f"{len(self.snapshot_data.rows)} rows. Edit X/Y, then Apply."
                 )
             except (ValueError, RuntimeError, TimeoutError) as error:
                 self.snapshot_data = None
                 self.node_table.setRowCount(0)
-                self.status_line.setText(str(error))
+                self.set_status(str(error))
 
         def write_cells(self) -> None:
             """Report a completed write even when its separate display read fails."""
@@ -449,7 +436,7 @@ def show(qt: Any, parent: Any) -> Any:
                     raise ValueError("Refresh the node table first.")
                 cells = {
                     row.key: tuple(
-                        str(properties.value(self.node_table.item(index, col), "text"))
+                        str(value(self.node_table.item(index, col), "text"))
                         for col in (3, 4)
                     )
                     for index, row in enumerate(self.snapshot_data.rows)
@@ -457,7 +444,7 @@ def show(qt: Any, parent: Any) -> Any:
                 }
                 result = apply_edits(self.snapshot_data, cells)
             except (ValueError, RuntimeError, TimeoutError) as error:
-                self.status_line.setText(str(error))
+                self.set_status(str(error))
                 return
             message = (
                 f"Changed {result.changed} nodes; kept {len(result.kept)} attempted rows. "
@@ -478,7 +465,7 @@ def show(qt: Any, parent: Any) -> Any:
                 self.snapshot_data = None
                 self.node_table.setRowCount(0)
                 message += f" Refresh failed: {error}"
-            self.status_line.setText(
+            self.set_status(
                 message + (" · " + result.pending_note if result.pending_note else "")
             )
 
@@ -488,13 +475,13 @@ def show(qt: Any, parent: Any) -> Any:
                 if self.snapshot_data is None:
                     return
                 model = self.node_table.selectionModel()
-                indices = properties.value(model, "selectedIndexes")
+                indices = value(model, "selectedIndexes")
                 keys = {
-                    self.snapshot_data.rows[int(properties.value(index, "row"))].key
+                    self.snapshot_data.rows[int(value(index, "row"))].key
                     for index in indices
                 }
                 failures = select_nodes(self.snapshot_data, keys)
-                self.status_line.setText(
+                self.set_status(
                     "Selection synchronized."
                     if not failures
                     else "; ".join(
@@ -503,7 +490,7 @@ def show(qt: Any, parent: Any) -> Any:
                     )
                 )
             except (ValueError, RuntimeError, TimeoutError) as error:
-                self.status_line.setText(str(error))
+                self.set_status(str(error))
 
         def read_selection(self) -> None:
             """Read canvas selection without replacing staged numeric cells."""
@@ -534,35 +521,17 @@ def show(qt: Any, parent: Any) -> Any:
                 finally:
                     self.node_table.blockSignals(False)
             except (ValueError, RuntimeError, TimeoutError) as error:
-                self.status_line.setText(str(error))
+                self.set_status(str(error))
 
-        def release_owner(self) -> None:
-            self.signal_scope.finish(destroyed=True)
+        def close(self) -> None:
             self.snapshot_data = None
+            super().close()
             if self in _PANELS:
                 _PANELS.remove(self)
 
-        def closeEvent(self, event: Any) -> None:
-            if not self.signal_scope.finish():
-                event.ignore()
-                return
-            self.snapshot_data = None
-            if self in _PANELS:
-                _PANELS.remove(self)
-            event.accept()
-            self.deleteLater()
-
-    panel = Panel()
+    panel = Panel(TITLE, package=lambda: True)  # the script checks the glyph itself
     _PANELS.append(panel)
-    try:
-        panel.build_controls()
-        panel.refresh_nodes()
-        panel.show()
-    except Exception:
-        if panel.signal_scope.finish():
-            _PANELS.remove(panel)
-            panel.deleteLater()
-        raise
+    show_window(panel)
     return panel
 
 

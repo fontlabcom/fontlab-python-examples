@@ -34,6 +34,9 @@ Box = tuple[float, float, float, float]
 MAX_POINTS = 20000
 
 
+TITLE = "Glyph Sketch Pad"
+
+
 def sketch_svg(label: str, strokes: list[list[Point]], box: Box) -> str:
     """Return only pen strokes as SVG. Keep coordinates in font units."""
     if not strokes or not any(strokes):
@@ -228,62 +231,61 @@ def canvas_type(qt: Any, status: Any, changed: Any) -> type:
 
 
 def main() -> Any:
-    """Open the modeless App shell with a detached vector sketch surface."""
-    import fly.ap.core.scripting as scripting  # noqa: PLR0402 - Fly requires module imports
+    """Open the sketch window over a captured outline of the current glyph."""
+    from fontlab_python_lessons.script_window import show_window
     from fly import qt
+    from fly.ap.ui import FlyWidget, set_help
 
-    g, base = qt.QtGui, scripting.names_dialog_type()
+    g = qt.QtGui
 
-    class Dialog(base):
-        """Keep scratch strokes local and expose copyable SVG text."""
+    class Window(FlyWidget):
+        """The canvas, its stroke actions and the SVG of the strokes."""
 
-        def __init__(self, parent: Any) -> None:
-            base.__init__(self, parent, "Glyph Sketch Pad", "widgets_glyph_sketch_pad")
-            self.subtitle.setText(
-                "Capture current glyph/current master. Draw locally. SVG Text exports strokes only."
-            )
-            self.status = g.QLabel("Capture an open glyph to start.")
-            self.status.setTextFormat(qt.QtCore.Qt.PlainText)
-            self.status.setWordWrap(True)
-            self.output = g.QPlainTextEdit()
-            self.output.setReadOnly(True)
+        big = True
+
+        def build(self) -> None:
+            page = self.add_page("Sketch")
             self.glyph_label = ""
-            self.canvas = canvas_type(qt, self.status, self.edited)(self)
-            self.root.addWidget(self.canvas)
-            self.root.addWidget(self.output)
-            for text, action in (
-                ("Capture", self.preview),
-                ("Undo Stroke", self.undo_stroke),
-                ("Clear", self.clear_sketch),
-                ("SVG Text", self.svg_text),
-                ("Close", self.close),
+            self.output = g.QPlainTextEdit(page.widget)
+            self.output.setReadOnly(True)
+            set_help(self.output, "SVG", "The strokes as SVG; select and copy it.")
+            self.canvas = canvas_type(qt, self.status, self.edited)(page.widget)
+            set_help(self.canvas, "Canvas", "Drag to draw over the captured outline.")
+            self.preview_height = 420
+            self.set_preview(self.canvas)  # the drawing takes the preview place
+            self.preview_box.show()
+            page.process.addWidget(self.output, 1)
+            buttons = []
+            for label, action, text in (
+                ("Undo Stroke", self.undo_stroke, "Removes the last stroke."),
+                ("Clear", self.clear_sketch, "Removes all strokes."),
+                ("SVG Text", self.svg_text, "Writes the strokes as SVG text below."),
+                ("Capture", self.preview_glyph, "Reads the current glyph outline."),
             ):
-                button = g.QPushButton(text)
-                self.root.addWidget(button)
-                self._connect(
-                    button.clicked, lambda *args, action=action: self.run(action)
-                )
-            self.root.addWidget(self.status)
-            self.resize(640, 720)
+                button = g.QPushButton(label, self.widget)
+                set_help(button, label, text)
+                self.connect(button.clicked, lambda *args, run=action: self.run(run))
+                buttons.append(button)
+            self.set_actions(page, more=buttons, primary=buttons[-1])
+            self.set_status("Capture an open glyph to start.")
 
         def run(self, action: Any) -> None:
-            """Contain failed native reads and local SVG validation errors."""
             try:
                 action()
             except (ValueError, RuntimeError, TimeoutError) as error:
-                self.status.setText(str(error))
+                self.set_status(str(error))
 
         def edited(self) -> None:
             """Invalidate prepared SVG immediately after any pen change."""
             self.output.setPlainText("")
-            self.status.setText(
+            self.set_status(
                 "Scratch sketch. Copy SVG Text before closing to retain it."
             )
 
-        def preview(self) -> None:
+        def preview_glyph(self) -> None:
             """Replace only an empty sketch. Clear a failed reference capture."""
             if self.canvas.strokes:
-                self.status.setText(
+                self.set_status(
                     "Clear or Undo Stroke before capturing another glyph."
                 )
                 return
@@ -297,11 +299,11 @@ def main() -> Any:
                     path,
                     box,
                 )
-                self.status.setText(
+                self.set_status(
                     "Captured " + label + ". Draw over this detached outline."
                 )
             except (ValueError, RuntimeError, TimeoutError) as error:
-                self.status.setText(str(error))
+                self.set_status(str(error))
             self.canvas.update()
 
         def undo_stroke(self) -> None:
@@ -330,16 +332,18 @@ def main() -> Any:
             if str(self.output.toPlainText()) != text:
                 self.output.setPlainText("")
                 raise ValueError("Qt changed SVG text; copy refused.")
-            self.status.setText(
+            self.set_status(
                 "Select and copy SVG text. The grey reference outline is not included."
             )
 
-        def closeEvent(self, event: Any) -> None:
-            """Allow ordinary close and application quit; release scratch strokes."""
-            self.canvas.drawing = False
-            base.closeEvent(self, event)
+        def close(self) -> None:
+            if not self.closed:
+                self.canvas.drawing = False
+            super().close()
 
-    return scripting.show_script_dialog(Dialog, "widgets_glyph_sketch_pad")
+    window = Window(TITLE, package=lambda: True)  # Capture checks the glyph itself
+    show_window(window, "widgets_glyph_sketch_pad")
+    return window
 
 
 if __name__ == "__main__":

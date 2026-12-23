@@ -37,6 +37,9 @@ from pathlib import Path
 from typing import Any
 
 
+TITLE = "Em Star Polygon"
+
+
 def polygon_points(
     upm: float, tips: int, outer: float, inner: float, rotation: float
 ) -> list[tuple[float, float]]:
@@ -160,7 +163,8 @@ def draw_current(
         package = scripting.current_package()
         if package is None:
             raise ValueError("Open a font before drawing.")
-        glyph = fl.CurrentGlyph()
+        source = fl.CurrentGlyph()  # a FontGate glyph: find its live flGlyph
+        glyph = None if source is None else package.findFgId(int(source.id))
         if glyph is None or glyph.isNull:
             raise ValueError("Open a glyph before drawing.")
         if glyph.package.id != package.id:
@@ -260,87 +264,74 @@ def draw_current(
 
 
 def main() -> Any:
-    """Open the shared App panel. Keep native imports lazy until menu use."""
-    import fly.ap.qt.properties as properties
-    import fly.ap.core.scripting as scripting  # noqa: PLR0402 - Fly module import
+    """Open the star window: preview, then draw in the current layer or save SVG."""
+    from fontlab_python_lessons.script_window import show_window
     from fly import qt
+    from fly.ap.qt.properties import value
+    from fly.ap.ui import FlyWidget, set_help
 
-    gui = qt.QtGui
-    base = scripting.names_dialog_type()
+    gui, core = qt.QtGui, qt.QtCore
 
-    class Panel(base):
-        """Collect shape parameters and save artwork from fresh current UPM."""
+    class Window(FlyWidget):
+        """Star parameters, the drawing and the SVG; only Draw changes the font."""
 
-        def __init__(self, parent: Any) -> None:
-            """Build labelled controls and exact, selectable SVG output."""
-            base.__init__(self, parent, "Em Star Polygon", "designer_em_star")
-            self.subtitle.setText(
-                "Preview the shape, then draw in the active layer. SVG is for an external vector editor."
-            )
-            self.tips = gui.QSpinBox()
+        big = True
+
+        def build(self) -> None:
+            page = self.add_page("Star")
+            self.tips = gui.QSpinBox(page.widget)
             self.tips.setRange(3, 128)
             self.tips.setValue(5)
-            self.root.addWidget(gui.QLabel("Outer tips (3–128)"))
-            self.root.addWidget(self.tips)
-            self.outer, self.inner, self.rotation = (
-                gui.QDoubleSpinBox(),
-                gui.QDoubleSpinBox(),
-                gui.QDoubleSpinBox(),
-            )
-            for label, control, low, high, default in (
-                ("Outer radius (em)", self.outer, 0.001, 0.5, 0.45),
-                ("Inner radius (em)", self.inner, 0.001, 0.5, 0.2),
-                ("Rotation (degrees, counterclockwise)", self.rotation, 0, 360, 90),
+            page.process_row("Outer tips", self.tips, "How many points the star has, 3 to 128.")
+            controls = []
+            for label, low, high, start, text in (
+                ("Outer radius (em)", 0.001, 0.5, 0.45, "Centre to tip, as part of the em."),
+                ("Inner radius (em)", 0.001, 0.5, 0.2, "Centre to the inner corner."),
+                ("Rotation (degrees)", 0, 360, 90, "Counterclockwise; 90 puts a tip on top."),
             ):
+                control = gui.QDoubleSpinBox(page.widget)
                 control.setRange(low, high)
                 control.setDecimals(3)
-                control.setValue(default)
-                self.root.addWidget(gui.QLabel(label))
-                self.root.addWidget(control)
-            self.output = gui.QPlainTextEdit()
-            self.output.setReadOnly(True)
-            self.destination = gui.QLineEdit()
-            self.destination.setPlaceholderText("Absolute path to a NEW .svg file")
-            self.status = gui.QLabel("Generate SVG using the current font UPM.")
-            self.status.setTextFormat(qt.QtCore.Qt.PlainText)
-            self.status.setWordWrap(True)
-            self.preview_scene = gui.QGraphicsScene(self)
-            self.preview_view = gui.QGraphicsView(self.preview_scene, self)
+                control.setValue(start)
+                controls.append(page.process_row(label, control, text))
+            self.outer, self.inner, self.rotation = controls
+            self.preview_scene = gui.QGraphicsScene(page.widget)
+            self.preview_view = gui.QGraphicsView(self.preview_scene, page.widget)
             self.preview_view.setInteractive(False)
-            self.preview_view.setMinimumHeight(180)
-            self.preview_view.setBackgroundBrush(
-                gui.QBrush(qt.QtCore.Qt.GlobalColor(qt.QtCore.Qt.white))
+            self.preview_view.setBackgroundBrush(gui.QBrush(gui.QColor("#ffffff")))
+            set_help(self.preview_view, "Star", "The shape in one em square.")
+            self.preview_height = 320
+            self.set_preview(self.preview_view)  # the drawing takes the preview place
+            self.preview_box.show()
+            self.output = gui.QPlainTextEdit(page.widget)
+            self.output.setReadOnly(True)
+            set_help(self.output, "SVG", "The star as SVG at the current font's UPM.")
+            page.process.addWidget(self.output, 1)
+            self.destination = page.add_row(
+                page.process,
+                "New SVG file",
+                gui.QLineEdit(page.widget),
+                "An absolute path to a file that does not exist yet.",
+                stretch=True,
             )
-            self.generate_button = gui.QPushButton("Generate Preview and SVG")
-            self.draw_button = gui.QPushButton("Draw in Current Layer")
-            self.save_button = gui.QPushButton("Save New SVG")
-            self.close_button = gui.QPushButton("Close")
-            for control in (
-                self.generate_button,
-                self.preview_view,
-                self.draw_button,
-                self.output,
-                self.destination,
-                self.save_button,
-                self.status,
-                self.close_button,
+            buttons = []
+            for label, action, text in (
+                ("Save New SVG", lambda: self.publish(True), "Writes the SVG to the new file."),
+                ("Generate Preview", lambda: self.publish(False), "Draws the star and its SVG."),
+                ("Draw in Current Layer", self.draw_polygon, "Adds one contour as one Undo step."),
             ):
-                self.root.addWidget(control)
-            self._connect(
-                self.generate_button.clicked, lambda *args: self.publish(False)
-            )
-            self._connect(self.save_button.clicked, lambda *args: self.publish(True))
-            self._connect(self.draw_button.clicked, lambda *args: self.draw_polygon())
-            self._connect(self.close_button.clicked, lambda *args: self.close())
-            self.resize(660, 700)
+                button = gui.QPushButton(label, self.widget)
+                set_help(button, label, text)
+                self.connect(button.clicked, lambda *args, run=action: run())
+                buttons.append(button)
+            self.set_actions(page, more=buttons, primary=buttons[-1])
 
         def parameters(self) -> tuple[int, float, float, float]:
-            """Read property values once for one preview, save or draw action."""
             return (
-                int(properties.value(self.tips, "value")),
-                float(properties.value(self.outer, "value")),
-                float(properties.value(self.inner, "value")),
-                float(properties.value(self.rotation, "value")),
+                int(value(self.tips, "value")),
+                float(value(self.outer, "value")),
+                float(value(self.inner, "value")),
+                float(value(self.rotation, "value")),
             )
 
         def draw_polygon(self) -> None:
@@ -350,14 +341,14 @@ def main() -> Any:
             disclosure = {"pending_updates": (), "pending_note": ""}
             try:
                 draw_current(*self.parameters(), disclosure=disclosure)
-                self.status.setText(
+                self.set_status(
                     result_guards.append_note(
                         "Drawn one closed contour. Edit > Undo removes this action.",
                         disclosure,
                     )
                 )
             except (ValueError, RuntimeError, TimeoutError) as error:
-                self.status.setText(result_guards.append_note(str(error), disclosure))
+                self.set_status(result_guards.append_note(str(error), disclosure))
 
         def publish(self, save: bool) -> None:
             """Preview fresh artwork; retain exact output when only saving fails."""
@@ -371,32 +362,35 @@ def main() -> Any:
                     raise ValueError("Qt changed the SVG text; export refused.")
                 # Unit-em preview shares the same proportions and Y-up orientation.
                 points = polygon_points(1000, *parameters)
-                polygon = gui.QPolygonF([qt.QtCore.QPointF(x, -y) for x, y in points])
+                polygon = gui.QPolygonF([core.QPointF(x, -y) for x, y in points])
                 self.preview_scene.addPolygon(
                     polygon,
-                    gui.QPen(qt.QtCore.Qt.PenStyle(qt.QtCore.Qt.NoPen)),
-                    gui.QBrush(qt.QtCore.Qt.GlobalColor(qt.QtCore.Qt.black)),
+                    gui.QPen(core.Qt.PenStyle(core.Qt.NoPen)),
+                    gui.QBrush(core.Qt.GlobalColor(core.Qt.black)),
                 )
                 self.preview_scene.setSceneRect(-550, -550, 1100, 1100)
                 self.preview_view.fitInView(
-                    -550, -550, 1100, 1100, qt.QtCore.Qt.KeepAspectRatio
+                    -550, -550, 1100, 1100, core.Qt.KeepAspectRatio
                 )
-                self.status.setText(
+                self.set_status(
                     "Preview ready. Draw in Current Layer, or save SVG for an external vector editor."
                 )
             except (ValueError, RuntimeError, TimeoutError) as error:
                 self.output.setPlainText("")
                 self.preview_scene.clear()
-                self.status.setText(str(error))
+                self.set_status(str(error))
                 return
             if save:
                 try:
-                    save_svg(str(properties.value(self.destination, "text")), text)
-                    self.status.setText("Saved new SVG for an external vector editor.")
+                    save_svg(str(value(self.destination, "text")), text)
+                    self.set_status("Saved new SVG for an external vector editor.")
                 except (ValueError, RuntimeError, OSError) as error:
-                    self.status.setText(str(error))
+                    self.set_status(str(error))
 
-    return scripting.show_script_dialog(Panel, "designer_em_star")
+    window = Window(TITLE, package=lambda: True)  # SVG preview needs no open glyph
+    show_window(window, "designer_em_star")
+    window.publish(False)  # fit the drawing to the window that is now shown
+    return window
 
 
 if __name__ == "__main__":

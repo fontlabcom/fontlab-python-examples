@@ -13,8 +13,9 @@ endpoint tangent angles and independent positive tensions. Copy Proportions
 reads exactly one selected cubic. Closing cubics are included; open ends stay.
 Why: Contour > Align Points and Contour > Handles > Harmonize serve direct edits. This
 panel adds explicit reusable numbers, two handle tensions and a batch preview.
-Use: Select nodes, run the tool, choose the mode and inspect the table. Reload
-selection after changing glyphs. Each Apply is recorded as one Undo step.
+Use: Select nodes, run the tool, choose the mode and inspect the table. Press
+Preview, then Apply. Refresh after changing glyphs. Each Apply is recorded as
+one Undo step.
 Benefit: Repeat the same numeric rule across selected glyphs and masters.
 Selection is read separately in each master. Automatic layers, shared outlines,
 scaled or rotated shapes and quadratic contours are kept. No node is inserted,
@@ -356,6 +357,7 @@ def panel_type() -> type:
     import fly.ap.contours.panel.model as panel
     import fly.ap.core.scripting as scripting  # noqa: PLR0402 - retain the Fly module import
     from fly import qt
+    from fly.ap.ui import set_help
 
     class NumericPanel(panel.panel_type()):
         TITLE, KEY, ACTION, DONE, UNIT = (
@@ -365,6 +367,10 @@ def panel_type() -> type:
             "Changed",
             "coordinate group",
         )
+
+        def build(self) -> None:
+            super().build()
+            self.table.setMinimumWidth(520)
 
         def build_controls(self) -> None:
             self.mode_box = qt.QtGui.QComboBox()
@@ -393,10 +399,20 @@ def panel_type() -> type:
                 ("Copy Proportions", "handles"),
             ):
                 button = qt.QtGui.QPushButton(title)
+                set_help(button, title, "Reads the values from the selection or the font.")
                 self.add_row("", button)
                 self.watch(
                     button.clicked, lambda action=action: self.copy_values(action)
                 )
+            for control, name, text in (
+                (self.mode_box, "Mode", "What the two values set."),
+                (self.first_value, "First value", "The slope, or the first handle."),
+                (self.second_value, "Second value", "The second handle."),
+                (self.per_master_italic, "Italic angle", "Each master uses its own slope."),
+                (self.top_pivot, "Pivot", "The highest selected node stays in place."),
+                (self.flip_slope, "Flip slope", "Mirrors the slope horizontally."),
+            ):
+                set_help(control, name, text)
             self.update_mode_fields()
 
         def update_mode_fields(self) -> None:
@@ -513,10 +529,10 @@ def panel_type() -> type:
 
 def main() -> Any:
     """Show the retained panel; contain native read and deadline errors."""
-    import fly.ap.core.scripting as scripting  # noqa: PLR0402 - retain the Fly module import
-
     try:
-        return scripting.show_script_dialog(panel_type(), KEY)
+        from fontlab_python_lessons.script_window import show_task
+
+        return show_task(panel_type(), KEY, TITLE, apply="apply", apply_label="Apply")
     except (ValueError, RuntimeError, TimeoutError) as error:
         print(f"{TITLE}: {error}")
         return None

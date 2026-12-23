@@ -29,6 +29,8 @@ Apache-2.0. Idea only; no upstream code or assets included.
 import math
 from typing import Any
 
+TITLE = "Script Palette Roles"
+
 GROUPS = ("Active", "Inactive", "Disabled")
 ROLES = (
     "WindowText",
@@ -166,73 +168,49 @@ def role_code() -> str:
 
 
 def main() -> Any:
-    """Inspect this panel's palette without setting any palette or style."""
-    import fly.ap.qt.properties as properties
-    import fly.ap.core.scripting as scripting  # noqa: PLR0402 - Fly requires module imports
+    """Inspect this window's palette without setting any palette or style."""
+    from fontlab_python_lessons.script_window import show_window
     from fly import qt
+    from fly.ap.ui import FlyWidget, set_help
+    from fly.ap.qt.properties import value
 
-    g, base = qt.QtGui, scripting.names_dialog_type()
+    g = qt.QtGui
 
-    class Dialog(base):
-        """Keep a complete colour report beside reusable role-based Python code."""
+    class Window(FlyWidget):
+        """A colour report of this window's palette, and code that uses the roles."""
 
-        def __init__(self, parent: Any) -> None:
-            """Build two selectable text surfaces and explicit Refresh and Close."""
-            base.__init__(
-                self, parent, "Script Palette Roles", "widgets_script_palette_roles"
-            )
-            self.subtitle.setText(
-                "This panel's palette: all colour groups and available roles. Missing roles are listed; their contrast pairs are skipped. Refresh after theme changes."
-            )
-            self.report = g.QPlainTextEdit()
-            self.output = g.QPlainTextEdit()
-            self.report.setReadOnly(True)
-            self.output.setReadOnly(True)
-            self.status = g.QLabel(
-                "Refresh to inspect the colours this panel receives from FontLab."
-            )
-            self.status.setTextFormat(qt.QtCore.Qt.PlainText)
-            self.status.setWordWrap(True)
-            self.preview_button, self.close_button = (
-                g.QPushButton("Refresh"),
-                g.QPushButton("Close"),
-            )
-            for label, control in (
-                ("Live colours and contrast", self.report),
-                ("Role-based code for a panel method", self.output),
+        big = True
+
+        def build(self) -> None:
+            page = self.add_page("Palette")
+            self.report, self.output = g.QPlainTextEdit(), g.QPlainTextEdit()
+            for label, control, text in (
+                ("Live colours and contrast", self.report, "All colour groups and roles."),
+                ("Role-based code for a panel method", self.output, "Code to copy."),
             ):
-                self.root.addWidget(g.QLabel(label))
-                self.root.addWidget(control)
-            for control in (self.preview_button, self.status, self.close_button):
-                self.root.addWidget(control)
-            self._connect(self.preview_button.clicked, lambda *args: self.preview())
-            self._connect(self.close_button.clicked, lambda *args: self.close())
-            self.resize(720, 680)
+                control.setReadOnly(True)
+                set_help(control, label, text)
+                page.process.addWidget(g.QLabel(label))
+                page.process.addWidget(control, 1)
+            self.set_actions(page, refresh=self.preview_palette, primary="refresh")
+            self.preview_palette()
 
-        def preview(self) -> None:
-            """Publish available roles and code; clear both outputs after a failed read."""
-            self.output.setPlainText("")
-            self.report.setPlainText("")
+        def preview_palette(self) -> None:
+            """Publish available roles and code; clear both after a failed read."""
             try:
-                palette = properties.value(self, "palette")
-                report = palette_report(palette, g.QPalette)
-                code = role_code()
-                self.report.setPlainText(report)
-                self.output.setPlainText(code)
-                if (
-                    str(self.report.toPlainText()) != report
-                    or str(self.output.toPlainText()) != code
-                ):
-                    raise ValueError("Qt changed palette output text; Copy refused.")
-                self.status.setText(
-                    "Palette report and role-based code ready. Select text and Copy."
+                self.report.setPlainText(
+                    palette_report(value(self.widget, "palette"), g.QPalette)
                 )
+                self.output.setPlainText(role_code())
+                self.set_status("Palette of this window. Refresh after theme changes.")
             except (ValueError, RuntimeError, TimeoutError) as error:
-                self.output.setPlainText("")
                 self.report.setPlainText("")
-                self.status.setText(str(error))
+                self.output.setPlainText("")
+                self.set_status(str(error))
 
-    return scripting.show_script_dialog(Dialog, "widgets_script_palette_roles")
+    window = Window(TITLE, package=lambda: True)  # no font is needed to open it
+    show_window(window, "widgets_script_palette_roles")
+    return window
 
 
 if __name__ == "__main__":

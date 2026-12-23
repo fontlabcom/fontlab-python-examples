@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import importlib
 import runpy
 from pathlib import Path
 from types import SimpleNamespace as NS
@@ -13,6 +14,7 @@ import pytest
 
 import _cov_support
 from _cov_support import Event, Widget, install_fly, make_qt
+from test_fly_script_windows import host  # noqa: F401 - the real-Qt fixture
 
 SCRIPT = Path(__file__).resolve().parents[1] / "Scripts/Tools/Symbol Tag Search.py"
 FAR = 1.0e18
@@ -212,79 +214,73 @@ def test_checked_when_text_has_forbidden_character_then_refuses(
         module["checked"]("\ud800")
 
 
-def build(module: dict[str, Any], env: NS, found: Any = ("/A/B", ())) -> Any:
+def build(module: dict[str, Any], host: Any, found: Any = ("/A/B", ())) -> Any:
     def fake(fields: tuple[str, ...]) -> Any:
         if isinstance(found, Exception):
             raise found
         return found
 
-    module["search_result"].__globals__["search_result"] = fake
-    return module["show"](env.qt, None)
+    module["show"].__globals__["search_result"] = fake
+    return module["show"](host.qt, None)
 
 
 def test_show_when_built_then_refreshes_once_and_registers_panel(
-    module: dict[str, Any], env: NS
+    module: dict[str, Any], host: Any
 ) -> None:
-    panel = build(module, env, ("/A", ("Skipped 'q': r",)))
+    panel = build(module, host, ("/A", ("Skipped 'q': r",)))
     assert module["_PANELS"] == [panel], "panel is registered"
-    assert panel.shown == 1, "panel is shown once"
-    assert panel.output_box.plainText() == "/A", "first refresh fills the output"
-    assert panel.status_line.text().endswith("Skipped 'q': r"), (
-        "skip notes end the status"
-    )
+    assert panel.widget.isVisible(), "panel is shown"
+    assert panel.output_box.toPlainText() == "/A", "first refresh fills the output"
+    assert panel.status.text().endswith("Skipped 'q': r"), "skip notes end the status"
+    panel.close()
+    assert module["_PANELS"] == [], "a closed panel is unregistered"
 
 
 def test_refresh_output_when_search_refused_then_output_cleared_and_message_shown(
-    module: dict[str, Any], env: NS
+    module: dict[str, Any], host: Any
 ) -> None:
-    panel = build(
-        module, env, TimeoutError("Font tag scan expired; no partial result.")
-    )
-    assert panel.output_box.plainText() == "", (
-        "output is cleared when the search is refused"
-    )
-    assert panel.status_line.text() == "Font tag scan expired; no partial result.", (
-        "refusal text reaches the status"
-    )
+    panel = build(module, host, TimeoutError("Font tag scan expired; no partial result."))
+    assert panel.output_box.toPlainText() == "", "output is cleared when refused"
+    assert panel.status.text() == "Font tag scan expired; no partial result."
+    panel.close()
 
 
 def test_copy_output_when_matches_then_clipboard_and_status_updated(
-    module: dict[str, Any], env: NS
+    module: dict[str, Any], host: Any
 ) -> None:
-    panel = build(module, env, ("/A/B", ("Skipped 'q': r",)))
-    panel.signal_scope.pairs[1][0].emit()
-    assert env.qt.clipboard.text() == "/A/B", "result is copied to the clipboard"
-    assert panel.status_line.text() == "Fresh result copied.\nSkipped 'q': r", (
-        "status confirms copy and keeps skip notes"
-    )
+    panel = build(module, host, ("/A/B", ("Skipped 'q': r",)))
+    panel.copy_button.click()
+    assert host.qt.QtGui.QApplication.clipboard().text() == "/A/B", "result is copied"
+    assert panel.status.text() == "Fresh result copied.\nSkipped 'q': r"
+    panel.close()
 
 
 def test_copy_output_when_nothing_matches_then_clipboard_untouched(
-    module: dict[str, Any], env: NS
+    module: dict[str, Any], host: Any
 ) -> None:
-    panel = build(module, env, ("", ()))
-    env.qt.clipboard.setText("keep")
+    panel = build(module, host, ("", ()))
+    host.qt.QtGui.QApplication.clipboard().setText("keep")
     panel.copy_output()
-    assert env.qt.clipboard.text() == "keep", (
+    assert host.qt.QtGui.QApplication.clipboard().text() == "keep", (
         "empty result must not overwrite the clipboard"
     )
-    assert panel.status_line.text() == "No matching output to copy.", (
-        "status explains the refusal"
-    )
-    assert panel.output_box.plainText() == "", "output stays empty"
+    assert panel.status.text() == "No matching output to copy."
+    assert panel.output_box.toPlainText() == "", "output stays empty"
+    panel.close()
 
 
 def test_refresh_button_when_clicked_then_output_replaced(
-    module: dict[str, Any], env: NS
+    module: dict[str, Any], host: Any
 ) -> None:
-    panel = build(module, env, ("/A", ()))
+    panel = build(module, host, ("/A", ()))
     panel.output_box.setPlainText("stale")
-    panel.signal_scope.pairs[0][0].emit()
-    assert panel.output_box.plainText() == "/A", "Refresh replaces stale output"
+    panel.refresh_button.click()
+    assert panel.output_box.toPlainText() == "/A", "Refresh replaces stale output"
+    panel.close()
 
 
 def test_show_when_choice_field_configured_then_combo_value_is_searched(
-    module: dict[str, Any], env: NS, monkeypatch: Any
+    module: dict[str, Any], host: Any, monkeypatch: Any
 ) -> None:
     monkeypatch.setitem(module["CHOICES"], 0, ("", "alpha"))
     seen: list[tuple[str, ...]] = []
@@ -293,69 +289,24 @@ def test_show_when_choice_field_configured_then_combo_value_is_searched(
         seen.append(fields)
         return "", ()
 
-    module["search_result"].__globals__["search_result"] = record
-    panel = module["show"](env.qt, None)
+    module["show"].__globals__["search_result"] = record
+    panel = module["show"](host.qt, None)
     panel.input_boxes[0].setCurrentIndex(1)
     panel.refresh_output()
-    assert seen == [("",), ("alpha",)], (
-        "initial search uses the empty choice, then the selected one"
-    )
-
-
-def test_destroyed_signal_when_emitted_then_panel_unregistered(
-    module: dict[str, Any], env: NS
-) -> None:
-    panel = build(module, env)
-    panel.signal_scope.pairs[2][0].emit()
-    assert module["_PANELS"] == [], "destroyed panel is unregistered"
-    panel.release_owner()
-    assert module["_PANELS"] == [], "second release is harmless"
-
-
-def test_close_event_when_disconnect_refused_then_kept_until_retry(
-    module: dict[str, Any], env: NS
-) -> None:
-    panel = build(module, env)
-    panel.signal_scope.refuse = True
-    event = Event()
-    panel.closeEvent(event)
-    assert event.ignored, "close is ignored while disconnect is refused"
-    assert not panel.deleted, "panel is not deleted after a refused close"
-    assert module["_PANELS"] == [panel], "panel stays registered for a retry"
-    panel.signal_scope.refuse = False
-    event = Event()
-    panel.closeEvent(event)
-    assert event.accepted, "retry close is accepted"
-    assert panel.deleted, "panel is deleted after a clean close"
-    assert module["_PANELS"] == [], "panel is unregistered"
-    again = Event()
-    panel.closeEvent(again)  # already unregistered: still accepted
-    assert again.accepted, "closing an unregistered panel is still accepted"
-    assert module["_PANELS"] == [], "registry stays empty"
-
-
-def test_show_when_panel_show_fails_then_removed_when_clean_and_kept_when_refused(
-    module: dict[str, Any], env: NS, monkeypatch: Any
-) -> None:
-    class Failing(Widget):
-        show_error = RuntimeError("cannot show")
-
-    qt = make_qt(Failing)
-    install_fly(monkeypatch, qt)
-    with pytest.raises(RuntimeError, match="cannot show"):
-        module["show"](qt, None)
-    assert module["_PANELS"] == [], "cleanly disconnected panel is dropped"
-    monkeypatch.setattr(_cov_support.Scope, "refuse_default", True)
-    with pytest.raises(RuntimeError, match="cannot show"):
-        module["show"](qt, None)
-    assert len(module["_PANELS"]) == 1, "an undisconnectable panel stays registered"
+    assert seen == [("",), ("alpha",)], "the combo value is searched"
+    panel.close()
 
 
 def test_main_when_window_available_then_panel_opens(
-    module: dict[str, Any], env: NS
+    module: dict[str, Any], host: Any, monkeypatch: Any
 ) -> None:
+    fly = importlib.import_module("fly")
+    monkeypatch.setattr(fly, "qt", host.qt, raising=False)
+    monkeypatch.setattr(fly, "fl", NS(MainWindow=lambda: None), raising=False)
+    module["show"].__globals__["search_result"] = lambda fields: ("", ())
     module["main"]()
     assert len(module["_PANELS"]) == 1, "main opens exactly one panel"
+    module["_PANELS"][0].close()
 
 
 @pytest.mark.parametrize(

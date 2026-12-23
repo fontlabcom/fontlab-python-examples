@@ -3,7 +3,7 @@
 """Generate a small Python class which reads the current font.
 
 Setup: Use FontLab 9 with Python 3.11, Fly and fontlabapp.
-Choose a class name and a title. Use Next to inspect valid Python source. Copy text from the preview into your own script; this tool writes no file.
+Choose a class name and a title. Press Preview to see valid Python source. Copy the text into your own script; this tool writes no file.
 Why: Generate code as text and quote user titles as data.
 Benefit: Start a runnable font-reading script without editing a live font.
 All windows are modeless. Preview text can be selected and copied with Cmd+C.
@@ -25,6 +25,8 @@ SHA256: 93b55b89157b47b8676db5ce9e9a64641bf7d6290bc576f2c5af16079beef92d
 
 import keyword
 from typing import Any
+
+TITLE = "FontLab Script Scaffold Wizard"
 
 
 def scaffold(name: str, title: str) -> str:
@@ -54,83 +56,53 @@ def scaffold(name: str, title: str) -> str:
 
 
 def main() -> Any:
-    """Open a retained, owned panel through Fly and the existing App lifecycle."""
+    """Open the scaffold window."""
+    from fontlab_python_lessons.script_window import show_window
     from fly import qt
-    from fly.ap.core.scripting import names_dialog_type, show_script_dialog
+    from fly.ap.ui import FlyWidget, set_help
+    from fly.ap.qt.properties import value
 
     g = qt.QtGui
-    base = names_dialog_type()
 
-    class Dialog(base):
-        """Keep local settings and guard every callback at the App boundary."""
+    class Window(FlyWidget):
+        """Two names, and the Python source they make."""
 
-        def __init__(self, parent: Any) -> None:
-            base.__init__(
-                self,
-                parent,
-                "FontLab Script Scaffold Wizard",
-                "dialogs_classwizard",
-            )
-            self.subtitle.setText(
-                "Choose a class name and a title. Use Next to inspect valid Python source. Copy text from the preview into your own script; this tool writes no file."
+        big = True
+
+        def build(self) -> None:
+            page = self.add_page("Scaffold")
+            self.class_name, self.title_edit = (
+                page.add_row(
+                    page.process, label, g.QLineEdit(start), text, stretch=True
+                )
+                for label, start, text in (
+                    ("Python class name", "MyFontTool", "A Python identifier."),
+                    ("Tool title", "Inspect current font", "The window title."),
+                )
             )
             self.output = g.QPlainTextEdit()
             self.output.setReadOnly(True)
-            self.extra_outputs: list[Any] = []
-            self.status = g.QLabel("Ready. Generate Python; no open font is required.")
-            self.status.setWordWrap(True)
-            self.pages = g.QStackedWidget()
-            self.root.addWidget(self.pages)
-            page = g.QWidget()
-            form = g.QVBoxLayout(page)
-            self.class_name = g.QLineEdit("MyFontTool")
-            self.title_edit = g.QLineEdit("Inspect current font")
-            form.addWidget(g.QLabel("Python class name"))
-            form.addWidget(self.class_name)
-            form.addWidget(g.QLabel("Tool title"))
-            form.addWidget(self.title_edit)
-            self.pages.addWidget(page)
-            self.pages.addWidget(self.output)
-            back = g.QPushButton("Back")
-            next_button = g.QPushButton("Next: Review Python")
-            self.root.addWidget(back)
-            self.root.addWidget(next_button)
-            self._connect(back.clicked, lambda *a: self.pages.setCurrentIndex(0))
-            self._connect(next_button.clicked, lambda *a: self.advance())
-            preview = g.QPushButton("Preview / Refresh")
-            close = g.QPushButton("Close")
-            self.root.addWidget(preview)
-            self.root.addWidget(self.status)
-            self.root.addWidget(close)
-            self._connect(preview.clicked, lambda *a: self.preview())
-            self._connect(close.clicked, lambda *a: self.close())
-            self.resize(660, 520)
+            set_help(self.output, "Python", "Copy this source into your own script.")
+            page.process.addWidget(self.output, 1)
+            self.set_actions(
+                page, preview=self.preview_source, primary="preview"
+            )
+            self.preview_source()
 
-        def preview(self) -> bool:
-            """Clear old output first. Publish complete results or a useful refusal."""
+        def preview_source(self) -> None:
+            """Clear old output first; publish complete source or the reason."""
             self.output.setPlainText("")
-            for editor in self.extra_outputs:
-                editor.setPlainText("")
             try:
-                text = scaffold(self.class_name.text, self.title_edit.text)
-                self.output.setPlainText(text)
-                self.status.setText(
-                    "Python ready. Select and copy the code; no font was read."
+                self.output.setPlainText(
+                    scaffold(value(self.class_name, "text"), value(self.title_edit, "text"))
                 )
-                return True
+                self.set_status("Python ready. Select and copy the code; no file is written.")
             except Exception as error:  # noqa: BLE001 - contain native UI callback failures
-                self.output.setPlainText("")
-                for editor in self.extra_outputs:
-                    editor.setPlainText("")
-                self.status.setText(str(error))
-                return False
+                self.set_status(str(error))
 
-        def advance(self) -> None:
-            """Validate fresh inputs before moving to the review step."""
-            if self.preview():
-                self.pages.setCurrentIndex(1)
-
-    return show_script_dialog(Dialog, "dialogs_classwizard")
+    window = Window(TITLE, package=lambda: True)  # no font is needed to open it
+    show_window(window, "dialogs_classwizard")
+    return window
 
 
 if __name__ == "__main__":

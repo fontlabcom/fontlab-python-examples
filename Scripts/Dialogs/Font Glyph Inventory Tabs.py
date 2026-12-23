@@ -3,11 +3,11 @@
 """Inspect glyph counts, names and Unicode assignments in three tabs.
 
 Setup: Use FontLab 9 with Python 3.11, Fly and fontlabapp.
-Click Preview after font changes. General gives exact counts, Names keeps font order, and Unicode groups all assigned glyph names. Select and copy text from any tab.
+Click Refresh after font changes. General gives exact counts, Names keeps font order, and Unicode groups all assigned glyph names. Select and copy text from any tab.
 Why: Separate summary, names and Unicode into read-only tabs.
 Benefit: Copy a complete font inventory without changing glyph metadata.
 All windows are modeless. Preview text can be selected and copied with Cmd+C.
-Each Preview captures fresh input; results are observations, not a live monitor.
+Each Refresh captures fresh input; results are observations, not a live monitor.
 No font, selection, preferences, clipboard or history writer is called.
 The App Names panel owns signals, Escape and Close. UI imports are lazy.
 
@@ -25,6 +25,8 @@ SHA256: 6fd6f74eddf5d3579fc8b46e70fab7de6444cd70d41a2776c1ca437b345fc2bf
 
 from time import monotonic
 from typing import Any
+
+TITLE = "Font Glyph Inventory Tabs"
 
 
 def glyph_rows() -> tuple[tuple[str, tuple[int, ...]], ...]:
@@ -68,67 +70,50 @@ def inventory(rows: tuple[tuple[str, tuple[int, ...]], ...]) -> tuple[str, str, 
 
 
 def main() -> Any:
-    """Open a retained, owned panel through Fly and the existing App lifecycle."""
+    """Open the inventory window."""
+    from fontlab_python_lessons.script_window import show_window
     from fly import qt
-    from fly.ap.core.scripting import names_dialog_type, show_script_dialog
+    from fly.ap.ui import FlyWidget, set_help
 
     g = qt.QtGui
-    base = names_dialog_type()
 
-    class Dialog(base):
-        """Keep local settings and guard every callback at the App boundary."""
+    class Window(FlyWidget):
+        """Three views of one inventory: counts, names and Unicode values."""
 
-        def __init__(self, parent: Any) -> None:
-            base.__init__(
-                self, parent, "Font Glyph Inventory Tabs", "dialogs_tabdialog"
-            )
-            self.subtitle.setText(
-                "Click Preview after font changes. General gives exact counts, Names keeps font order, and Unicode groups all assigned glyph names. Select and copy text from any tab."
-            )
-            self.output = g.QPlainTextEdit()
-            self.output.setReadOnly(True)
-            self.extra_outputs: list[Any] = []
-            self.status = g.QLabel("Ready. Preview uses the current font.")
-            self.status.setWordWrap(True)
-            self.tabs = g.QTabWidget()
-            self.extra_outputs = [g.QPlainTextEdit(), g.QPlainTextEdit()]
-            for title, editor in zip(
-                ("General", "Names", "Unicode"), [self.output, *self.extra_outputs]
+        big = True
+
+        def build(self) -> None:
+            self.outputs: list[Any] = []
+            for title, text in (
+                ("General", "Exact counts."),
+                ("Names", "All glyph names in font order."),
+                ("Unicode", "Glyph names grouped by Unicode value."),
             ):
+                page = self.add_page(title)
+                editor = g.QPlainTextEdit()
                 editor.setReadOnly(True)
-                self.tabs.addTab(editor, title)
-            self.root.addWidget(self.tabs)
-            preview = g.QPushButton("Preview / Refresh")
-            close = g.QPushButton("Close")
-            self.root.addWidget(preview)
-            self.root.addWidget(self.status)
-            self.root.addWidget(close)
-            self._connect(preview.clicked, lambda *a: self.preview())
-            self._connect(close.clicked, lambda *a: self.close())
-            self.resize(660, 520)
+                set_help(editor, title, text + " Select and copy the text.")
+                page.process.addWidget(editor, 1)
+                self.outputs.append(editor)
+                self.set_actions(page, refresh=self.preview_inventory, primary="refresh")
+            self.preview_inventory()
 
-        def preview(self) -> bool:
-            """Clear old output first. Publish complete results or a useful refusal."""
-            self.output.setPlainText("")
-            for editor in self.extra_outputs:
+        def preview_inventory(self) -> None:
+            """Clear old output first; publish complete results or the reason."""
+            for editor in self.outputs:
                 editor.setPlainText("")
             try:
-                text, names, codes = inventory(glyph_rows())
-                self.extra_outputs[0].setPlainText(names)
-                self.extra_outputs[1].setPlainText(codes)
-                self.output.setPlainText(text)
-                self.status.setText(
-                    "Preview complete. Select text and copy; refresh after font changes."
-                )
-                return True
+                for editor, text in zip(self.outputs, inventory(glyph_rows()), strict=True):
+                    editor.setPlainText(text)
+                status = "Refresh after font changes."
             except Exception as error:  # noqa: BLE001 - contain native UI callback failures
-                self.output.setPlainText("")
-                for editor in self.extra_outputs:
-                    editor.setPlainText("")
-                self.status.setText(str(error))
-                return False
+                status = str(error)
+            for index in range(3):
+                self.set_status(status, self.tabs.widget(index))
 
-    return show_script_dialog(Dialog, "dialogs_tabdialog")
+    window = Window(TITLE, package=lambda: True)  # no font is needed to open it
+    show_window(window, "dialogs_tabdialog")
+    return window
 
 
 if __name__ == "__main__":

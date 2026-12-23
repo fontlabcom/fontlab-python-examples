@@ -34,12 +34,12 @@ Benefit:
 from typing import Any
 
 from fly import ap, qt
+from fly.ap.ui import set_help
 from fly.ap.core.scripting import (
     current_package,  # noqa: F401 - Original public interface.
     master_switcher_api,
     master_switcher_dialog_type,
     masters_snapshot_refresh,
-    show_script_dialog,
 )
 
 QtCore, QtGui = qt.QtCore, qt.QtGui
@@ -88,10 +88,9 @@ class Switcher(SampleDialog):
             button.setToolButtonStyle(QtCore.Qt.ToolButtonTextOnly)
             button.setMinimumSize(96, 52)
             button.setSizePolicy(QtGui.QSizePolicy.Expanding, QtGui.QSizePolicy.Fixed)
+            key = f" (⌘{index + 1} while this palette is focused)" if index < 9 else ""
+            set_help(button, master, f"Makes {master} the current master{key}.")
             if index < 9:
-                button.setToolTip(
-                    f"{master} (⌘{index + 1} while this palette is focused)"
-                )
                 button.setShortcut(QtGui.QKeySequence(f"Ctrl+{index + 1}"))
             self.group.addButton(button)
             self.buttons[master] = button
@@ -125,8 +124,10 @@ class Switcher(SampleDialog):
 
 
 def main() -> Any:
-    """Replace and show the owned palette through the shared script registry."""
-    return show_script_dialog(Switcher, KEY)
+    """Replace and show the palette in the shared Fly window."""
+    from fontlab_python_lessons.script_window import show_task
+
+    return show_task(Switcher, KEY, TITLE, refresh="refresh", preview=None)
 
 
 if __name__ == "__main__":

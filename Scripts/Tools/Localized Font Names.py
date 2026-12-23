@@ -145,99 +145,108 @@ def name_feature(family: str, style: str, language: str, master: str) -> str:
 
 
 def show(qt: Any, parent: Any) -> Any:
-    """Open a retained modeless panel; disconnect owned slots before deletion."""
-    import fly.ap.core.signals.scope as signals
-    import fly.ap.qt.properties as properties
+    """Open the retained name-table window; ``parent`` stays for the original signature."""
+    from fontlab_python_lessons.script_window import show_window
+    from fly.ap.qt.properties import value
+    from fly.ap.ui import FlyWidget, set_help
 
-    gui, core = qt.QtGui, qt.QtCore
+    gui = qt.QtGui
 
-    class Panel(gui.QWidget):
-        """Own controls and retain failed Close cleanup for a retry."""
+    class Panel(FlyWidget):
+        """Three translation fields, the feature text and the export."""
 
-        def __init__(self) -> None:
-            gui.QWidget.__init__(
-                self,
-                parent,
-                core.Qt.WindowFlags(core.Qt.Tool | core.Qt.WindowStaysOnTopHint),
-            )
-            self.setWindowTitle(TITLE)
-            self.setAttribute(core.Qt.WA_QuitOnClose, False)
-            self.resize(720, 540)
-            self.stack = gui.QVBoxLayout(self)
-            self.stack.setContentsMargins(16, 16, 16, 16)
-            self.stack.setSpacing(8)
-            self.status_line = gui.QLabel(HELP, self)
-            self.stack.addWidget(self.status_line)
-            self.master_line = gui.QLabel("Current master: —", self)
-            self.stack.addWidget(self.master_line)
-            self.scope = signals.Scope(
-                lambda error: self.status_line.setText(str(error))
-            )
-            self.unsaved = False
+        big = True
+
+        def build(self) -> None:
+            page = self.add_page("Names")
             self.info: Capture | None = None
-            self.scope.connect(self.destroyed, lambda *args: self.release_owner())
-
-        def add_button(self, label: str, action: Any) -> None:
-            """Guard each native signal; never let exceptions cross Qt."""
-            item = gui.QPushButton(label, self)
-            self.stack.addWidget(item)
-            self.scope.connect(item.clicked, lambda *args: action())
-
-        def add_field(self, label: str, initial: str = "") -> Any:
-            """Use separate labels so values cannot be confused with paths."""
-            self.stack.addWidget(gui.QLabel(label, self))
-            item = gui.QLineEdit(self)
-            item.setText(initial)
-            self.stack.addWidget(item)
-            return item
+            self.unsaved = False
+            fields = (
+                ("Family (name ID 16)", "Localized typographic family."),
+                ("Subfamily (name ID 17)", "Localized typographic subfamily."),
+                ("Language ID", "Windows language ID, decimal or with 0x in front."),
+            )
+            self.family_field, self.style_field, self.language_field = (
+                page.add_row(
+                    page.process, label, gui.QLineEdit(page.widget), text, stretch=True
+                )
+                for label, text in fields
+            )
+            for field in (self.family_field, self.style_field, self.language_field):
+                self.connect(field.textChanged, self.mark_edited)
+            self.preview = gui.QPlainTextEdit(page.widget)
+            self.preview.setReadOnly(True)
+            set_help(self.preview, "Report", HELP)
+            page.process.addWidget(self.preview, 1)
+            self.destination = page.add_row(
+                page.process,
+                "New output file",
+                gui.QLineEdit(page.widget),
+                "An absolute path to a file that does not exist yet.",
+                stretch=True,
+            )
+            self.export = gui.QPushButton("Export New", self.widget)
+            set_help(self.export, "Export New", "Writes the result to the new file.")
+            self.connect(self.export.clicked, lambda *args: self.save_output())
+            self.discard = gui.QPushButton("Discard and Close", self.widget)
+            set_help(
+                self.discard,
+                "Discard and Close",
+                "Closes the window and drops a translation you did not export.",
+            )
+            self.connect(
+                self.discard.clicked, lambda *args: self.discard_close(), closing=True
+            )
+            self.set_actions(
+                page,
+                refresh=self.refresh_info,
+                more=[self.discard, self.export],
+                primary=self.export,
+            )
+            self.refresh_info()
 
         def mark_edited(self, *args: Any) -> None:
             """Keep authored translations open until exported or discarded."""
             self.unsaved = True
-            self.status_line.setText(
+            self.set_status(
                 "Translation changed. Export New before closing, or Discard and Close."
             )
 
         def refresh_info(self) -> None:
             """Read current font names; preserve edited translation fields."""
             if self.unsaved:
-                self.status_line.setText(
-                    "Export or discard the translation before Refresh."
-                )
+                self.set_status("Export or discard the translation before Refresh.")
                 return
             try:
                 self.info = capture_info()
             except (ValueError, RuntimeError, TimeoutError) as error:
                 self.info = None
-                self.master_line.setText("Current master: —")
                 self.preview.setPlainText("")
-                self.status_line.setText(str(error))
+                self.set_status(str(error))
                 return
-            self.master_line.setText(f"Current master: {self.info[0]}")
+            names = self.info[1]
             self.family_field.setText(
-                self.info[1]["openTypeNamePreferredFamilyName"]
-                or self.info[1]["familyName"]
+                names["openTypeNamePreferredFamilyName"] or names["familyName"]
             )
             self.style_field.setText(
-                self.info[1]["openTypeNamePreferredSubfamilyName"]
-                or self.info[1]["styleName"]
+                names["openTypeNamePreferredSubfamilyName"] or names["styleName"]
             )
             self.unsaved = False
             try:
                 self.preview.setPlainText(self.build_output())
-                self.status_line.setText(HELP)
+                self.set_status(f"Current master: {self.info[0]}")
             except (ValueError, RuntimeError, TimeoutError) as error:
                 self.preview.setPlainText("")
-                self.status_line.setText(str(error))
+                self.set_status(str(error))
 
         def build_output(self) -> str:
             """Build from the complete captured names and current controls."""
             if self.info is None:
                 raise ValueError("Refresh from an open font first.")
             return name_feature(
-                str(properties.value(self.family_field, "text")),
-                str(properties.value(self.style_field, "text")),
-                str(properties.value(self.language_field, "text")),
+                str(value(self.family_field, "text")),
+                str(value(self.style_field, "text")),
+                str(value(self.language_field, "text")),
                 self.info[0],
             )
 
@@ -245,71 +254,33 @@ def show(qt: Any, parent: Any) -> Any:
             """Export a complete result; never save an old preview after failure."""
             try:
                 content = checked(self.build_output())
-                export_new(str(properties.value(self.destination, "text")), content)
+                export_new(str(value(self.destination, "text")), content)
                 self.preview.setPlainText(content)
-                self.unsaved = False
-                self.status_line.setText(
-                    "Output exported. Existing files are never overwritten."
-                )
+                self.saved()
+                self.set_status("Output exported. Existing files are never overwritten.")
             except (ValueError, RuntimeError, OSError) as error:
-                self.status_line.setText(str(error))
+                self.set_status(str(error))
+
+        def saved(self) -> None:
+            """The translation is now on disk."""
+            self.unsaved = False
 
         def discard_close(self) -> None:
             """Explicitly discard local translations, then close normally."""
             self.unsaved = False
             self.close()
 
-        def release_owner(self) -> None:
-            """Fence callbacks when FontLab destroys the native parent."""
-            self.scope.finish(destroyed=True)
+        def close(self) -> None:
+            if getattr(self, "unsaved", False) and not self.destroying:
+                self.set_status("Export or discard the translation first.")
+                raise RuntimeError("Export or discard the translation first.")
+            super().close()
             if self in _PANELS:
                 _PANELS.remove(self)
 
-        def closeEvent(self, event: Any) -> None:
-            """Refuse loss of translations; retain failed cleanup for retry."""
-            if self.unsaved:
-                self.status_line.setText("Export New, or Discard and Close.")
-                event.ignore()
-                return
-            if not self.scope.finish():
-                event.ignore()
-                return
-            if self in _PANELS:
-                _PANELS.remove(self)
-            event.accept()
-            self.deleteLater()
-
-    panel = Panel()
+    panel = Panel(TITLE)
     _PANELS.append(panel)
-    try:
-        panel.family_field = panel.add_field(
-            "Localized typographic family (name ID 16)"
-        )
-        panel.style_field = panel.add_field(
-            "Localized typographic subfamily (name ID 17)"
-        )
-        panel.language_field = panel.add_field(
-            "Windows language ID (decimal or 0x-prefixed)"
-        )
-        for field in (panel.family_field, panel.style_field, panel.language_field):
-            panel.scope.connect(field.textChanged, panel.mark_edited)
-        panel.preview = gui.QPlainTextEdit(panel)
-        panel.preview.setReadOnly(True)
-        panel.stack.addWidget(panel.preview)
-        panel.destination = panel.add_field("New output file (absolute path)")
-        panel.add_button("Refresh Current Font", panel.refresh_info)
-        panel.add_button("Export New", panel.save_output)
-        panel.add_button("Discard and Close", panel.discard_close)
-        panel.refresh_info()
-        panel.show()
-    except Exception as error:
-        panel.status_line.setText(str(error))
-        if panel.scope.finish():
-            _PANELS.remove(panel)
-            panel.deleteLater()
-        else:
-            panel.show()
-        raise
+    show_window(panel)
     return panel
 
 

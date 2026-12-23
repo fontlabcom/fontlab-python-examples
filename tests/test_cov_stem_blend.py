@@ -4,7 +4,9 @@
 
 from __future__ import annotations
 
+import importlib
 import runpy
+import sys
 from pathlib import Path
 from types import ModuleType
 from types import SimpleNamespace as NS
@@ -13,6 +15,7 @@ from typing import Any, ClassVar
 import pytest
 from _cov_support import Event, Signal, Widget, install_fly, make_qt
 from module_doubles import install_module
+from test_fly_script_windows import host, load, value  # noqa: F401 - pytest fixture
 
 SCRIPT = Path(__file__).resolve().parents[1] / "Scripts/Drawing/Stem Blend.py"
 SQUARE = [(0.0, 0.0, True), (50.0, 0.0, True), (50.0, 100.0, True), (0.0, 100.0, True)]
@@ -299,58 +302,59 @@ def button(label: str) -> Field:
 
 
 def test_panel_when_driven_then_build_create_copy_export_and_close(
-    module: dict[str, Any], env: NS, tmp_path: Path
+    host: NS, tmp_path: Path
 ) -> None:
-    panel = module["show"](env.qt, "main-window")
-    fields = panel.fields
-    assert fields[0].currentText() == "Light" and fields[1].currentText() == "Bold"
-    button("Create Layer").clicked.emit()
-    assert panel.status_line.text() == "Build the blend first."
-    button("Copy SVG").clicked.emit()
-    assert panel.status_line.text() == "Build the blend first."
-    for index, text in ((2, "50 100"), (3, "40 80"), (4, "75 60")):
-        fields[index].setText(text)
-    button("Build Blend").clicked.emit()
-    assert "New layer: Stem 75x60 (Light)" in panel.status_line.text() and panel.content
-    button("Copy SVG").clicked.emit()
-    assert env.qt.clipboard.text() == panel.content
-    fields[-1].setText(str(tmp_path / "blend.svg"))
-    button("Export SVG").clicked.emit()
-    assert "SVG exported" in panel.status_line.text()
-    button("Export SVG").clicked.emit()
-    assert "partial file" in panel.status_line.text()
-    button("Create Layer").clicked.emit()
-    assert (
-        "recorded as one Undo step" in panel.status_line.text()
-        and panel.plan_data is None
+    script = load("Drawing/Stem Blend")
+    plan = {"name": "Stem 75x60", "label": "H / Stem 75x60", "contours": []}
+    written: list[Any] = []
+    script["show"].__globals__.update(
+        source_options=lambda: (["Light", "Bold"], 0.0),
+        prepare_blend=lambda *args: plan,
+        svg_text=lambda label, contours: "<svg/>",
+        create_layer=lambda data, disclosure: written.append(data) or "Created.",
     )
-    fields[2].textChanged.emit("1")
-    assert panel.content == ""
-    fields[2].setText("x")
-    button("Build Blend").clicked.emit()
-    assert panel.status_line.text() == "Use space-separated numbers."
-    env.fly.scripting.current_package = lambda: None
-    button("Refresh Sources").clicked.emit()
-    assert panel.status_line.text() == "Open a font and a glyph first."
-    refused = Event()
-    panel.scope.refuse = True
-    panel.closeEvent(refused)
-    assert refused.ignored and panel in module["_PANELS"]
-    panel.scope.refuse = False
-    closed = Event()
-    panel.closeEvent(closed)
-    assert closed.accepted and panel.deleted and panel not in module["_PANELS"]
-    again = module["show"](env.qt, "main-window")
-    again.release_owner()
-    assert again not in module["_PANELS"]
+    panel = script["show"](host.qt, None)
+    texts = lambda: value(panel.status, "text")
+    assert host.missing_help(panel.widget) == [], "every control has F1 help"
+    assert [value(box, "currentText") for box in panel.fields[:2]] == ["Light", "Bold"]
+    panel.apply_result()
+    assert texts() == "Build the blend first." and written == []
+    for index, text in ((2, "50 100"), (3, "40 80"), (4, "75 60")):
+        panel.fields[index].setText(text)
+    panel.build_result()
+    assert "New layer: Stem 75x60" in texts() and panel.content == "<svg/>"
+    panel.fields[-1].setText(str(tmp_path / "blend.svg"))
+    panel.save_result()
+    assert (tmp_path / "blend.svg").read_text() == "<svg/>"
+    panel.save_result()
+    assert "partial file" in texts(), "an existing file is not overwritten"
+    panel.apply_result()
+    assert written == [plan] and panel.plan_data is None, "one write per Build"
+    panel.fields[2].setText("1")
+    assert panel.content == "", "an edit drops the old artwork"
+    panel.fields[2].setText("x")
+    panel.build_result()
+    assert texts() == "Use space-separated numbers."
+    panel.close()
+    assert script["_PANELS"] == []
 
 
 def test_show_and_main_when_show_fails_then_released_and_reported(
-    module: dict[str, Any], env: NS, capsys: Any, monkeypatch: Any
+    host: NS, capsys: Any, monkeypatch: Any
 ) -> None:
-    monkeypatch.setattr(Field, "show_error", RuntimeError("no screen"))
+    script = load("Drawing/Stem Blend")
+    ui = importlib.import_module("fly.ap.ui")
+
+    def no_screen(self: Any) -> None:
+        raise RuntimeError("no screen")
+
+    monkeypatch.setattr(ui.FlyPalette, "show", no_screen)
+    script["show"].__globals__["source_options"] = lambda: ([], 0.0)
     with pytest.raises(RuntimeError, match="no screen"):
-        module["show"](env.qt, None)
-    assert module["_PANELS"] == []
-    module["main"]()
+        script["show"](host.qt, None)
+    assert script["_PANELS"] == []
+    fly = sys.modules["fly"]
+    monkeypatch.setattr(fly, "fl", NS(MainWindow=lambda: None), raising=False)
+    monkeypatch.setattr(fly, "qt", host.qt, raising=False)
+    script["main"]()
     assert capsys.readouterr().out == "Stem Blend: no screen\n"

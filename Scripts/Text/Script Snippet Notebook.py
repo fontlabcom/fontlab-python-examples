@@ -22,7 +22,6 @@ Independent rewrite. Apache-2.0.
 
 TITLE = "Script Snippet Notebook"
 
-from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -91,135 +90,10 @@ def export_new(filename: str, text: str) -> None:
 
 
 def show(qt: Any, parent: Any) -> Any:
-    """Build one modeless tool; retain every exact connection until safe close."""
-    gui, core = qt.QtGui, qt.QtCore
+    """Open the retained draft window; ``parent`` stays for the original signature."""
+    from fontlab_python_lessons.draft_window import show_draft
 
-    class Panel(gui.QWidget):
-        """Own draft state on a Python subclass, never on a native wrapper."""
-
-        def __init__(self) -> None:
-            """Initialize the owned controls and the local draft state."""
-            gui.QWidget.__init__(
-                self,
-                parent,
-                core.Qt.WindowFlags(core.Qt.Tool | core.Qt.WindowStaysOnTopHint),
-            )
-            self.connections: list[tuple[Any, Callable[..., Any]]] = []
-            self.dirty = False
-            self.closed = False
-            self.highlighter: Any = None
-            self.setWindowTitle(TITLE)
-            self.setAttribute(core.Qt.WA_QuitOnClose, False)
-            self.resize(720, 560)
-            self.stack = gui.QVBoxLayout(self)
-            self.stack.setContentsMargins(18, 18, 18, 18)
-            self.stack.setSpacing(10)
-            self.status = gui.QLabel("Local draft. Font data stays unchanged.", self)
-            self.stack.addWidget(self.status)
-            self.buttons = gui.QHBoxLayout()
-
-        def wire(self, signal: Any, callback: Callable[..., Any]) -> None:
-            """Retain a guarded signal callback until safe disconnection."""
-
-            def route(*args: Any) -> None:
-                """Ignore callbacks after the panel has closed."""
-                if not self.closed:
-                    callback(*args)
-
-            signal.connect(route)
-            self.connections.append((signal, route))
-
-        def button(self, title: str, callback: Callable[[], Any]) -> None:
-            """Add a button that contains callback errors in the status line."""
-            button = gui.QPushButton(title, self)
-            self.buttons.addWidget(button)
-            self.wire(button.clicked, lambda *args: self.run(callback))
-
-        def run(self, callback: Callable[[], Any]) -> None:
-            """Run a UI action and show an error without closing the draft."""
-            try:
-                callback()
-            except Exception as error:  # noqa: BLE001 - contain native callback/lifecycle failures
-                self.status.setText(str(error))
-
-        def edited(self, *args: Any) -> None:
-            """Mark local text changes as unsaved."""
-            self.dirty = True
-            self.status.setText(
-                "Unsaved draft. Export before closing, or Discard and Close."
-            )
-
-        def save(self) -> None:
-            """Validate and export the current draft to a new file."""
-            from fly.ap.qt.properties import value
-
-            content = self.payload()
-            check_text(content)
-            if hasattr(self, "editor"):
-                read_editor_exact(self.editor, gui)
-            export_new(str(value(self.destination, "text")), content)
-            self.dirty = False
-            if hasattr(self, "after_save"):
-                self.after_save()
-            self.status.setText("Export saved. Existing files are never overwritten.")
-
-        def copy_text(self) -> None:
-            """Copy checked plain text using the host clipboard."""
-            content = (
-                self.copy_payload() if hasattr(self, "copy_payload") else self.payload()
-            )
-            check_text(content)
-            if hasattr(self, "editor"):
-                read_editor_exact(self.editor, gui)
-            gui.QApplication.clipboard().setText(content)
-            self.status.setText("Text copied.")
-
-        def discard(self) -> None:
-            """Discard unsaved state and request a safe close."""
-            self.dirty = False
-            self.close()
-
-        def closeEvent(self, event: Any) -> None:
-            """Keep unsaved text open; disconnect callbacks before deletion."""
-            if self.dirty:
-                self.status.setText("Unsaved draft. Export, or use Discard and Close.")
-                event.ignore()
-                return
-            try:
-                while self.connections:
-                    signal, slot = self.connections[-1]
-                    signal.disconnect(slot)
-                    self.connections.pop()
-                if self.highlighter is not None:
-                    self.highlighter.setDocument(None)
-            except Exception as error:  # noqa: BLE001 - contain native callback/lifecycle failures
-                self.status.setText(f"Close paused: {error}. Retry Close.")
-                event.ignore()
-                return
-            self.closed = True
-            event.accept()
-            if self in _PANELS:
-                _PANELS.remove(self)
-            self.deleteLater()
-
-    panel = Panel()
-    _PANELS.append(panel)
-    try:
-        _populate(panel, qt)
-        panel.stack.addLayout(panel.buttons)
-        panel.destination = gui.QLineEdit(panel)
-        panel.destination.setPlaceholderText("Absolute path to a NEW export file")
-        panel.stack.addWidget(panel.destination)
-        panel.button("Copy", panel.copy_text)
-        panel.button("Export New", panel.save)
-        panel.button("Discard and Close", panel.discard)
-        panel.dirty = False
-        panel.show()
-    except Exception:
-        panel.dirty = False
-        panel.close()
-        raise
-    return panel
+    return show_draft(qt, TITLE, _populate, _PANELS)
 
 
 class Notebook:
@@ -310,6 +184,7 @@ class Notebook:
 def _populate(panel: Any, qt: Any) -> None:
     """Keep record drafts separate from the committed, exportable collection."""
     from fly.ap.qt.properties import value
+    from fly.ap.ui import set_help
 
     gui = qt.QtGui
     panel.book = Notebook()
@@ -317,16 +192,29 @@ def _populate(panel: Any, qt: Any) -> None:
     panel.record_dirty = False
     panel.collection_dirty = False
     panel.loading = False
-    panel.title_field = gui.QLineEdit(panel)
+    panel.title_field = gui.QLineEdit(panel.page.widget)
     panel.title_field.setPlaceholderText("Snippet title")
-    panel.editor = gui.QPlainTextEdit(panel)
+    panel.editor = gui.QPlainTextEdit(panel.page.widget)
     panel.editor.setPlaceholderText("Python code, stored as text. Never executed here.")
-    panel.query = gui.QLineEdit(panel)
+    panel.query = gui.QLineEdit(panel.page.widget)
     panel.query.setPlaceholderText("Find in titles and code")
-    panel.source = gui.QLineEdit(panel)
+    panel.source = gui.QLineEdit(panel.page.widget)
     panel.source.setPlaceholderText("Absolute JSON notebook source path")
-    for widget in (panel.title_field, panel.editor, panel.query, panel.source):
-        panel.stack.addWidget(widget)
+    for widget, label, text in (
+        (panel.title_field, "Title", "The name of the snippet."),
+        (panel.editor, "Code", "Python code, kept as text. It never runs here."),
+        (panel.query, "Search", "Text to find in titles and code."),
+        (panel.source, "Source file", "An absolute path to a JSON notebook."),
+    ):
+        set_help(widget, label, text)
+    record_row, find_row, source_row = (gui.QHBoxLayout() for _ in range(3))
+    panel.stack.addWidget(panel.title_field)
+    panel.stack.addWidget(panel.editor, 1)
+    panel.stack.addLayout(record_row)
+    find_row.addWidget(panel.query, 1)
+    panel.stack.addLayout(find_row)
+    source_row.addWidget(panel.source, 1)
+    panel.stack.addLayout(source_row)
 
     def edited(*args: Any) -> None:
         """Mark local text changes as unsaved."""
@@ -443,26 +331,20 @@ def _populate(panel: Any, qt: Any) -> None:
 
     panel.wire(panel.title_field.textChanged, edited)
     panel.wire(panel.editor.textChanged, edited)
-    for label, action in (
-        ("Add", lambda: store(False)),
-        ("Replace", lambda: store(True)),
-        ("Cancel Draft", cancel_draft),
-        ("Remove", remove),
+    for label, action, row, text in (
+        ("Add", lambda: store(False), record_row, "Keeps this as a new snippet."),
+        ("Replace", lambda: store(True), record_row, "Updates the shown snippet."),
+        ("Cancel Draft", cancel_draft, record_row, "Shows the stored snippet again."),
+        ("Remove", remove, record_row, "Removes the shown snippet."),
+        ("Previous", lambda: navigate(-1), find_row, "Shows the snippet before."),
+        ("Next", lambda: navigate(1), find_row, "Shows the snippet after."),
+        ("Find", find, find_row, "Shows the next snippet with the search text."),
+        ("Load JSON", load, source_row, "Loads the notebook file."),
+        ("Font Names", insert_context, None, "Inserts the glyph names as a comment."),
+        ("Export Snippet", export_snippet, None, "Writes this snippet to the new file."),
     ):
-        panel.button(label, action)
-    panel.stack.addLayout(panel.buttons)
-    panel.buttons = gui.QHBoxLayout()
-    for label, action in (
-        ("Previous", lambda: navigate(-1)),
-        ("Next", lambda: navigate(1)),
-        ("Find", find),
-        ("Font Names", insert_context),
-    ):
-        panel.button(label, action)
-    panel.stack.addLayout(panel.buttons)
-    panel.buttons = gui.QHBoxLayout()
-    panel.button("Load JSON", load)
-    panel.button("Export Snippet", export_snippet)
+        panel.button(label, action, text, row)
+    record_row.addStretch(1)
     panel.copy_payload = lambda: read_editor_exact(panel.editor, gui)
     panel.payload = payload
 

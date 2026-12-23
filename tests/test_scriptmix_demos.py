@@ -168,7 +168,6 @@ class Dialog:
     [
         ("Components/Count Badges", "components_count_badges"),
         ("Masters/Master Switcher", "masters_switcher_palette"),
-        ("Reports/Event Log", "report_event_log"),
         ("Reports/Sidebearing Direction Marker", "canvas_right_sidebearing_line"),
     ],
 )
@@ -190,22 +189,29 @@ def test_panel_builds_under_its_own_registry_key(monkeypatch, path, key, capsys)
     install_module(monkeypatch, "fly.ap", ap)
     install_module(monkeypatch, "fly.ap.core.scripting", scripting)
     install_module(monkeypatch, "fly.qt", SimpleNamespace(QtCore=Mock(), QtGui=gui))
+    install_module(monkeypatch, "fly.ap.ui", SimpleNamespace(set_help=Mock()))
+    hosted = Mock(side_effect=lambda panel, key, title, **route: panel(None))
+    install_module(
+        monkeypatch,
+        "fontlab_python_lessons.script_window",
+        SimpleNamespace(show_task=hosted),
+    )
     menu = runpy.run_path(str(SCRIPTS / f"{path}.py"))
     scripting.canvas_rsb_dialog_type.assert_not_called()
     scripting.show_script_dialog.assert_not_called()
     panel = menu["main"]()
-    scripting.show_script_dialog.assert_called_once_with(type(panel), key)
+    if path == "Reports/Sidebearing Direction Marker":
+        scripting.show_script_dialog.assert_called_once_with(type(panel), key)
+    else:
+        hosted.assert_called_once_with(
+            type(panel), key, menu["TITLE"], refresh="refresh", preview=None
+        )
     if path == "Components/Count Badges":
         panel.status.setText.assert_called_once_with("0 of 0 glyphs use components")
     elif path == "Masters/Master Switcher":
         panel.build()
         panel.populate_buttons([("Regular", ""), ("Bold", "700")])
         assert list(panel.buttons) == ["Regular", "Bold"]
-    elif path == "Reports/Event Log":
-        assert "Event Log started" in capsys.readouterr().out
-        panel._state_changed("nodesSelected")([1, 2])
-        panel.check()
-        assert "Node selection: 2" in capsys.readouterr().out
     elif path == "Reports/Sidebearing Direction Marker":
         assert "foreground" in menu["__doc__"].lower() and "Close" in menu["__doc__"]
         assert menu["TITLE"] == "Sidebearing Direction Marker" and menu["KEY"] == key
@@ -219,27 +225,27 @@ def test_panel_builds_under_its_own_registry_key(monkeypatch, path, key, capsys)
 FRESH = """
 import runpy, sys
 from types import ModuleType
-from unittest.mock import MagicMock, Mock
+from unittest.mock import MagicMock
+from PySide6 import QtCore, QtGui, QtWidgets
 
-class Dialog:
-    def __init__(self, parent=None):
-        self.setWindowTitle = Mock()
-
-gui, core = MagicMock(QDialog=Dialog), MagicMock()
-gui.QApplication.instance().allWidgets.return_value = []
+app = QtWidgets.QApplication([])
+qt = ModuleType("PythonQt")
+qt.QtCore, qt.QtGui = QtCore, ModuleType("PythonQt.QtGui")
+for module in (QtGui, QtWidgets):
+    for name in dir(module):
+        if name[0] == "Q":
+            setattr(qt.QtGui, name, getattr(module, name))
+qt.private = MagicMock()
 native = MagicMock()
 native.flWorkspace.instance().currentPackage = None
-qt = ModuleType("PythonQt")
-qt.QtGui, qt.QtCore = gui, core
-sys.modules.update({"PythonQt": qt, "PythonQt.QtGui": gui, "PythonQt.QtCore": core,
+native.flItems.instance().qobject = object()
+native.MainWindow = lambda: None
+sys.modules.update({"PythonQt": qt, "PythonQt.QtGui": qt.QtGui, "PythonQt.QtCore": QtCore,
                     "fontlab": native, "fontgate": MagicMock()})
 menu = runpy.run_path(sys.argv[1])
-real = menu["ap"].core.scripting  # do not import it here: that would hide a missing import
-shown = []
-real.show_script_dialog = lambda panel, key: shown.append((panel(None), key))
-real.connect_guarded = lambda *args: None
-menu["main"]()
-print("opened", shown[0][1])
+window = menu["main"]()
+print("opened", window.title)
+window.close()
 """
 
 
@@ -247,12 +253,13 @@ def test_event_log_opens_in_a_fresh_process():
     """No other script has loaded the App helpers yet."""
     siblings = SCRIPTS.parents[1]
     paths = [siblings / f"fontlab-{name}/src" for name in ("fly", "fontlabapp")]
+    paths.append(SCRIPTS.parent / "lessons/src")
     done = subprocess.run(
         [sys.executable, "-c", FRESH, str(SCRIPTS / "Reports/Event Log.py")],
-        env={**os.environ, "PYTHONPATH": os.pathsep.join(map(str, paths))},
+        env={**os.environ, "QT_QPA_PLATFORM": "offscreen", "PYTHONPATH": os.pathsep.join(map(str, paths))},
         capture_output=True,
         text=True,
         check=False,
     )
     assert done.returncode == 0, done.stderr
-    assert "opened report_event_log" in done.stdout
+    assert "opened Event Log" in done.stdout

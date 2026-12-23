@@ -110,69 +110,51 @@ _PANELS: list[Any] = []
 
 
 def show(qt: Any, parent: Any) -> Any:
-    """Open an owned tool window; use App to fence and disconnect callbacks."""
+    """Open the retained reference window for ``parent`` and its direct widgets."""
+    from fontlab_python_lessons.script_window import show_window
     import fly.ap.core.signals.scope as signals
+    from fly.ap.qt.properties import value
+    from fly.ap.ui import FlyWidget, set_help
 
     gui, core = qt.QtGui, qt.QtCore
 
-    class Panel(gui.QWidget):
-        """Keep controls and callback references until native cleanup succeeds."""
+    class Panel(FlyWidget):
+        """A widget picker and the report of its signals and slots."""
 
-        def __init__(self) -> None:
-            gui.QWidget.__init__(
-                self,
-                parent,
-                core.Qt.WindowFlags(core.Qt.Tool | core.Qt.WindowStaysOnTopHint),
-            )
-            self.setWindowTitle(TITLE)
-            self.setAttribute(core.Qt.WA_QuitOnClose, False)
-            self.resize(700, 500)
-            self.box = gui.QVBoxLayout(self)
-            self.box.setContentsMargins(16, 16, 16, 16)
-            self.box.setSpacing(8)
-            self.status_line = gui.QLabel(HELP, self)
-            self.status_line.setWordWrap(True)
-            self.box.addWidget(self.status_line)
-            self.scope = signals.Scope(
-                lambda error: self.status_line.setText(str(error))
-            )
-            self.scope.connect(self.destroyed, lambda *args: self.release_owner())
-            # One scope per target: a destroyed native emitter cannot be disconnected.
+        big = True
+
+        def build(self) -> None:
+            page = self.add_page("Reference")
+            self.targets = [target for _, target in choices]
             self.target_scopes: list[Any] = []
-
-        def add_button(self, text: str, action: Any) -> None:
-            """Wrap signal arguments; never connect a native slot directly."""
-            button = gui.QPushButton(text, self)
-            self.box.addWidget(button)
-            self.scope.connect(button.clicked, lambda *args: action())
-
-        def release_owner(self) -> None:
-            """Drop Python references when FontLab destroys the native parent."""
-            self.scope.finish(destroyed=True)
-            for scope in self.target_scopes:
-                scope.finish(destroyed=True)
-            self.targets = []
-            if self in _PANELS:
-                _PANELS.remove(self)
-
-        def closeEvent(self, event: Any) -> None:
-            """Stop owned work and disconnect before scheduling native deletion."""
-            self.stop_owned()
-            if not self.finish_scopes():
-                event.ignore()
-                return
-            if self in _PANELS:
-                _PANELS.remove(self)
-            event.accept()
-            self.deleteLater()
-
-        def stop_owned(self) -> None:
-            """There is no queued work in this panel."""
-
-        def finish_scopes(self) -> bool:
-            """Disconnect live targets, then the panel; False keeps the panel open for a retry."""
-            targets_done = all([scope.finish() for scope in self.target_scopes])
-            return targets_done and self.scope.finish()
+            self.target_picker = page.add_row(
+                page.process,
+                "Widget",
+                gui.QComboBox(page.widget),
+                "The live widget to read: the parent window or one directly inside it.",
+            )
+            for index, (label, target) in enumerate(choices):
+                self.target_picker.addItem(label)
+                self.target_scopes.append(
+                    signals.Scope(lambda error: self.set_status(str(error)))
+                )
+                if target is not None:
+                    self.target_scopes[index].connect(
+                        target.destroyed,
+                        lambda *args, index=index: self.forget_target(index),
+                    )
+            self.output_box = gui.QPlainTextEdit(page.widget)
+            self.output_box.setReadOnly(True)
+            set_help(self.output_box, "Report", HELP)
+            page.process.addWidget(self.output_box, 1)
+            self.read = gui.QPushButton("Read Reference", self.widget)
+            set_help(self.read, "Read Reference", "Lists the chosen widget's signals.")
+            self.connect(self.read.clicked, lambda *args: self.read_slots())
+            self.set_actions(page, more=[self.read], primary=self.read)
+            self.output_box.setPlainText(
+                json.dumps({"PythonQt rules": PYTHONQT_RULES}, indent=2)
+            )
+            self.set_status(HELP)
 
         def forget_target(self, index: int) -> None:
             """Clear a destroyed native pointer without calling any of its members."""
@@ -181,53 +163,32 @@ def show(qt: Any, parent: Any) -> Any:
 
         def read_slots(self) -> None:
             """Read the selected target; missing metadata leaves the rules visible."""
-            import fly.ap.qt.properties as properties
-
             self.output_box.setPlainText(
                 json.dumps({"PythonQt rules": PYTHONQT_RULES}, indent=2)
             )
-            index = int(properties.value(self.target_picker, "currentIndex"))
-            if not 0 <= index < len(self.targets):
-                raise ValueError("Choose an available widget.")
-            report = slot_report(
-                self.targets[index], getattr(core, "QMetaMethod", None)
-            )
-            self.output_box.setPlainText(report)
-            self.status_line.setText(json.loads(report)["availability"])
+            try:
+                index = int(value(self.target_picker, "currentIndex"))
+                if not 0 <= index < len(self.targets):
+                    raise ValueError("Choose an available widget.")
+                report = slot_report(
+                    self.targets[index], getattr(core, "QMetaMethod", None)
+                )
+                self.output_box.setPlainText(report)
+                self.set_status(json.loads(report)["availability"])
+            except (ValueError, RuntimeError, TypeError) as error:
+                self.set_status(str(error))
+
+        def close(self) -> None:
+            if not all([scope.finish() for scope in getattr(self, "target_scopes", [])]):
+                raise RuntimeError("A widget signal is still connected; close again.")
+            super().close()
+            if self in _PANELS:
+                _PANELS.remove(self)
 
     choices = object_choices(gui, parent)
-    panel = Panel()
+    panel = Panel(TITLE, package=lambda: True)  # needs no font
     _PANELS.append(panel)
-    try:
-        panel.targets = [target for _, target in choices]
-        panel.target_picker = gui.QComboBox(panel)
-        for index, (label, target) in enumerate(choices):
-            panel.target_picker.addItem(label)
-            panel.target_scopes.append(
-                signals.Scope(lambda error: panel.status_line.setText(str(error)))
-            )
-            if target is not None:
-                panel.target_scopes[index].connect(
-                    target.destroyed,
-                    lambda *args, index=index: panel.forget_target(index),
-                )
-        panel.box.addWidget(panel.target_picker)
-        panel.output_box = gui.QPlainTextEdit(panel)
-        panel.output_box.setReadOnly(True)
-        panel.box.addWidget(panel.output_box)
-        panel.add_button("Read Reference", panel.read_slots)
-        panel.output_box.setPlainText(
-            json.dumps({"PythonQt rules": PYTHONQT_RULES}, indent=2)
-        )
-        panel.show()
-    except Exception:
-        panel.stop_owned()
-        if panel.finish_scopes():
-            _PANELS.remove(panel)
-            panel.deleteLater()
-        else:
-            panel.show()
-        raise
+    show_window(panel)
     return panel
 
 

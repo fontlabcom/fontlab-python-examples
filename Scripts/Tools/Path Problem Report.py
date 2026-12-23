@@ -202,84 +202,80 @@ def export_report(filename: str, report: dict[str, Any]) -> None:
 
 
 def show(qt: Any, parent: Any) -> Any:
-    """Show a retained modeless panel with owned, guarded connections."""
-    import fly.ap.core.signals.scope as signals
+    """Show the retained report window; ``parent`` stays for the original signature."""
+    from fontlab_python_lessons.script_window import show_window
+    from fly.ap.qt.properties import value
+    from fly.ap.ui import FlyWidget, set_help
 
     gui, core = qt.QtGui, qt.QtCore
 
-    class Panel(gui.QWidget):
-        """Keep the complete report and disconnect signals before deletion."""
+    class Panel(FlyWidget):
+        """Scan in timer ticks, show the report, select the glyphs, export."""
 
-        def __init__(self) -> None:
-            gui.QWidget.__init__(
-                self,
-                parent,
-                core.Qt.WindowFlags(core.Qt.Tool | core.Qt.WindowStaysOnTopHint),
-            )
-            self.setWindowTitle(TITLE)
-            self.setAttribute(core.Qt.WA_QuitOnClose, False)
-            self.resize(700, 520)
-            self.stack = gui.QVBoxLayout(self)
-            self.stack.setContentsMargins(16, 16, 16, 16)
-            self.stack.setSpacing(8)
-            self.status_line = gui.QLabel(
-                "Refresh to inspect the current master.", self
-            )
-            self.stack.addWidget(self.status_line)
-            self.progress_line = gui.QLabel("", self)
-            self.stack.addWidget(self.progress_line)
-            self.stack.addWidget(gui.QLabel("Minimum node extent (font units)", self))
-            self.extent_control = gui.QDoubleSpinBox(self)
+        big = True
+
+        def build(self) -> None:
+            page = self.add_page("Report")
+            self.result: dict[str, Any] | None = None
+            self.scan_work: Scan | None = None
+            self.scan_timer = core.QTimer(self.widget)
+            self.connect(self.scan_timer.timeout, self.scan_step)
+            self.extent_control = gui.QDoubleSpinBox(page.widget)
             self.extent_control.setRange(0, 1000000)
             self.extent_control.setDecimals(2)
             self.extent_control.setValue(4)
-            self.stack.addWidget(self.extent_control)
-            self.preview = gui.QPlainTextEdit(self)
-            self.preview.setReadOnly(True)
-            self.stack.addWidget(self.preview)
-            self.stack.addWidget(gui.QLabel("New JSON file (absolute path)", self))
-            self.destination = gui.QLineEdit(self)
-            self.stack.addWidget(self.destination)
-            self.scope = signals.Scope(
-                lambda error: self.status_line.setText(str(error))
+            page.process_row(
+                "Minimum node extent",
+                self.extent_control,
+                "Contours smaller than this, in font units, are reported. Refresh applies it.",
             )
-            self.result: dict[str, Any] | None = None
-            self.scan_work: Scan | None = None
-            self.scan_timer = core.QTimer(self)
-            self.scope.connect(self.scan_timer.timeout, lambda *args: self.scan_step())
-            self.scope.connect(self.destroyed, lambda *args: self.release_owner())
-            for label, action in (
-                ("Refresh", self.refresh_report),
-                ("Cancel", self.cancel_scan),
-                ("Select glyphs with findings", self.select_findings),
-                ("Export", self.save_report),
+            self.preview_text = gui.QPlainTextEdit(page.widget)
+            self.preview_text.setReadOnly(True)
+            set_help(self.preview_text, "Report", "The findings of the current master.")
+            page.process.addWidget(self.preview_text, 1)
+            self.destination = page.add_row(
+                page.process,
+                "New JSON file",
+                gui.QLineEdit(page.widget),
+                "An absolute path to a file that does not exist yet.",
+                stretch=True,
+            )
+            buttons = []
+            for label, action, text in (
+                ("Cancel Scan", self.cancel_scan, "Stops the scan; no partial report."),
+                ("Export", self.save_report, "Writes the report to the new file."),
+                (
+                    "Select Glyphs",
+                    self.select_findings,
+                    "Selects the glyphs with findings in the Font window.",
+                ),
             ):
-                button = gui.QPushButton(label, self)
-                self.stack.addWidget(button)
-                self.scope.connect(
-                    button.clicked, lambda *args, action=action: action()
-                )
+                button = gui.QPushButton(label, self.widget)
+                set_help(button, label, text)
+                self.connect(button.clicked, lambda *args, run=action: run())
+                buttons.append(button)
+            self.set_actions(
+                page, refresh=self.refresh_report, more=buttons, primary=buttons[-1]
+            )
+            self.refresh_report()
 
         def cancel_scan(self) -> None:
             """Stop work and release every partial finding before returning."""
             self.scan_timer.stop()
             self.scan_work = None
             self.result = None
-            self.preview.setPlainText("")
-            self.progress_line.setText("Cancelled; no partial report kept.")
+            self.preview_text.setPlainText("")
+            self.set_status("Cancelled; no partial report kept.")
 
         def refresh_report(self) -> None:
             """Start an empty scan; native glyph reads happen on timer ticks."""
             self.cancel_scan()
             try:
-                self.scan_work = Scan(float(self.extent_control.value))
-                self.progress_line.setText(self.scan_work.progress())
-                self.status_line.setText(
-                    "Scanning the current master. Cancel discards this scan."
-                )
+                self.scan_work = Scan(float(value(self.extent_control, "value")))
+                self.set_status(self.scan_work.progress())
                 self.scan_timer.start(0)
             except (ValueError, RuntimeError, TimeoutError) as error:
-                self.status_line.setText(str(error))
+                self.set_status(str(error))
 
         def scan_step(self) -> None:
             """Publish only when both scan and identity checks have finished."""
@@ -287,20 +283,20 @@ def show(qt: Any, parent: Any) -> Any:
                 return
             try:
                 result = self.scan_work.step()
-                self.progress_line.setText(self.scan_work.progress())
                 if result is None:
+                    self.set_status(self.scan_work.progress())
                     return
                 self.scan_timer.stop()
-                self.preview.setPlainText(report_text(result))
+                self.preview_text.setPlainText(report_text(result))
                 self.result = result
                 self.scan_work = None
                 count = sum(len(rows) for rows in result["problems"].values())
-                self.status_line.setText(
+                self.set_status(
                     f"{result['master']}: {count} findings; {result['glyphs_scanned']} glyphs scanned."
                 )
             except (ValueError, RuntimeError, TimeoutError) as error:
                 self.cancel_scan()
-                self.status_line.setText(str(error))
+                self.set_status(str(error))
 
         def select_findings(self) -> None:
             """Delegate the Font-window guard and bound selection to App."""
@@ -315,54 +311,32 @@ def show(qt: Any, parent: Any) -> Any:
                 selected = scripting.select_glyphs(
                     names, package_id=self.result["package_id"]
                 )
-                self.status_line.setText(
-                    f"Selected {len(selected)} glyphs with findings."
-                )
+                self.set_status(f"Selected {len(selected)} glyphs with findings.")
             except (ValueError, RuntimeError, TimeoutError) as error:
-                self.status_line.setText(str(error))
+                self.set_status(str(error))
 
         def save_report(self) -> None:
             """Export the labelled captured snapshot, including every finding."""
             try:
                 if self.result is None:
                     raise ValueError("Refresh a report from an open font first.")
-                export_report(str(self.destination.text), self.result)
-                self.status_line.setText(
-                    "Captured report exported; existing files are kept."
-                )
+                export_report(str(value(self.destination, "text")), self.result)
+                self.set_status("Captured report exported; existing files are kept.")
             except (ValueError, RuntimeError, OSError) as error:
-                self.status_line.setText(str(error))
+                self.set_status(str(error))
 
-        def release_owner(self) -> None:
-            """Fence callbacks if FontLab destroys the parent window."""
-            self.scan_work = None
-            self.result = None
-            self.scope.finish(destroyed=True)
+        def close(self) -> None:
+            timer = getattr(self, "scan_timer", None)
+            if timer is not None and not self.closed:
+                timer.stop()
+                self.scan_work = None
+            super().close()
             if self in _PANELS:
                 _PANELS.remove(self)
 
-        def closeEvent(self, event: Any) -> None:
-            """Keep a failed disconnect available for a Close retry."""
-            self.cancel_scan()
-            if not self.scope.finish():
-                event.ignore()
-                return
-            if self in _PANELS:
-                _PANELS.remove(self)
-            event.accept()
-            self.deleteLater()
-
-    panel = Panel()
+    panel = Panel(TITLE)
     _PANELS.append(panel)
-    try:
-        panel.refresh_report()
-        panel.show()
-    except Exception:
-        panel.cancel_scan()
-        if panel.scope.finish():
-            _PANELS.remove(panel)
-            panel.deleteLater()
-        raise
+    show_window(panel)
     return panel
 
 

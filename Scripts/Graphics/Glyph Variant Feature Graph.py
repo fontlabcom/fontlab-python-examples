@@ -97,62 +97,54 @@ def feature_draft(edges: tuple[tuple[str, str], ...]) -> str:
 
 
 def panel_type(qt: Any) -> type:
-    """Bind a modeless scene to the host Qt; retain and drain exact signals."""
-    import fly.ap.core.signals.scope as signals
-    import fly.ap.qt.properties as properties
+    """The window class; it needs the App window, so it is made inside FontLab."""
+    from fly.ap.qt.properties import value
+    from fly.ap.ui import FlyWidget, set_help
 
-    gui, core = qt.QtGui, qt.QtCore
+    gui = qt.QtGui
 
-    class Panel(gui.QWidget):
-        """Keep state on a Python subclass; native scene items own no callbacks."""
+    class Panel(FlyWidget):
+        """The graph of base and variant glyphs above the feature draft."""
 
-        def __init__(self, parent: Any) -> None:
-            gui.QWidget.__init__(self, parent, core.Qt.Window)
+        big = True
+
+        def __init__(self) -> None:
+            super().__init__(TITLE)
+
+        def build(self) -> None:
+            page = self.add_page("Graph")
             self.result = ""
             self.names: tuple[str, ...] = ()
-            self.scope = signals.Scope(self.failure)
-            self.terminal = signals.Scope(self.failure)
-            self.terminal.connect(
-                self.destroyed, lambda *args: self.destroyed_cleanup()
+            self.suffix_entry = page.process_row(
+                "Suffix", gui.QLineEdit(page.widget), "The end of a variant name, without its dot."
             )
-            self.setWindowTitle(TITLE)
-            self.setAttribute(core.Qt.WA_QuitOnClose, False)
-            self.resize(760, 580)
-            self.stack = gui.QVBoxLayout(self)
-            self.stack.setContentsMargins(18, 18, 18, 18)
-            self.message = gui.QLabel("Ready. Refresh reads the current font.", self)
-            self.message.setTextFormat(core.Qt.PlainText)
-            self.message.setWordWrap(True)
-            intro = gui.QLabel(HELP, self)
-            intro.setTextFormat(core.Qt.PlainText)
-            intro.setWordWrap(True)
-            self.stack.addWidget(intro)
-            self.toolbar = gui.QHBoxLayout()
-            self.stack.addLayout(self.toolbar)
-            self.canvas = gui.QGraphicsScene(self)
-            self.viewer = gui.QGraphicsView(self.canvas, self)
-            self.stack.addWidget(self.viewer)
-            self.output_box = gui.QPlainTextEdit(self)
+            self.suffix_entry.setText("alt")
+            self.connect(self.suffix_entry.returnPressed, self.refresh_graph)
+            self.canvas = gui.QGraphicsScene(page.widget)
+            self.viewer = gui.QGraphicsView(self.canvas, page.widget)
+            set_help(self.viewer, "Graph", "Each arrow goes from a base glyph to its variant.")
+            self.preview_height = 300
+            self.set_preview(self.viewer)  # the drawing takes the preview place
+            self.preview_box.show()
+            self.output_box = gui.QPlainTextEdit(page.widget)
             self.output_box.setReadOnly(True)
-            self.stack.addWidget(self.output_box)
-            self.stack.addWidget(self.message)
-            self.build_controls()
-            self.button("Refresh", self.refresh)
-            self.button("Copy Result", self.copy_result)
-            self.button("Close", self.close, closing=True)
+            set_help(self.output_box, "Feature draft", HELP)
+            page.process.addWidget(self.output_box, 1)
+            copy = gui.QPushButton("Copy Result", self.widget)
+            set_help(copy, "Copy Result", "Copies the feature draft.")
+            self.connect(copy.clicked, lambda *args: self.copy_result())
+            self.set_actions(page, refresh=self.refresh_graph, more=[copy], primary=copy)
+            self.refresh_graph()
 
-        def failure(self, error: Exception) -> None:
-            """Contain native callback errors and retain the panel for retry."""
-            self.message.setText(str(error))
-
-        def button(self, label: str, action: Any, *, closing: bool = False) -> Any:
-            """Retain callbacks, including Close until failed disconnects clear."""
-            control = gui.QPushButton(label, self)
-            self.toolbar.addWidget(control)
-            self.scope.connect(
-                control.clicked, lambda *args: action(), closing=closing, retry=closing
-            )
-            return control
+        def refresh_graph(self) -> None:
+            """Read the names again and redraw; a failure leaves no old result."""
+            try:
+                self.clear_result()
+                self.names = capture_names()
+                self.draw_scene()
+            except Exception as error:  # noqa: BLE001 - native UI boundary, including TimeoutError
+                self.clear_result()
+                self.set_status(str(error))
 
         def publish(self, text: str) -> None:
             """Publish only exact text; reject Qt normalization before enabling Copy."""
@@ -167,108 +159,48 @@ def panel_type(qt: Any) -> type:
             self.canvas.clear()
             self.output_box.setPlainText("")
 
-        def refresh(self) -> bool:
-            """Capture all input or clear stale scene and text on any failure."""
-            try:
-                self.clear_result()
-                self.names = capture_names()
-                self.draw_scene()
-                self.message.setText(
-                    self.scene_summary + " Refresh after font changes."
-                )
-                return True
-            except Exception as error:  # noqa: BLE001 - native UI boundary, including TimeoutError
-                self.result = ""
-                self.output_box.setPlainText("")
-                try:
-                    self.clear_result()
-                except Exception as cleanup_error:  # noqa: BLE001 - retain failed scene ownership
-                    self.failure(
-                        RuntimeError(f"{error}; scene cleanup: {cleanup_error}")
-                    )
-                    return False
-                self.failure(error)
-                return False
-
-        def copy_result(self) -> None:
-            """Copy only a complete local result; never change a font or its history."""
-            text = self.copy_payload()
-            if not text:
-                raise ValueError("Refresh to prepare a result before copying.")
-            self.publish(text)
-            gui.QApplication.clipboard().setText(text)
-            self.message.setText(
-                "Copied. Paste into the relevant FontLab text field or review file."
-            )
-
-        def copy_payload(self) -> str:
-            """Return the captured plain-text result."""
-            return self.result
-
-        def destroyed_cleanup(self) -> None:
-            """Release Python signal ownership after external parent destruction."""
-            self.scope.finish(destroyed=True)
-            self.terminal.finish(destroyed=True)
-            self.release()
-
-        def release(self) -> None:
-            """Forget this window only if it still owns the host registry entry."""
-            import sys
-
-            registry = getattr(sys, "_fontlab_samples", {})
-            if registry.get(KEY) is self:
-                registry.pop(KEY)
-
-        def closeEvent(self, event: Any) -> None:
-            """Refuse deletion when an owned signal cannot disconnect."""
-            try:
-                if not self.scope.finish() or not self.terminal.finish():
-                    event.ignore()
-                    return
-                self.clear_result()
-                self.release()
-                event.accept()
-                self.deleteLater()
-            except Exception as error:  # noqa: BLE001 - native close boundary
-                self.failure(error)
-                event.ignore()
-
-        def build_controls(self) -> None:
-            """Keep one exact suffix field; graph coordinates stay local."""
-            self.suffix_entry = gui.QLineEdit(self)
-            self.suffix_entry.setText("alt")
-            self.suffix_entry.setToolTip("Final glyph suffix, without its dot")
-            self.toolbar.addWidget(self.suffix_entry)
-
         def draw_scene(self) -> None:
             """Draw a clear directed edge for each pair; retain full names in text."""
             edges = variant_edges(
-                self.names, str(properties.value(self.suffix_entry, "text"))
+                self.names, str(value(self.suffix_entry, "text"))
             )
             draft = feature_draft(edges)
+            # Theme text colour: the default black is unreadable in the dark theme.
+            ink = value(self.widget, "palette").color(gui.QPalette.WindowText)
+            pen = gui.QPen(ink)
             for index, (base, variant) in enumerate(edges[:100]):
                 y = float(index * 48)
-                self.canvas.addSimpleText(base).setPos(0.0, y)
-                self.canvas.addSimpleText(variant).setPos(320.0, y)
-                self.canvas.addLine(210.0, y + 14.0, 300.0, y + 14.0)
-                self.canvas.addLine(300.0, y + 14.0, 290.0, y + 9.0)
-                self.canvas.addLine(300.0, y + 14.0, 290.0, y + 19.0)
+                for text, x in ((base, 0.0), (variant, 320.0)):
+                    item = self.canvas.addSimpleText(text)
+                    item.setBrush(gui.QBrush(ink))
+                    item.setPos(x, y)
+                self.canvas.addLine(210.0, y + 14.0, 300.0, y + 14.0, pen)
+                self.canvas.addLine(300.0, y + 14.0, 290.0, y + 9.0, pen)
+                self.canvas.addLine(300.0, y + 14.0, 290.0, y + 19.0, pen)
             # Scroll instead of shrinking large graphs to unreadable text.
             self.canvas.setSceneRect(self.canvas.itemsBoundingRect())
             self.publish(draft)
             self.scene_summary = f"First {min(100, len(edges))} of {len(edges)} pairs shown; full draft available."
-            self.message.setText(self.scene_summary)
+            self.set_status(self.scene_summary)
+
+        def copy_result(self) -> None:
+            if not self.result:
+                self.set_status("Refresh to prepare a result before copying.")
+                return
+            gui.QApplication.clipboard().setText(self.result)
+            self.set_status("Copied. Paste into the relevant FontLab text field or review file.")
 
     return Panel
 
 
 def main() -> Any:
-    """Open through Fly and the host registry; never create an application."""
-    import fly.ap.core.scripting as scripting  # noqa: PLR0402 - Fly requires module import
+    """Open the window and keep it until Close."""
+    from fontlab_python_lessons.script_window import show_window
     from fly import qt
 
-    return scripting.show_script_dialog(panel_type(qt), KEY)
-
+    window = panel_type(qt)()
+    show_window(window, KEY)
+    return window
 
 if __name__ == "__main__":
     main()

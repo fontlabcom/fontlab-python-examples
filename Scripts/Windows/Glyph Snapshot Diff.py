@@ -134,23 +134,22 @@ def diff_text(rows: Changes) -> str:
 
 
 def show(qt: Any, parent: Any, capture: Callable[[], Any] | None = None) -> Any:
-    """Open a modeless first-to-latest comparison of one current font."""
-    import fly.ap.core.signals.scope as signals
-    import fly.ap.glyphs.catalog.model as catalogue
+    """Open the retained comparison; ``parent`` stays for the original signature."""
+    from fontlab_python_lessons.script_window import show_window
     import fly.ap.core.scripting as scripting  # noqa: PLR0402 - Fly dotted-import contract
+    import fly.ap.glyphs.catalog.model as catalogue
+    from fly.ap.ui import FlyWidget, set_help
 
-    gui, core = qt.QtGui, qt.QtCore
+    gui = qt.QtGui
     capture_font = catalogue.capture if capture is None else capture
 
-    class Panel(gui.QWidget):
-        """Retain two detached snapshots and one reusable visible model."""
+    class Panel(FlyWidget):
+        """The first and the newest capture, shown as pages of changed glyphs."""
 
-        def __init__(self) -> None:
-            gui.QWidget.__init__(
-                self,
-                parent,
-                core.Qt.WindowFlags(core.Qt.Tool | core.Qt.WindowStaysOnTopHint),
-            )
+        big = True
+
+        def build(self) -> None:
+            page = self.add_page("Changes")
             self.baseline: Snapshot | None = None
             self.latest: Snapshot | None = None
             self.package_id: int | None = None
@@ -159,66 +158,45 @@ def show(qt: Any, parent: Any, capture: Callable[[], Any] | None = None) -> Any:
             self.display_cache: Changes = ()
             self.page_number = 0
             self.capture_number = 0
-            self.setWindowTitle(TITLE)
-            self.setAttribute(core.Qt.WA_QuitOnClose, False)
-            self.resize(860, 520)
-            self.body_stack = gui.QVBoxLayout(self)
-            self.body_stack.setContentsMargins(16, 16, 16, 16)
-            self.body_stack.setSpacing(8)
-            self.status_line = gui.QLabel("Capture reads the current font.", self)
-            self.status_line.setTextFormat(core.Qt.PlainText)
-            self.status_line.setWordWrap(True)
-            self.scope = signals.Scope(
-                lambda error: self.status_line.setText(str(error))
-            )
-
-        def populate(self) -> None:
-            """Create read-only comparison controls once; no subwindow can go stale."""
-            self.count_line = gui.QLabel("No baseline captured", self)
-            self.count_line.setTextFormat(core.Qt.PlainText)
-            self.body_stack.addWidget(self.count_line)
-            self.diff_view = gui.QTableView(self)
-            self.data_model = gui.QStandardItemModel(self)
+            self.count_line = gui.QLabel("No baseline captured", page.widget)
+            page.process.addWidget(self.count_line)
+            self.diff_view = gui.QTableView(page.widget)
+            self.data_model = gui.QStandardItemModel(page.widget)
             self.data_model.setHorizontalHeaderLabels(
                 ["Change", "Glyph", "First snapshot", "Newest snapshot"]
             )
             self.diff_view.setModel(self.data_model)
-            self.body_stack.addWidget(self.diff_view)
-            self.action_strip = gui.QHBoxLayout()
-            self.body_stack.addLayout(self.action_strip)
-            self.body_stack.addWidget(self.status_line)
-            self.scope.connect(
-                self.destroyed, lambda *args: self.owner_destroyed(), closing=True
-            )
-            for text, action in (
-                ("Capture Latest", self.capture_latest),
-                ("Reset Baseline", self.reset_baseline),
-                ("Previous", lambda: self.change_page(-1)),
-                ("Next", lambda: self.change_page(1)),
-                ("Copy All Diff", self.copy_diff),
-            ):
-                self.add_button(text, action)
-            self.add_button("Close", lambda: self.close(), closing=True)
+            self.diff_view.horizontalHeader().setStretchLastSection(True)
+            set_help(self.diff_view, "Changes", "Glyphs that differ between the two captures.")
+            page.process.addWidget(self.diff_view, 1)
+            buttons = [
+                self.button(label, action, text)
+                for label, action, text in (
+                    ("Previous", lambda: self.change_page(-1), "Shows the page before."),
+                    ("Next", lambda: self.change_page(1), "Shows the next page."),
+                    ("Copy All Diff", self.copy_diff, "Copies every change."),
+                    ("Reset Baseline", self.reset_baseline, "Starts a new comparison."),
+                    ("Capture Latest", self.capture_latest, "Compares the font now with the first capture."),
+                )
+            ]
+            self.set_actions(page, more=buttons, primary=buttons[-1])
+            self.set_status("Capture reads the current font.")
+            self.perform(self.capture_latest)
 
-        def add_button(
-            self, text: str, action: Callable[[], Any], *, closing: bool = False
-        ) -> None:
-            """Adapt clicked(bool) and preserve a retry path after failed disconnect."""
-            button = gui.QPushButton(text, self)
-            self.action_strip.addWidget(button)
-            self.scope.connect(
-                button.clicked, lambda *args: action(), closing=closing, retry=closing
-            )
+        def button(self, label: str, action: Any, text: str) -> Any:
+            """One button for the action bar."""
+            button = gui.QPushButton(label, self.widget)
+            set_help(button, label, text)
+            self.connect(button.clicked, lambda *args: self.perform(action))
+            return button
 
-        def perform(self, action: Callable[[], Any]) -> None:
-            """Retain both snapshots when a font read fails or times out."""
+        def perform(self, action: Any) -> None:
             try:
                 action()
-            except (ValueError, RuntimeError, TimeoutError, UnicodeError) as error:
-                self.status_line.setText(str(error))
+            except (ValueError, RuntimeError, TimeoutError, UnicodeError, OSError) as error:
+                self.set_status(str(error))
 
         def read_current(self, *, reset: bool) -> tuple[int, Snapshot]:
-            """Refuse a changed font unless Reset Baseline explicitly requests it."""
             expected = None if reset else self.package_id
             package = scripting.current_package(expected)
             if package is None:
@@ -232,7 +210,6 @@ def show(qt: Any, parent: Any, capture: Callable[[], Any] | None = None) -> Any:
             return identity, records
 
         def capture_latest(self) -> None:
-            """Keep the first capture fixed and replace only the newest capture."""
             identity, records = self.read_current(reset=False)
             baseline = records if self.baseline is None else self.baseline
             changes = diff_rows(baseline, records)
@@ -241,27 +218,24 @@ def show(qt: Any, parent: Any, capture: Callable[[], Any] | None = None) -> Any:
             self.capture_number += 1
             self.page_number = 0
             self.display_page()
-            self.status_line.setText(
+            self.set_status(
                 f"First capture compared with capture {self.capture_number}. Reset Baseline starts a new comparison."
             )
 
         def reset_baseline(self) -> None:
-            """Capture a new first snapshot, including after switching current fonts."""
             identity, records = self.read_current(reset=True)
             self.package_id, self.baseline, self.latest = identity, records, records
             self.change_rows, self.page_number, self.capture_number = (), 0, 1
             self.display_page()
-            self.status_line.setText(
+            self.set_status(
                 "New baseline captured. Make changes in FontLab, then Capture Latest."
             )
 
         def change_page(self, direction: int) -> None:
-            """Page the visible diff while retaining every change for copying."""
             self.page_number = max(0, self.page_number + direction)
             self.display_page()
 
         def display_page(self) -> None:
-            """Update changed cells in one model instead of rebuilding the model."""
             last = max(0, (len(self.change_rows) - 1) // PAGE_SIZE)
             self.page_number = min(self.page_number, last)
             start = self.page_number * PAGE_SIZE
@@ -290,37 +264,19 @@ def show(qt: Any, parent: Any, capture: Callable[[], Any] | None = None) -> Any:
             )
 
         def copy_diff(self) -> None:
-            """Copy every change, including changes beyond the visible page."""
             if self.baseline is None:
                 raise ValueError("Capture a baseline before copying a diff.")
             gui.QApplication.clipboard().setText(diff_text(self.change_rows))
-            self.status_line.setText("Complete first-to-newest diff copied.")
+            self.set_status("Complete first-to-newest diff copied.")
 
-        def owner_destroyed(self) -> None:
-            """Fence queued callbacks when FontLab destroys this tool externally."""
-            self.scope.finish(destroyed=True)
+        def close(self) -> None:
+            super().close()
             if self in _PANELS:
                 _PANELS.remove(self)
 
-        def closeEvent(self, event: Any) -> None:
-            """Disconnect exact owned callbacks before deleting the modeless panel."""
-            if not self.scope.finish():
-                event.ignore()
-                return
-            if self in _PANELS:
-                _PANELS.remove(self)
-            event.accept()
-            self.deleteLater()
-
-    panel = Panel()
+    panel = Panel(TITLE, package=lambda: True)  # the script checks the font itself
     _PANELS.append(panel)
-    try:
-        panel.populate()
-    except Exception:
-        panel.close()
-        raise
-    panel.perform(panel.capture_latest)
-    panel.show()
+    show_window(panel)
     return panel
 
 

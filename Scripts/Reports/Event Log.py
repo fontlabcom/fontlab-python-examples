@@ -37,7 +37,6 @@ import os
 import time
 from typing import Any
 
-import fly.ap.core.scripting as scripting
 from fly import ap, qt
 
 fontlab = ap.fontlab
@@ -159,76 +158,83 @@ def count(items: Any, names: bool = False) -> str:
     return f"{total}: {shown}" + (", …" if total > 5 else "")
 
 
-class EventLog(QtGui.QDialog):
-    def __init__(self, parent: Any = None, emit: Any = print) -> None:
-        """Connect the notifications and print the starting state."""
-        QtGui.QDialog.__init__(self, parent)
-        self.setWindowTitle(TITLE)
-        self._connections = []
-        self.emit, self.state, self.selection, self.last = emit, {}, {}, None
-        root = QtGui.QVBoxLayout(self)
-        self.status = QtGui.QLabel("Logging to the Output panel. Close to stop.")
-        self.status.setWordWrap(True)
-        root.addWidget(self.status)
-        self.close_button = QtGui.QPushButton("Close")
-        root.addWidget(self.close_button)
-        self.timer = QtCore.QTimer(self)
-        self.timer.setSingleShot(True)
-        self.timer.setInterval(SETTLE_MS)
-        self._connect(self.timer.timeout, lambda *a: self.check())
-        self._connect(self.close_button.clicked, lambda *a: self.close())
-        items = fontlab.flItems.instance().qobject
-        for name in STATE_SIGNALS:
-            self._listen(items, name, self._state_changed(name))
-        for name, message in EVENT_SIGNALS.items():
-            self._listen(items, name, lambda *a, m=message: self.say(m(*a)))
-        self.say(f"{TITLE} started")
-        self.check()
+def event_log_type() -> type:
+    """The window class; it needs the App window, so it is made inside FontLab."""
+    from fly.ap.ui import FlyWidget, set_help
 
-    def _connect(self, signal: Any, slot: Any) -> None:
-        """Connect through the shared guarded native lifecycle."""
-        scripting.connect_guarded(self, signal, slot)
+    class EventLog(FlyWidget):
+        """Print font and selection changes until the window closes."""
 
-    def _listen(self, items: Any, name: str, slot: Any) -> None:
-        signal = getattr(items, name, None)
-        if signal is not None:  # FontLab versions differ in what they announce
-            self._connect(signal, slot)
+        def __init__(self, emit: Any = print) -> None:
+            super().__init__(TITLE, package=lambda: True)  # logs without a font too
+            self.emit, self.state, self.selection, self.last = emit, {}, {}, None
+            page = self.add_page("Log")
+            note = QtGui.QLabel("Logging to the Output panel. Close to stop.")
+            note.setWordWrap(True)
+            set_help(note, TITLE, "Changes appear as lines in the Output panel.")
+            page.process.addWidget(note)
+            self.timer = QtCore.QTimer(self.widget)
+            self.timer.setSingleShot(True)
+            self.timer.setInterval(SETTLE_MS)
+            self.connect(self.timer.timeout, lambda *a: self.check())
+            items = fontlab.flItems.instance().qobject
+            for name in STATE_SIGNALS:
+                self._listen(items, name, self._state_changed(name))
+            for name, message in EVENT_SIGNALS.items():
+                self._listen(items, name, lambda *a, m=message: self.say(m(*a)))
+            self.say(f"{TITLE} started")
+            self.check()
+            self.widget.setMinimumWidth(320)
+            self.set_status("Logging.")
 
-    def _state_changed(self, name: str) -> Any:
-        def slot(*args: Any) -> None:
-            # Selection lists arrive with the notification; nothing else carries it.
-            if name == "glyphsSelectionChanged" and args:
-                self.selection["glyphs"] = count(args[0], names=True)
-            elif name == "nodesSelected" and args:
-                self.selection["nodes"] = count(args[0])
-            self.timer.start()
+        def _listen(self, items: Any, name: str, slot: Any) -> None:
+            signal = getattr(items, name, None)
+            if signal is not None:  # FontLab versions differ in what they announce
+                self.connect(signal, slot)
 
-        return slot
+        def _state_changed(self, name: str) -> Any:
+            def slot(*args: Any) -> None:
+                # Selection lists arrive with the notification; nothing else carries it.
+                if name == "glyphsSelectionChanged" and args:
+                    self.selection["glyphs"] = count(args[0], names=True)
+                elif name == "nodesSelected" and args:
+                    self.selection["nodes"] = count(args[0])
+                self.timer.start()
 
-    def check(self) -> None:
-        """Print each field that differs from the last state read."""
-        state = snapshot(self.selection)
-        for field in FIELDS:
-            if state[field] != self.state.get(field):
-                self.say(f"{field}: {state[field]}")
-        self.state = state
+            return slot
 
-    def say(self, text: str) -> None:
-        """Print one timestamped line, skipping a repeat within the same second."""
-        line = f"[{time.strftime('%H:%M:%S')}] {text}"
-        if line != self.last:
-            self.last = line
-            self.emit(line)
+        def check(self) -> None:
+            """Print each field that differs from the last state read."""
+            state = snapshot(self.selection)
+            for field in FIELDS:
+                if state[field] != self.state.get(field):
+                    self.say(f"{field}: {state[field]}")
+            self.state = state
 
-    def closeEvent(self, event: Any) -> None:
-        """Stop logging and release every connection."""
-        self.say(f"{TITLE} stopped")
-        scripting.close_script_dialog(self, event, KEY, timers=(self.timer,))
+        def say(self, text: str) -> None:
+            """Print one timestamped line, skipping a repeat within the same second."""
+            line = f"[{time.strftime('%H:%M:%S')}] {text}"
+            if line != self.last:
+                self.last = line
+                self.emit(line)
+
+        def close(self) -> None:
+            """Stop logging and release every connection."""
+            if not self.closed:
+                self.say(f"{TITLE} stopped")
+                self.timer.stop()
+            super().close()
+
+    return EventLog
 
 
 def main() -> Any:
     """Show the logging panel; closing it stops the log."""
-    return scripting.show_script_dialog(EventLog, KEY)
+    from fontlab_python_lessons.script_window import show_window
+
+    window = event_log_type()()
+    show_window(window, "report_event_log")
+    return window
 
 
 if __name__ == "__main__":

@@ -130,56 +130,52 @@ def export_new(filename: str, content: str) -> None:
 
 
 def show(qt: Any, parent: Any) -> Any:
-    """Keep a non-modal recipe panel with owned callbacks and read-only output."""
-    import fly.ap.core.signals.scope as signals
-    import fly.ap.qt.properties as properties
+    """Keep a non-modal recipe window; ``parent`` stays for the original signature."""
+    from fontlab_python_lessons.script_window import show_window
+    from fly.ap.qt.properties import value
+    from fly.ap.ui import FlyWidget, set_help
 
-    gui, core = qt.QtGui, qt.QtCore
+    gui = qt.QtGui
 
-    class Panel(gui.QWidget):
+    class Panel(FlyWidget):
         """Keep complete output; discard stale preview when the recipe changes."""
 
-        def __init__(self) -> None:
-            gui.QWidget.__init__(
-                self,
-                parent,
-                core.Qt.WindowFlags(core.Qt.Tool | core.Qt.WindowStaysOnTopHint),
-            )
-            self.setWindowTitle(TITLE)
-            self.setAttribute(core.Qt.WA_QuitOnClose, False)
-            self.resize(640, 560)
-            self.box = gui.QVBoxLayout(self)
-            self.status_line = gui.QLabel(
-                "Copy explicit current-master pairs. No font writes.", self
-            )
-            self.box.addWidget(self.status_line)
-            self.box.addWidget(gui.QLabel("A|V A|W = T|o @ -5", self))
-            self.rule_field = gui.QPlainTextEdit(self)
-            self.box.addWidget(self.rule_field)
-            self.result_field = gui.QPlainTextEdit(self)
-            self.result_field.setReadOnly(True)
-            self.box.addWidget(self.result_field)
-            self.box.addWidget(gui.QLabel("New output file (absolute path)", self))
-            self.path_field = gui.QLineEdit(self)
-            self.box.addWidget(self.path_field)
+        big = True
+
+        def build(self) -> None:
+            page = self.add_page("Rules")
             self.content = ""
-            self.scope = signals.Scope(
-                lambda error: self.status_line.setText(str(error))
-            )
-            self.scope.connect(self.destroyed, lambda *args: self.release_owner())
-            self.scope.connect(
-                self.rule_field.textChanged, lambda *args: self.clear_result()
-            )
-            for label, action in (
-                ("Build Pair List", self.build_result),
-                ("Copy", self.copy_result),
-                ("Export New", self.save_result),
+            self.rule_field = gui.QPlainTextEdit(page.widget)
+            self.rule_field.setPlaceholderText("A|V A|W = T|o @ -5")
+            self.result_field = gui.QPlainTextEdit(page.widget)
+            self.result_field.setReadOnly(True)
+            for label, field, text in (
+                ("Rules", self.rule_field, "One rule a line: pairs = source pair @ offset."),
+                ("Pair list", self.result_field, "The pairs with their values, to import."),
             ):
-                button = gui.QPushButton(label, self)
-                self.box.addWidget(button)
-                self.scope.connect(
-                    button.clicked, lambda *args, action=action: action()
-                )
+                page.process.addWidget(gui.QLabel(label, page.widget))
+                set_help(field, label, text)
+                page.process.addWidget(field, 1)
+            self.connect(self.rule_field.textChanged, self.clear_result)
+            self.path_field = page.add_row(
+                page.process,
+                "New output file",
+                gui.QLineEdit(page.widget),
+                "An absolute path to a file that does not exist yet.",
+                stretch=True,
+            )
+            buttons = []
+            for label, action, text in (
+                ("Copy", self.copy_result, "Copies the pair list for the importer."),
+                ("Export", self.save_result, "Writes the pair list to the new file."),
+                ("Build Pair List", self.build_result, "Reads current-master values."),
+            ):
+                button = gui.QPushButton(label, self.widget)
+                set_help(button, label, text)
+                self.connect(button.clicked, lambda *args, run=action: run())
+                buttons.append(button)
+            self.set_actions(page, more=buttons, primary=buttons[-1])
+            self.set_status("Copy explicit current-master pairs. No font writes.")
 
         def clear_result(self) -> None:
             """Prevent exporting a previous recipe after editing the input."""
@@ -190,59 +186,40 @@ def show(qt: Any, parent: Any) -> Any:
             """Publish only a complete validated current-master pair list."""
             self.clear_result()
             try:
-                self.content = build_pair_list(str(self.rule_field.toPlainText()))
+                self.content = build_pair_list(str(value(self.rule_field, "plainText")))
                 self.result_field.setPlainText(self.content)
-                self.status_line.setText(
+                self.set_status(
                     "Copy into Tools > Import Kerning Pair List. Import applies to its current Preview master."
                 )
             except (ValueError, RuntimeError, TimeoutError) as error:
-                self.status_line.setText(str(error))
+                self.set_status(str(error))
 
         def copy_result(self) -> None:
             """Copy the validated list directly to the importer's paste field."""
             if not self.content:
-                self.status_line.setText("Build the pair list first.")
+                self.set_status("Build the pair list first.")
                 return
             gui.QApplication.clipboard().setText(self.content)
-            self.status_line.setText(
+            self.set_status(
                 "Paste into Tools > Import Kerning Pair List. Check the master at Preview."
             )
 
         def save_result(self) -> None:
             """Save the displayed detached list; never refresh it silently."""
             try:
-                export_new(str(properties.value(self.path_field, "text")), self.content)
-                self.status_line.setText("Pair list exported. Font data is unchanged.")
+                export_new(str(value(self.path_field, "text")), self.content)
+                self.set_status("Pair list exported. Font data is unchanged.")
             except (ValueError, RuntimeError, OSError) as error:
-                self.status_line.setText(
-                    f"{error} A failed write may leave a partial file."
-                )
+                self.set_status(f"{error} A failed write may leave a partial file.")
 
-        def release_owner(self) -> None:
-            """Release callbacks after native parent destruction."""
-            self.scope.finish(destroyed=True)
+        def close(self) -> None:
+            super().close()
             if self in _PANELS:
                 _PANELS.remove(self)
 
-        def closeEvent(self, event: Any) -> None:
-            """Disconnect before deletion; retain the panel if cleanup fails."""
-            if not self.scope.finish():
-                event.ignore()
-                return
-            if self in _PANELS:
-                _PANELS.remove(self)
-            event.accept()
-            self.deleteLater()
-
-    panel = Panel()
+    panel = Panel(TITLE)
     _PANELS.append(panel)
-    try:
-        panel.show()
-    except Exception:
-        if panel.scope.finish():
-            _PANELS.remove(panel)
-            panel.deleteLater()
-        raise
+    show_window(panel)
     return panel
 
 

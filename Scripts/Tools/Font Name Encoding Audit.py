@@ -163,66 +163,53 @@ def encoding_report(captured: Capture) -> str:
 
 
 def show(qt: Any, parent: Any) -> Any:
-    """Open a retained modeless panel; disconnect owned slots before deletion."""
-    import fly.ap.core.signals.scope as signals
-    import fly.ap.qt.properties as properties
+    """Open the retained report window; ``parent`` stays for the original signature."""
+    from fontlab_python_lessons.script_window import show_window
+    from fly.ap.qt.properties import value
+    from fly.ap.ui import FlyWidget, set_help
 
-    gui, core = qt.QtGui, qt.QtCore
+    gui = qt.QtGui
 
-    class Panel(gui.QWidget):
-        """Own controls and retain failed Close cleanup for a retry."""
+    class Panel(FlyWidget):
+        """The report, the export path and the two actions."""
 
-        def __init__(self) -> None:
-            gui.QWidget.__init__(
-                self,
-                parent,
-                core.Qt.WindowFlags(core.Qt.Tool | core.Qt.WindowStaysOnTopHint),
-            )
-            self.setWindowTitle(TITLE)
-            self.setAttribute(core.Qt.WA_QuitOnClose, False)
-            self.resize(720, 540)
-            self.stack = gui.QVBoxLayout(self)
-            self.stack.setContentsMargins(16, 16, 16, 16)
-            self.stack.setSpacing(8)
-            self.status_line = gui.QLabel(HELP, self)
-            self.stack.addWidget(self.status_line)
-            self.master_line = gui.QLabel("Current master: —", self)
-            self.stack.addWidget(self.master_line)
-            self.scope = signals.Scope(
-                lambda error: self.status_line.setText(str(error))
-            )
+        big = True
+
+        def build(self) -> None:
+            page = self.add_page("Report")
             self.info: Capture | None = None
-            self.scope.connect(self.destroyed, lambda *args: self.release_owner())
-
-        def add_button(self, label: str, action: Any) -> None:
-            """Guard each native signal; never let exceptions cross Qt."""
-            item = gui.QPushButton(label, self)
-            self.stack.addWidget(item)
-            self.scope.connect(item.clicked, lambda *args: action())
-
-        def add_field(self, label: str, initial: str = "") -> Any:
-            """Use separate labels so values cannot be confused with paths."""
-            self.stack.addWidget(gui.QLabel(label, self))
-            item = gui.QLineEdit(self)
-            item.setText(initial)
-            self.stack.addWidget(item)
-            return item
+            self.preview_text = gui.QPlainTextEdit(page.widget)
+            self.preview_text.setReadOnly(True)
+            set_help(self.preview_text, "Report", "The encoding report as JSON. " + HELP)
+            page.process.addWidget(self.preview_text, 1)
+            self.destination = page.add_row(
+                page.process,
+                "New output file",
+                gui.QLineEdit(page.widget),
+                "An absolute path to a file that does not exist yet.",
+                stretch=True,
+            )
+            self.export = gui.QPushButton("Export New", self.widget)
+            set_help(self.export, "Export New", "Writes the report to the new file.")
+            self.connect(self.export.clicked, lambda *args: self.save_output())
+            self.set_actions(
+                page, refresh=self.refresh_info, more=[self.export], primary=self.export
+            )
+            self.refresh_info()
 
         def refresh_info(self) -> None:
             """Read current font names; clear the result when capture fails."""
             try:
                 self.info = capture_info()
-                self.master_line.setText(f"Current master: {self.info[0]}")
-                self.preview.setPlainText(self.build_output())
-                self.status_line.setText(HELP)
+                self.preview_text.setPlainText(self.build_output())
+                self.set_status(f"Current master: {self.info[0]}")
             except (ValueError, RuntimeError, TimeoutError) as error:
                 self.info = None
-                self.master_line.setText("Current master: —")
-                self.preview.setPlainText("")
-                self.status_line.setText(str(error))
+                self.preview_text.setPlainText("")
+                self.set_status(str(error))
 
         def build_output(self) -> str:
-            """Build from the complete captured names and current controls."""
+            """Build from the complete captured names."""
             if self.info is None:
                 raise ValueError("Refresh from an open font first.")
             return encoding_report(self.info)
@@ -231,49 +218,20 @@ def show(qt: Any, parent: Any) -> Any:
             """Export a complete result; never save an old preview after failure."""
             try:
                 content = checked(self.build_output())
-                export_new(str(properties.value(self.destination, "text")), content)
-                self.preview.setPlainText(content)
-                self.status_line.setText(
-                    "Output exported. Existing files are never overwritten."
-                )
+                export_new(str(value(self.destination, "text")), content)
+                self.preview_text.setPlainText(content)
+                self.set_status("Output exported. Existing files are never overwritten.")
             except (ValueError, RuntimeError, OSError) as error:
-                self.status_line.setText(str(error))
+                self.set_status(str(error))
 
-        def release_owner(self) -> None:
-            """Fence callbacks when FontLab destroys the native parent."""
-            self.scope.finish(destroyed=True)
+        def close(self) -> None:
+            super().close()
             if self in _PANELS:
                 _PANELS.remove(self)
 
-        def closeEvent(self, event: Any) -> None:
-            """Disconnect slots; retain failed cleanup for a Close retry."""
-            if not self.scope.finish():
-                event.ignore()
-                return
-            if self in _PANELS:
-                _PANELS.remove(self)
-            event.accept()
-            self.deleteLater()
-
-    panel = Panel()
+    panel = Panel(TITLE)
     _PANELS.append(panel)
-    try:
-        panel.preview = gui.QPlainTextEdit(panel)
-        panel.preview.setReadOnly(True)
-        panel.stack.addWidget(panel.preview)
-        panel.destination = panel.add_field("New output file (absolute path)")
-        panel.add_button("Refresh Current Font", panel.refresh_info)
-        panel.add_button("Export New", panel.save_output)
-        panel.refresh_info()
-        panel.show()
-    except Exception as error:
-        panel.status_line.setText(str(error))
-        if panel.scope.finish():
-            _PANELS.remove(panel)
-            panel.deleteLater()
-        else:
-            panel.show()
-        raise
+    show_window(panel)
     return panel
 
 

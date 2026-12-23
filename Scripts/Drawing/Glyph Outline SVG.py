@@ -207,80 +207,71 @@ def save_svg(filename: str, text: str) -> None:
 
 
 def panel_type(qt: Any) -> type:
-    """Bind a modeless snapshot panel to FontLab's Qt and owned signal scope."""
-    import fly.ap.core.signals.scope as signals
-    import fly.ap.qt.properties as properties
+    """The window class; it needs the App window, so it is made inside FontLab."""
+    from fly.ap.qt.properties import value
+    from fly.ap.ui import FlyWidget, set_help
 
     gui, core = qt.QtGui, qt.QtCore
 
-    class Panel(gui.QWidget):
-        """Own a detached outline snapshot and its exported artwork."""
+    class Panel(FlyWidget):
+        """A filled proof of the glyph outline and the SVG that it becomes."""
 
-        def __init__(self, parent: Any) -> None:
-            gui.QWidget.__init__(self, parent, core.Qt.Window)
+        big = True
+
+        def __init__(self) -> None:
+            super().__init__(TITLE)
+
+        def build(self) -> None:
+            page = self.add_page("SVG")
             self.result = ""
             self.snapshot = None
             self.metrics = (0.0, 0.0, 0.0)
-            self.suggested_name = ""
-            self.caption = ""
-            self.scope = signals.Scope(self.failure)
-            self.terminal = signals.Scope(self.failure)
-            self.terminal.connect(
-                self.destroyed, lambda *args: self.destroyed_cleanup()
-            )
-            self.setWindowTitle(TITLE)
-            self.setAttribute(core.Qt.WA_QuitOnClose, False)
-            self.resize(820, 640)
-            self.stack = gui.QVBoxLayout(self)
-            self.stack.setContentsMargins(18, 18, 18, 18)
-            self.intro = gui.QLabel(HELP, self)
-            self.intro.setWordWrap(True)
-            self.intro.setTextFormat(core.Qt.PlainText)
-            self.stack.addWidget(self.intro)
+            self.suggested_name = self.caption = ""
             self.controls = gui.QHBoxLayout()
-            self.stack.addLayout(self.controls)
-            self.build_controls()
-            self.canvas = gui.QGraphicsScene(self)
-            self.viewer = gui.QGraphicsView(self.canvas, self)
-            self.stack.addWidget(self.viewer)
-            self.output_box = gui.QPlainTextEdit(self)
+            page.process.addLayout(self.controls)
+            self.build_controls(page.widget)
+            self.controls.addStretch(1)
+            self.canvas = gui.QGraphicsScene(page.widget)
+            self.viewer = gui.QGraphicsView(self.canvas, page.widget)
+            set_help(self.viewer, "Drawing", "The outline as the SVG will show it.")
+            self.canvas.setBackgroundBrush(gui.QBrush(gui.QColor("#ffffff")))  # the fill is dark
+            self.preview_height = 340
+            self.set_preview(self.viewer)  # the drawing takes the preview place
+            self.preview_box.show()
+            self.output_box = gui.QPlainTextEdit(page.widget)
             self.output_box.setReadOnly(True)
-            self.output_box.setMaximumHeight(120)
-            self.stack.addWidget(self.output_box)
-            self.file_entry = gui.QLineEdit(self)
-            self.file_entry.setPlaceholderText("Absolute path for a new .svg file")
-            self.stack.addWidget(self.file_entry)
-            self.action_row = gui.QHBoxLayout()
-            self.stack.addLayout(self.action_row)
-            self.message = gui.QLabel(
-                "Capture reads the current glyph. No font edits.", self
+            set_help(self.output_box, "SVG", HELP)
+            page.process.addWidget(self.output_box, 1)
+            self.file_entry = page.add_row(
+                page.process,
+                "New SVG file",
+                gui.QLineEdit(page.widget),
+                "An absolute path to a file that does not exist yet.",
+                stretch=True,
             )
-            self.message.setTextFormat(core.Qt.PlainText)
-            self.message.setWordWrap(True)
-            self.stack.addWidget(self.message)
-            self.add_button("Capture", self.capture_result)
-            self.add_button("Update Proof", self.refresh_proof)
-            self.add_button("Copy SVG", self.copy_svg)
-            self.add_button("Save SVG", self.save_result)
-            self.add_button("Close", lambda: self.close(), closing=True)
+            buttons = []
+            for label, action, text in (
+                ("Update Proof", self.refresh_proof, "Redraws with the settings above."),
+                ("Copy SVG", self.copy_svg, "Copies the SVG text."),
+                ("Save SVG", self.save_result, "Writes the SVG to the new file."),
+                ("Capture", self.capture_result, "Reads the current glyph again."),
+            ):
+                button = gui.QPushButton(label, self.widget)
+                set_help(button, label, text)
+                self.connect(button.clicked, lambda *args, run=action: run())
+                buttons.append(button)
+            self.set_actions(page, more=buttons, primary=buttons[-1])
+            self.set_status("Capture reads the current glyph. No font edits.")
 
         def failure(self, error: Exception) -> None:
-            """Report slot errors without allowing exceptions into PythonQt."""
-            self.message.setText(str(error))
+            self.set_status(str(error))
 
-        def add_button(self, label: str, action: Any, *, closing: bool = False) -> None:
-            """Own the exact callable pair; Close remains available for retry."""
-            control = gui.QPushButton(label, self)
-            self.action_row.addWidget(control)
-            self.scope.connect(
-                control.clicked, lambda *args: action(), closing=closing, retry=closing
-            )
-
-        def clear_output(self) -> None:
-            """Disable stale export before a capture or proof calculation."""
-            self.result = ""
-            self.canvas.clear()
-            self.output_box.setPlainText("")
+        def build_controls(self, parent: Any) -> None:
+            """Offer the two Qt fill rules for counter and overlap diagnosis."""
+            self.fill_choice = gui.QComboBox(parent)
+            set_help(self.fill_choice, "Fill rule", "How overlapping contours are filled.")
+            self.fill_choice.addItems(["Winding fill", "Odd-even fill"])
+            self.controls.addWidget(self.fill_choice)
 
         def capture_result(self) -> None:
             """Read an entire snapshot or discard it after any failed refresh."""
@@ -288,7 +279,7 @@ def panel_type(qt: Any) -> type:
             self.clear_output()
             try:
                 self.caption, self.snapshot, self.metrics = capture_outline()
-                current_name = str(properties.value(self.file_entry, "text"))
+                current_name = str(value(self.file_entry, "text"))
                 if not current_name or current_name == self.suggested_name:
                     self.suggested_name = suggested_svg_path(self.caption)
                     self.file_entry.setText(self.suggested_name)
@@ -319,7 +310,7 @@ def panel_type(qt: Any) -> type:
                 self.canvas.setSceneRect(bounds)
                 self.viewer.fitInView(bounds, core.Qt.KeepAspectRatio)
                 self.result = text
-                self.message.setText(
+                self.set_status(
                     self.caption
                     + " — snapshot. Save SVG for an external vector editor; Capture after font changes."
                 )
@@ -333,76 +324,53 @@ def panel_type(qt: Any) -> type:
                 if not self.result:
                     raise ValueError("Capture or Update Proof before copying.")
                 gui.QApplication.clipboard().setText(self.result)
-                self.message.setText("SVG copied for an external vector editor.")
+                self.set_status("SVG copied for an external vector editor.")
             except (ValueError, RuntimeError, TimeoutError) as error:
                 self.failure(error)
 
         def save_result(self) -> None:
             """Save artwork for an external vector editor."""
             try:
-                save_svg(str(properties.value(self.file_entry, "text")), self.result)
-                self.message.setText(
+                save_svg(str(value(self.file_entry, "text")), self.result)
+                self.set_status(
                     "SVG saved for an external vector editor; font metadata is not included."
                 )
             except (ValueError, RuntimeError, TimeoutError) as error:
                 self.failure(error)
-
-        def release(self) -> None:
-            """Forget only this panel's registry entry."""
-            import sys
-
-            registry = getattr(sys, "_fontlab_samples", {})
-            if registry.get(KEY) is self:
-                registry.pop(KEY)
-
-        def destroyed_cleanup(self) -> None:
-            """Fence callbacks and release Python references after parent destruction."""
-            self.scope.finish(destroyed=True)
-            self.terminal.finish(destroyed=True)
-            self.snapshot = None
-            self.release()
-
-        def closeEvent(self, event: Any) -> None:
-            """Drain callbacks before deletion; retain the panel on disconnect failure."""
-            try:
-                if not self.scope.finish() or not self.terminal.finish():
-                    event.ignore()
-                    return
-                self.snapshot = None
-                self.release()
-                event.accept()
-                self.deleteLater()
-            except (ValueError, RuntimeError, TimeoutError) as error:
-                self.failure(error)
-                event.ignore()
-
-        def build_controls(self) -> None:
-            """Offer the two Qt fill rules for counter and overlap diagnosis."""
-            self.fill_choice = gui.QComboBox(self)
-            self.fill_choice.addItems(["Winding fill", "Odd-even fill"])
-            self.controls.addWidget(self.fill_choice)
 
         def proof_path(self) -> Any:
             """Copy the detached path before changing its visual fill rule."""
             path = gui.QPainterPath(self.snapshot)
             rule = (
                 core.Qt.OddEvenFill
-                if int(properties.value(self.fill_choice, "currentIndex"))
+                if int(value(self.fill_choice, "currentIndex"))
                 else core.Qt.WindingFill
             )
             path.setFillRule(rule)
             return path
 
+        def clear_output(self) -> None:
+            """Disable stale export before a capture or proof calculation."""
+            self.result = ""
+            self.canvas.clear()
+            self.output_box.setPlainText("")
+
     return Panel
+
+def show(window: Any) -> Any:
+    """Float the window and keep it until Close."""
+    from fontlab_python_lessons.script_window import show_window
+
+    show_window(window, KEY)
+    return window
 
 
 def main() -> Any:
     """Use FontLab's existing application and App's retained panel registry."""
-    import fly.ap.core.scripting as scripting  # noqa: PLR0402 - Fly requires module import
     from fly import fl, qt
 
     try:
-        return scripting.show_script_dialog(panel_type(qt), KEY)
+        return show(panel_type(qt)())
     except (ValueError, RuntimeError, TimeoutError) as error:
         import fly.ap.qt.dialogs as qt_dialogs  # noqa: PLR0402 - Fly module import
 

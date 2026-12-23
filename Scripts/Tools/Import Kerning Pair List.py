@@ -152,71 +152,64 @@ def apply_pairs(plan: dict[str, Any], text: str) -> bool:
 
 
 def show(qt: Any, parent: Any) -> Any:
-    """Build a modeless list importer with explicit Preview and Apply actions."""
-    import fly.ap.core.signals.scope as signals
+    """Open the retained import window; ``parent`` stays for the original signature."""
+    from fontlab_python_lessons.script_window import show_window
+    from fly.ap.qt.properties import value
+    from fly.ap.ui import FlyWidget, set_help
 
-    gui, core = qt.QtGui, qt.QtCore
+    gui = qt.QtGui
 
-    class Panel(gui.QWidget):
-        """Own input, complete preview and exact signal connections."""
+    class Panel(FlyWidget):
+        """The pasted list, its checked plan and one guarded Apply."""
 
-        def __init__(self) -> None:
-            gui.QWidget.__init__(
-                self,
-                parent,
-                core.Qt.WindowFlags(core.Qt.Tool | core.Qt.WindowStaysOnTopHint),
+        big = True
+
+        def build(self) -> None:
+            page = self.add_page("Import")
+            self.plan_data: dict[str, Any] | None = None
+            self.input_field = gui.QPlainTextEdit(page.widget)
+            self.input_field.setPlaceholderText("left right value")
+            set_help(
+                self.input_field,
+                "Pair list",
+                "One pair a line: left glyph, right glyph, value. # begins a comment.",
             )
-            self.setWindowTitle(TITLE)
-            self.setAttribute(core.Qt.WA_QuitOnClose, False)
-            self.resize(760, 580)
-            self.stack = gui.QVBoxLayout(self)
-            self.stack.setContentsMargins(16, 16, 16, 16)
-            self.stack.setSpacing(8)
-            self.status_line = gui.QLabel(
-                "Paste left right value lines. # begins a comment.", self
-            )
-            self.stack.addWidget(self.status_line)
-            self.input_field = gui.QPlainTextEdit(self)
-            self.stack.addWidget(self.input_field)
-            self.preview_table = gui.QTableWidget(self)
+            page.process.addWidget(self.input_field, 1)
+            self.preview_table = gui.QTableWidget(page.widget)
             self.preview_table.setColumnCount(6)
             self.preview_table.setHorizontalHeaderLabels(
                 ["Line", "Left", "Right", "Explicit now", "Requested", "Result"]
             )
             self.preview_table.setEditTriggers(gui.QAbstractItemView.NoEditTriggers)
             self.preview_table.setAlternatingRowColors(True)
-            self.stack.addWidget(self.preview_table)
-            self.scope = signals.Scope(
-                lambda error: self.status_line.setText(str(error))
+            self.preview_table.horizontalHeader().setStretchLastSection(True)
+            set_help(self.preview_table, "Plan", "What Apply will write, line by line.")
+            page.process.addWidget(self.preview_table, 2)
+            self.connect(self.input_field.textChanged, self.invalidate_preview)
+            self.set_actions(
+                page,
+                preview=self.preview_pairs,
+                apply=self.apply_list,
+                ready=self.ready,
+                apply_label="Apply",
+                primary="preview",
             )
-            self.plan_data: dict[str, Any] | None = None
-            self.scope.connect(self.destroyed, lambda *args: self.release_owner())
-            self.scope.connect(
-                self.input_field.textChanged, lambda *args: self.invalidate_preview()
-            )
-            self.preview_button = gui.QPushButton("Preview", self)
-            self.apply_button = gui.QPushButton("Apply", self)
-            self.apply_button.setEnabled(False)
-            for button, action in (
-                (self.preview_button, self.preview_pairs),
-                (self.apply_button, self.apply_list),
-            ):
-                self.stack.addWidget(button)
-                self.scope.connect(
-                    button.clicked, lambda *args, action=action: action()
-                )
+            self.set_status("Paste left right value lines. # begins a comment.")
+
+        def ready(self) -> bool:
+            rows = [] if self.plan_data is None else self.plan_data["rows"]
+            return bool(rows) and not any(row["error"] for row in rows)
 
         def invalidate_preview(self) -> None:
-            """Text edits must never apply an older displayed plan."""
             self.plan_data = None
             self.preview_table.setRowCount(0)
-            self.apply_button.setEnabled(False)
+            self.update_actions()
 
         def preview_pairs(self) -> None:
-            """Show each row and error; one invalid row blocks the whole batch."""
+            """Check every line against the current font; nothing is written."""
             self.invalidate_preview()
             try:
-                plan = prepare_pairs(str(self.input_field.toPlainText()))
+                plan = prepare_pairs(str(value(self.input_field, "plainText")))
                 self.preview_table.setRowCount(len(plan["rows"]))
                 for index, row in enumerate(plan["rows"]):
                     values = [
@@ -227,73 +220,44 @@ def show(qt: Any, parent: Any) -> Any:
                         row["value"] if row["value"] is not None else "",
                         row["error"] or "Ready",
                     ]
-                    for column, value in enumerate(values):
+                    for column, cell in enumerate(values):
                         self.preview_table.setItem(
-                            index, column, gui.QTableWidgetItem(str(value))
+                            index, column, gui.QTableWidgetItem(str(cell))
                         )
                 self.plan_data = plan
-                valid = bool(plan["rows"]) and not any(
-                    row["error"] for row in plan["rows"]
-                )
-                self.apply_button.setEnabled(valid)
-                self.status_line.setText(
+                self.set_status(
                     f"{plan['master']}: {len(plan['rows'])} rows. "
-                    + (
-                        "Ready to Apply."
-                        if valid
-                        else "Correct invalid rows; Preview again."
-                    )
+                    + ("Ready to Apply." if self.ready() else "Correct invalid rows; Preview again.")
                 )
             except (ValueError, RuntimeError, TimeoutError) as error:
                 self.invalidate_preview()
-                self.status_line.setText(str(error))
+                self.set_status(str(error))
 
         def apply_list(self) -> None:
-            """Apply once; require a new preview after any attempt."""
+            """Write the accepted plan once; a new Preview is needed afterwards."""
             try:
                 if self.plan_data is None:
                     raise ValueError("Preview the pair list first.")
                 changed = apply_pairs(
-                    self.plan_data, str(self.input_field.toPlainText())
+                    self.plan_data, str(value(self.input_field, "plainText"))
                 )
-                self.status_line.setText(
-                    "Pairs applied and read back."
-                    if changed
-                    else "No pair values changed."
+                self.set_status(
+                    "Pairs applied and read back." if changed else "No pair values changed."
                 )
             except (ValueError, RuntimeError, TimeoutError) as error:
-                self.status_line.setText(str(error))
+                self.set_status(str(error))
             finally:
                 self.plan_data = None
-                self.apply_button.setEnabled(False)
 
-        def release_owner(self) -> None:
-            """Drop Python references if FontLab destroys the parent."""
-            self.scope.finish(destroyed=True)
+        def close(self) -> None:
             self.plan_data = None
+            super().close()
             if self in _PANELS:
                 _PANELS.remove(self)
 
-        def closeEvent(self, event: Any) -> None:
-            """Disconnect all owned callbacks before deletion; keep failed retries."""
-            if not self.scope.finish():
-                event.ignore()
-                return
-            self.plan_data = None
-            if self in _PANELS:
-                _PANELS.remove(self)
-            event.accept()
-            self.deleteLater()
-
-    panel = Panel()
+    panel = Panel(TITLE, package=lambda: True)  # the script checks the font itself
     _PANELS.append(panel)
-    try:
-        panel.show()
-    except Exception:
-        if panel.scope.finish():
-            _PANELS.remove(panel)
-            panel.deleteLater()
-        raise
+    show_window(panel)
     return panel
 
 

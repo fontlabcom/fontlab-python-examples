@@ -450,76 +450,71 @@ def create_layer(
 
 def show(qt: Any, parent: Any) -> Any:
     """Show repeatable blend controls; keep SVG detached and invalidate on edits."""
-    import fly.ap.core.signals.scope as signals
-    import fly.ap.qt.properties as properties
+    from fontlab_python_lessons.script_window import show_window
+    from fly.ap.qt.properties import value
+    from fly.ap.ui import FlyWidget, set_help
 
-    gui, core = qt.QtGui, qt.QtCore
+    gui = qt.QtGui
 
-    class Panel(gui.QWidget):
-        """Own source controls, output and signal cleanup."""
+    class Panel(FlyWidget):
+        """Two source layers, the measured stems and the detached SVG."""
 
-        def __init__(self) -> None:
-            gui.QWidget.__init__(
-                self,
-                parent,
-                core.Qt.WindowFlags(core.Qt.Tool | core.Qt.WindowStaysOnTopHint),
-            )
-            self.setWindowTitle(TITLE)
-            self.setAttribute(core.Qt.WA_QuitOnClose, False)
-            self.resize(680, 640)
-            self.box = gui.QVBoxLayout(self)
-            self.status_line = gui.QLabel(
-                "Build a blend, then Create Layer. The new layer becomes active.", self
-            )
-            self.box.addWidget(self.status_line)
-            self.scope = signals.Scope(
-                lambda error: self.status_line.setText(str(error))
-            )
-            self.scope.connect(self.destroyed, lambda *args: self.release_owner())
-            form = gui.QFormLayout()
-            self.box.addLayout(form)
-            self.fields = []
+        def build(self) -> None:
+            page = self.add_page("Blend")
+            self.fields: list[Any] = []
             self.plan_data: dict[str, Any] | None = None
-            labels = (
-                "First layer",
-                "Second layer",
-                "Vertical stems: first second",
-                "Horizontal stems: first second",
-                "Target stems: vertical horizontal",
-                "Scale factors: x y",
-                "Slant angle: degrees",
-                "New SVG file (absolute path)",
-            )
-            for label, initial in zip(
-                labels, ("", "", "", "", "", "1 1", "0", ""), strict=True
-            ):
-                if len(self.fields) < 2:
-                    field = gui.QComboBox(self)
-                else:
-                    field = gui.QLineEdit(self)
-                    field.setText(initial)
-                form.addRow(label, field)
-                self.fields.append(field)
-            self.result_field = gui.QPlainTextEdit(self)
-            self.result_field.setReadOnly(True)
-            self.box.addWidget(self.result_field)
             self.content = ""
+            for label, help_text in (
+                ("First layer", "The layer with the first measured stems."),
+                ("Second layer", "The layer with the second measured stems."),
+            ):
+                box = gui.QComboBox(page.widget)
+                self.fields.append(page.add_row(page.inputs, label, box, help_text))
+            page.inputs.addStretch(1)
+            for label, initial, help_text in (
+                ("Vertical stems", "", "Measured in the first and second layer."),
+                ("Horizontal stems", "", "Measured in the first and second layer."),
+                ("Target stems", "", "Vertical and horizontal."),
+                ("Scale factors", "1 1", "x and y."),
+                ("Slant angle", "0", "Degrees."),
+            ):
+                field = gui.QLineEdit(page.widget)
+                field.setText(initial)
+                self.fields.append(page.process_row(label, field, help_text))
+            self.result_field = gui.QPlainTextEdit(page.widget)
+            self.result_field.setReadOnly(True)
+            set_help(self.result_field, "SVG", "The blended outline as SVG.")
+            page.process.addWidget(self.result_field, 1)
+            path = gui.QLineEdit(page.widget)
+            self.fields.append(
+                page.add_row(
+                    page.process,
+                    "New SVG file",
+                    path,
+                    "An absolute path to a file that does not exist yet.",
+                    stretch=True,
+                )
+            )
             for index, field in enumerate(self.fields[:-1]):
                 signal = field.currentIndexChanged if index < 2 else field.textChanged
-                self.scope.connect(signal, lambda *args: self.clear_result())
-            for label, action in (
-                ("Build Blend", self.build_result),
-                ("Create Layer", self.apply_result),
-                ("Copy SVG", self.copy_result),
-                ("Export SVG", self.save_result),
-                ("Refresh Sources", self.refresh_sources),
+                self.connect(signal, lambda *args: self.clear_result())
+            buttons = []
+            for label, action, help_text in (
+                ("Build Blend", self.build_result, "Reads both layers and draws the SVG."),
+                ("Copy SVG", self.copy_result, "Puts the SVG on the clipboard."),
+                ("Export SVG", self.save_result, "Writes the SVG to the new file."),
+                ("Create Layer", self.apply_result, "Writes the built blend as one Undo step."),
             ):
-                button = gui.QPushButton(label, self)
-                self.box.addWidget(button)
-                self.scope.connect(
-                    button.clicked, lambda *args, action=action: action()
-                )
-
+                button = gui.QPushButton(label, self.widget)
+                set_help(button, label, help_text)
+                self.connect(button.clicked, lambda *args, run=action: run())
+                buttons.append(button)
+            self.set_actions(
+                page, refresh=self.refresh_sources, more=buttons, primary=buttons[-1]
+            )
+            self.set_status(
+                "Build a blend, then Create Layer. The new layer becomes active."
+            )
             self.refresh_sources()
 
         def refresh_sources(self) -> None:
@@ -534,7 +529,7 @@ def show(qt: Any, parent: Any) -> Any:
                         field.setCurrentIndex(min(index, len(choices) - 1))
                 self.fields[6].setText(f"{angle:g}")
             except (ValueError, RuntimeError, TimeoutError) as error:
-                self.status_line.setText(str(error))
+                self.set_status(str(error))
 
         def clear_result(self) -> None:
             """Prevent exporting artwork from older control values."""
@@ -547,7 +542,7 @@ def show(qt: Any, parent: Any) -> Any:
             self.clear_result()
             try:
                 values = [
-                    str(properties.value(field, "currentText" if index < 2 else "text"))
+                    str(value(field, "currentText" if index < 2 else "text"))
                     for index, field in enumerate(self.fields)
                 ]
                 stems = numbers(values[2], 2) + numbers(values[3], 2)
@@ -562,11 +557,11 @@ def show(qt: Any, parent: Any) -> Any:
                 self.content = svg_text(plan["label"], plan["contours"])
                 self.plan_data = plan
                 self.result_field.setPlainText(self.content)
-                self.status_line.setText(
+                self.set_status(
                     f"New layer: {plan['name']}. Create Layer writes one Undo step and makes the new layer active."
                 )
             except (ValueError, RuntimeError, TimeoutError) as error:
-                self.status_line.setText(str(error))
+                self.set_status(str(error))
 
         def apply_result(self) -> None:
             """Write only the displayed plan; require a new Build after every attempt."""
@@ -576,65 +571,44 @@ def show(qt: Any, parent: Any) -> Any:
             try:
                 if self.plan_data is None:
                     raise ValueError("Build the blend first.")
-                self.status_line.setText(
+                self.set_status(
                     result_guards.append_note(
                         create_layer(self.plan_data, disclosure=disclosure), disclosure
                     )
                 )
             except (ValueError, RuntimeError, TimeoutError) as error:
-                self.status_line.setText(
-                    result_guards.append_note(str(error), disclosure)
-                )
+                self.set_status(result_guards.append_note(str(error), disclosure))
             finally:
                 self.plan_data = None
 
         def copy_result(self) -> None:
             """Copy optional artwork without promising SVG import scale or position."""
             if not self.content:
-                self.status_line.setText("Build the blend first.")
+                self.set_status("Build the blend first.")
                 return
             gui.QApplication.clipboard().setText(self.content)
-            self.status_line.setText(
+            self.set_status(
                 "SVG copied. Artwork import may change its scale and position."
             )
 
         def save_result(self) -> None:
             """Save the visible detached artifact without a new font read."""
             try:
-                export_new(str(properties.value(self.fields[-1], "text")), self.content)
-                self.status_line.setText(
+                export_new(str(value(self.fields[-1], "text")), self.content)
+                self.set_status(
                     "SVG exported. Artwork import may change scale and position."
                 )
             except (ValueError, RuntimeError, OSError) as error:
-                self.status_line.setText(
-                    f"{error} A failed write may leave a partial file."
-                )
+                self.set_status(f"{error} A failed write may leave a partial file.")
 
-        def release_owner(self) -> None:
-            """Release Python callbacks when the native parent is destroyed."""
-            self.scope.finish(destroyed=True)
+        def close(self) -> None:
+            super().close()
             if self in _PANELS:
                 _PANELS.remove(self)
 
-        def closeEvent(self, event: Any) -> None:
-            """Disconnect before deletion; retain failed cleanup for retry."""
-            if not self.scope.finish():
-                event.ignore()
-                return
-            if self in _PANELS:
-                _PANELS.remove(self)
-            event.accept()
-            self.deleteLater()
-
-    panel = Panel()
+    panel = Panel(TITLE, package=lambda: True)  # the status says what is missing
     _PANELS.append(panel)
-    try:
-        panel.show()
-    except Exception:
-        if panel.scope.finish():
-            _PANELS.remove(panel)
-            panel.deleteLater()
-        raise
+    show_window(panel)  # a failed show closes the panel again
     return panel
 
 

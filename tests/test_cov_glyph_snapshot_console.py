@@ -9,6 +9,7 @@ instead of hanging the suite.
 
 from __future__ import annotations
 
+import importlib
 import runpy
 import sys
 import time
@@ -20,6 +21,7 @@ import pytest
 
 import _cov_support
 from _cov_support import Event, Widget, install_fly, make_qt
+from test_fly_script_windows import host  # noqa: F401 - the real-Qt fixture
 
 SCRIPT = Path(__file__).resolve().parents[1] / "Scripts/Tools/Glyph Snapshot Console.py"
 ROWS = (("A", "U+0041", ""), ("B", "", "2026-01-02 03:04:05"))
@@ -232,175 +234,108 @@ def test_capture_current_when_scaled_then_status_shows_budget_and_deadline_passe
     assert abs(seen["deadline"] - start - float(label)) < 1.0, "deadline = now + budget"
 
 
-def build(module: dict[str, Any], env: NS) -> Any:
-    return module["show"](env.qt, None)
-
-
-def click(panel: Any, index: int) -> None:
-    panel.scope.pairs[index][0].emit()
+def build(module: dict[str, Any], host: Any) -> Any:
+    return module["show"](host.qt, None)
 
 
 def test_show_when_built_then_panel_registered_with_defaults(
-    module: dict[str, Any], env: NS
+    module: dict[str, Any], host: Any
 ) -> None:
-    panel = build(module, env)
+    panel = build(module, host)
     assert module["_PANELS"] == [panel], "panel is registered"
-    assert panel.shown == 1, "panel is shown once"
-    assert panel.query_namespace is None, "no snapshot before Capture"
+    assert panel.widget.isVisible(), "panel is shown"
     assert panel.query_entry.text() == "len(glyphs)", "default query is offered"
     assert panel.deadline_control.value() == 5.0, "default deadline is five seconds"
+    panel.close()
+    assert module["_PANELS"] == [], "a closed panel is unregistered"
 
 
 def test_run_query_when_not_captured_then_output_reports_capture_first(
-    module: dict[str, Any], env: NS
+    module: dict[str, Any], host: Any
 ) -> None:
-    panel = build(module, env)
-    click(panel, 3)
-    assert panel.output_box.plainText() == "ValueError: Capture before Run.", (
-        "Run before Capture is refused"
-    )
-    assert panel.status_line.text().startswith("Query failed."), (
-        "status reports the failure"
-    )
+    panel = build(module, host)
+    panel.buttons[2].click()
+    assert panel.output_box.toPlainText() == "ValueError: Capture before Run."
+    assert panel.status.text().startswith("Query failed."), "status reports the failure"
+    panel.close()
 
 
 def test_capture_then_run_when_enter_pressed_then_result_shown(
-    module: dict[str, Any], env: NS, monkeypatch: Any
+    module: dict[str, Any], host: Any, monkeypatch: Any
 ) -> None:
     monkeypatch.setitem(
         module["show"].__globals__, "capture_current", lambda status: NS(rows=ROWS)
     )
-    panel = build(module, env)
-    click(panel, 2)
-    assert panel.status_line.text() == "Ready: 2 glyphs. Capture resets variables.", (
-        "Capture reports the glyph count"
-    )
+    panel = build(module, host)
+    panel.buttons[1].click()
+    assert panel.status.text() == "Ready: 2 glyphs. Capture resets variables."
     panel.query_entry.returnPressed.emit()
-    assert panel.output_box.plainText() == "2", "Enter runs the default query"
-    assert panel.status_line.text().startswith("Result from the captured snapshot"), (
-        "status names the snapshot as source"
-    )
+    assert panel.output_box.toPlainText() == "2", "Enter runs the default query"
+    assert panel.status.text().startswith("Result from the captured snapshot")
+    panel.close()
 
 
 def test_run_query_when_code_fails_or_deadline_invalid_then_error_text_and_hint(
-    module: dict[str, Any], env: NS, monkeypatch: Any
+    module: dict[str, Any], host: Any, monkeypatch: Any
 ) -> None:
     monkeypatch.setitem(
         module["show"].__globals__, "capture_current", lambda status: NS(rows=ROWS)
     )
-    panel = build(module, env)
-    click(panel, 2)
+    panel = build(module, host)
+    panel.buttons[1].click()
     panel.query_entry.setText("1 / 0")
     panel.run_query()
-    assert panel.output_box.plainText() == "ZeroDivisionError: division by zero", (
-        "query errors are shown as text"
-    )
+    assert panel.output_box.toPlainText() == "ZeroDivisionError: division by zero"
+
+    def refuse(source: str, namespace: Any, seconds: float) -> str:
+        raise ValueError(f"deadline {seconds:g}")
+
+    monkeypatch.setitem(module["show"].__globals__, "evaluate", refuse)
     panel.query_entry.setText("1")
-    panel.deadline_control.setValue(0)
     panel.run_query()
-    assert panel.output_box.plainText().startswith(
-        "ValueError: Choose a query deadline"
-    ), "a zero deadline is refused with a hint"
-    assert panel.status_line.text().startswith("Query failed."), (
-        "status reports the failure"
-    )
+    assert panel.output_box.toPlainText() == "ValueError: deadline 5"
+    assert panel.status.text().startswith("Query failed."), "status says what to do"
+    panel.close()
 
 
 def test_clear_snapshot_when_clicked_then_namespace_dropped_and_run_refused(
-    module: dict[str, Any], env: NS, monkeypatch: Any
+    module: dict[str, Any], host: Any, monkeypatch: Any
 ) -> None:
     monkeypatch.setitem(
         module["show"].__globals__, "capture_current", lambda status: NS(rows=ROWS)
     )
-    panel = build(module, env)
-    click(panel, 2)
-    panel.output_box.setPlainText("old")
-    click(panel, 4)
-    assert panel.query_namespace is None, "the snapshot namespace is dropped"
-    assert panel.output_box.plainText() == "", "output is cleared"
-    assert panel.status_line.text() == "Snapshot cleared. Capture again before Run.", (
-        "status asks for a new Capture"
-    )
+    panel = build(module, host)
+    panel.buttons[1].click()
+    panel.buttons[0].click()
+    assert panel.query_namespace is None, "the snapshot is dropped"
+    panel.run_query()
+    assert panel.output_box.toPlainText() == "ValueError: Capture before Run."
+    panel.close()
 
 
 def test_capture_rows_when_scan_fails_then_status_gets_error_via_scope(
-    module: dict[str, Any], env: NS, monkeypatch: Any
+    module: dict[str, Any], host: Any, monkeypatch: Any
 ) -> None:
-    def refuse(status: Any) -> Any:
+    def fail(status: Any) -> Any:
         raise ValueError("Open a font before scanning.")
 
-    monkeypatch.setitem(module["show"].__globals__, "capture_current", refuse)
-    panel = build(module, env)
-    click(panel, 2)
-    assert panel.status_line.text() == "Open a font before scanning.", (
-        "scan refusal reaches the status"
-    )
-    assert panel.query_namespace is None, "a failed scan leaves no snapshot"
-
-
-def test_destroyed_signal_when_emitted_then_panel_unregistered(
-    module: dict[str, Any], env: NS
-) -> None:
-    panel = build(module, env)
-    panel.destroyed.emit()
-    assert module["_PANELS"] == [], "destroyed panel is unregistered"
-    panel.release_owner()  # second release stays harmless
-    assert module["_PANELS"] == [], "second release is harmless"
-
-
-def test_close_event_when_disconnect_refused_then_ignored_and_kept(
-    module: dict[str, Any], env: NS
-) -> None:
-    panel = build(module, env)
-    panel.scope.refuse = True
-    event = Event()
-    panel.closeEvent(event)
-    assert event.ignored, "close is ignored while disconnect is refused"
-    assert not event.accepted, "a refused close is not accepted"
-    assert not panel.deleted, "the panel is not deleted"
-    assert module["_PANELS"] == [panel], "panel stays registered for a retry"
-    panel.scope.refuse = False
-    event = Event()
-    panel.closeEvent(event)
-    assert event.accepted, "retry close is accepted"
-    assert panel.deleted, "panel is deleted after a clean close"
-    assert module["_PANELS"] == [], "panel is unregistered"
-
-
-def test_show_when_panel_show_fails_then_clean_panel_removed_and_error_raised(
-    module: dict[str, Any], env: NS
-) -> None:
-    class Failing(Widget):
-        show_error = RuntimeError("cannot show")
-
-    with pytest.raises(RuntimeError, match="cannot show"):
-        module["show"](make_qt(Failing), None)
-    assert module["_PANELS"] == [], "a cleanly closed panel must not stay registered"
-
-
-def test_show_when_panel_show_fails_and_disconnect_refused_then_panel_kept(
-    module: dict[str, Any], monkeypatch: Any
-) -> None:
-    class Failing(Widget):
-        show_error = RuntimeError("cannot show")
-
-    qt = make_qt(Failing)
-    install_fly(monkeypatch, qt)
-    monkeypatch.setattr(_cov_support.Scope, "refuse_default", True)
-    with pytest.raises(RuntimeError, match="cannot show"):
-        module["show"](qt, None)
-    (panel,) = module["_PANELS"]
-    assert panel.shown == 2, (
-        "a panel that cannot be torn down is shown again for a Close retry"
-    )
-    assert panel.query_namespace is None, "no snapshot on the retained panel"
+    monkeypatch.setitem(module["show"].__globals__, "capture_current", fail)
+    panel = build(module, host)
+    panel.buttons[1].click()
+    assert panel.status.text() == "Open a font before scanning."
+    assert panel.query_namespace is None, "no partial snapshot"
+    panel.close()
 
 
 def test_main_when_window_available_then_panel_opens(
-    module: dict[str, Any], env: NS
+    module: dict[str, Any], host: Any, monkeypatch: Any
 ) -> None:
+    fly = importlib.import_module("fly")
+    monkeypatch.setattr(fly, "qt", host.qt, raising=False)
+    monkeypatch.setattr(fly, "fl", NS(MainWindow=lambda: None), raising=False)
     module["main"]()
     assert len(module["_PANELS"]) == 1, "main opens exactly one panel"
+    module["_PANELS"][0].close()
 
 
 @pytest.mark.parametrize(

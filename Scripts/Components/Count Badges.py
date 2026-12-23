@@ -38,7 +38,6 @@ from fly.ap.core.scripting import (
     components_dialog_type,
     components_snapshot_refresh,
     components_view_types,
-    show_script_dialog,
 )
 
 QtCore, QtGui = qt.QtCore, qt.QtGui
@@ -161,7 +160,9 @@ def select_in_font(names: list[str]) -> None:
 
 def main() -> Any:
     """Replace and display the complete original owned component inspector."""
-    return show_script_dialog(CountBadges, KEY)
+    from fontlab_python_lessons.script_window import show_task
+
+    return show_task(CountBadges, KEY, TITLE, refresh="refresh", preview=None)
 
 
 if __name__ == "__main__":

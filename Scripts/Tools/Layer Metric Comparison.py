@@ -146,70 +146,58 @@ def checked(text: str) -> str:
 
 
 def show(qt: Any, parent: Any) -> Any:
-    """Open an owned modeless panel; drain callbacks before deletion."""
-    import fly.ap.core.signals.scope as signals
-    import fly.ap.qt.properties as properties
+    """Open the retained comparison window; ``parent`` stays for the original signature."""
+    from fontlab_python_lessons.script_window import show_window
+    from fly.ap.qt.properties import value
+    from fly.ap.ui import FlyWidget, set_help
 
-    gui, core = qt.QtGui, qt.QtCore
+    gui = qt.QtGui
 
-    class Panel(gui.QWidget):
-        """Own inputs, current output and a retryable signal scope."""
+    class Panel(FlyWidget):
+        """The reference choices, the measured table text and a copy of it."""
 
-        def __init__(self) -> None:
-            gui.QWidget.__init__(
-                self,
-                parent,
-                core.Qt.WindowFlags(core.Qt.Tool | core.Qt.WindowStaysOnTopHint),
-            )
-            self.setWindowTitle(TITLE)
-            self.setAttribute(core.Qt.WA_QuitOnClose, False)
-            self.resize(740, 540)
-            self.stack_box = gui.QVBoxLayout(self)
-            self.status_line = gui.QLabel(HELP, self)
-            self.stack_box.addWidget(self.status_line)
-            self.signal_scope = signals.Scope(
-                lambda error: self.status_line.setText(str(error))
-            )
+        big = True
 
-        def build_controls(self) -> None:
-            """Build fallible controls under the outer owned-window cleanup guard."""
+        def build(self) -> None:
+            page = self.add_page("Compare")
             self.input_boxes: list[Any] = []
             for index, (label, initial) in enumerate(FIELDS):
-                self.stack_box.addWidget(gui.QLabel(label, self))
                 if index in CHOICES:
-                    item = gui.QComboBox(self)
+                    item = gui.QComboBox(page.widget)
                     item.addItems(list(CHOICES[index]))
                     item.setCurrentIndex(CHOICES[index].index(initial))
                 else:
-                    item = gui.QLineEdit(self)
+                    item = gui.QLineEdit(page.widget)
                     item.setText(initial)
-                self.stack_box.addWidget(item)
-                self.input_boxes.append(item)
-            self.output_box = gui.QPlainTextEdit(self)
-            self.output_box.setReadOnly(True)
-            self.stack_box.addWidget(self.output_box)
-            for label, action in (
-                ("Refresh Result", self.refresh_output),
-                ("Copy Fresh Result", self.copy_output),
-            ):
-                button = gui.QPushButton(label, self)
-                self.stack_box.addWidget(button)
-                self.signal_scope.connect(
-                    button.clicked, lambda *args, call=action: call()
+                page.add_row(
+                    page.process, label.partition(":")[0], item,
+                    f"{label}. {HELP}", stretch=index not in CHOICES
                 )
-            self.signal_scope.connect(
-                self.destroyed, lambda *args: self.release_owner()
+                self.input_boxes.append(item)
+            self.output_box = gui.QPlainTextEdit(page.widget)
+            self.output_box.setReadOnly(True)
+            set_help(self.output_box, "Comparison", "Each selected layer against the reference.")
+            page.process.addWidget(self.output_box, 1)
+            self.copy_button = gui.QPushButton("Copy Fresh Result", self.widget)
+            set_help(
+                self.copy_button,
+                "Copy Fresh Result",
+                "Measures again and puts the table on the clipboard.",
             )
+            self.connect(self.copy_button.clicked, lambda *args: self.copy_output())
+            self.set_actions(
+                page,
+                refresh=self.refresh_output,
+                more=[self.copy_button],
+                primary=self.copy_button,
+            )
+            self.refresh_output()
 
         def fresh_output(self) -> str:
             """Recapture live input; never export a previous font's result."""
             fields = tuple(
                 checked(
-                    str(
-                        properties.value(
-                            item, "currentText" if index in CHOICES else "text"
-                        )
-                    )
+                    str(value(item, "currentText" if index in CHOICES else "text"))
                 )
                 for index, item in enumerate(self.input_boxes)
             )
@@ -218,12 +206,11 @@ def show(qt: Any, parent: Any) -> Any:
         def refresh_output(self) -> None:
             """Replace the result atomically; clear stale output after a refusal."""
             try:
-                text = self.fresh_output()
-                self.output_box.setPlainText(text)
-                self.status_line.setText("Result refreshed. " + HELP)
+                self.output_box.setPlainText(self.fresh_output())
+                self.set_status("Result refreshed.")
             except (ValueError, RuntimeError, TimeoutError) as error:
                 self.output_box.setPlainText("")
-                self.status_line.setText(str(error))
+                self.set_status(str(error))
 
         def copy_output(self) -> None:
             """Read again before copying a FontLab-consumable proof or table."""
@@ -233,38 +220,19 @@ def show(qt: Any, parent: Any) -> Any:
                     raise ValueError("No matching output to copy.")
                 gui.QApplication.clipboard().setText(text)
                 self.output_box.setPlainText(text)
-                self.status_line.setText("Fresh result copied.")
+                self.set_status("Fresh result copied.")
             except (ValueError, RuntimeError, TimeoutError) as error:
                 self.output_box.setPlainText("")
-                self.status_line.setText(str(error))
+                self.set_status(str(error))
 
-        def release_owner(self) -> None:
-            """Release Python state when the native parent destroys this panel."""
-            self.signal_scope.finish(destroyed=True)
+        def close(self) -> None:
+            super().close()
             if self in _PANELS:
                 _PANELS.remove(self)
 
-        def closeEvent(self, event: Any) -> None:
-            """Retain failed disconnections for a window-Close retry."""
-            if not self.signal_scope.finish():
-                event.ignore()
-                return
-            if self in _PANELS:
-                _PANELS.remove(self)
-            event.accept()
-            self.deleteLater()
-
-    panel = Panel()
+    panel = Panel(TITLE)
     _PANELS.append(panel)
-    try:
-        panel.build_controls()
-        panel.refresh_output()
-        panel.show()
-    except Exception:
-        if panel.signal_scope.finish():
-            _PANELS.remove(panel)
-            panel.deleteLater()
-        raise
+    show_window(panel)
     return panel
 
 

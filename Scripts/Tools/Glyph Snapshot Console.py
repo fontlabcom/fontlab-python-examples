@@ -157,133 +157,102 @@ _PANELS: list[Any] = []
 
 
 def show(qt: Any, parent: Any) -> Any:
-    """Open an owned tool window; use App to fence and disconnect callbacks."""
-    import fly.ap.core.signals.scope as signals
+    """Open the retained console; ``parent`` stays for the original signature."""
+    from fontlab_python_lessons.script_window import show_window
+    from fly.ap.qt.properties import value
+    from fly.ap.ui import FlyWidget, set_help
 
-    gui, core = qt.QtGui, qt.QtCore
+    gui = qt.QtGui
 
-    class Panel(gui.QWidget):
-        """Keep controls and callback references until native cleanup succeeds."""
+    class Panel(FlyWidget):
+        """A query line over a captured snapshot, and its result."""
 
-        def __init__(self) -> None:
-            gui.QWidget.__init__(
-                self,
-                parent,
-                core.Qt.WindowFlags(core.Qt.Tool | core.Qt.WindowStaysOnTopHint),
+        big = True
+
+        def build(self) -> None:
+            page = self.add_page("Console")
+            self.query_namespace: Any = None
+            self.deadline_control = gui.QDoubleSpinBox(page.widget)
+            self.deadline_control.setRange(0.01, 60.0)
+            self.deadline_control.setValue(5.0)
+            page.process_row(
+                "Query deadline (s)",
+                self.deadline_control,
+                "A query stops after this time. It stops Python code only.",
             )
-            self.setWindowTitle(TITLE)
-            self.setAttribute(core.Qt.WA_QuitOnClose, False)
-            self.resize(700, 500)
-            self.box = gui.QVBoxLayout(self)
-            self.box.setContentsMargins(16, 16, 16, 16)
-            self.box.setSpacing(8)
-            self.status_line = gui.QLabel(HELP, self)
-            self.status_line.setWordWrap(True)
-            self.box.addWidget(self.status_line)
-            self.scope = signals.Scope(
-                lambda error: self.status_line.setText(str(error))
-            )
-            self.scope.connect(self.destroyed, lambda *args: self.release_owner())
+            self.query_entry = gui.QLineEdit(page.widget)
+            self.query_entry.setText("len(glyphs)")
+            set_help(self.query_entry, "Query", "Python over glyphs: name, unicode, modified.")
+            self.connect(self.query_entry.returnPressed, self.run_query)
+            page.process.addWidget(self.query_entry)
+            self.output_box = gui.QPlainTextEdit(page.widget)
+            self.output_box.setReadOnly(True)
+            set_help(self.output_box, "Result", HELP)
+            page.process.addWidget(self.output_box, 1)
+            self.buttons = [
+                self.button("Clear Snapshot", self.stop_query, "Drops the captured data."),
+                self.button("Capture / Reset", self.capture_rows, "Reads the font again."),
+                self.button("Run Trusted Python", self.run_query, "Runs the query line."),
+            ]
+            self.set_actions(page, more=self.buttons, primary=self.buttons[-1])
+            self.set_status("Capture current-font data, then query glyphs.")
 
-        def add_button(self, text: str, action: Any) -> None:
-            """Wrap signal arguments; never connect a native slot directly."""
-            button = gui.QPushButton(text, self)
-            self.box.addWidget(button)
-            self.scope.connect(button.clicked, lambda *args: action())
+        def button(self, label: str, action: Any, text: str) -> Any:
+            """One button for the action bar."""
+            button = gui.QPushButton(label, self.widget)
+            set_help(button, label, text)
+            self.connect(button.clicked, lambda *args: self.perform(action))
+            return button
 
-        def release_owner(self) -> None:
-            """Drop Python references when FontLab destroys the native parent."""
-            self.scope.finish(destroyed=True)
-            if self in _PANELS:
-                _PANELS.remove(self)
-
-        def closeEvent(self, event: Any) -> None:
-            """Stop owned work and disconnect before scheduling native deletion."""
-            self.stop_owned()
-            if not self.scope.finish():
-                event.ignore()
-                return
-            if self in _PANELS:
-                _PANELS.remove(self)
-            event.accept()
-            self.deleteLater()
+        def perform(self, action: Any) -> None:
+            try:
+                action()
+            except (ValueError, RuntimeError, TimeoutError, UnicodeError, OSError) as error:
+                self.set_status(str(error))
 
         def stop_owned(self) -> None:
-            """Discard the detached query data; no timer remains to stop."""
             self.query_namespace = None
 
         def capture_rows(self) -> None:
-            """Replace old output with one complete current-font snapshot."""
+            """Replace the namespace with a fresh snapshot."""
             self.stop_owned()
             self.output_box.setPlainText("")
             self.query_namespace = snapshot_namespace(
-                tuple(capture_current(self.status_line).rows)
+                tuple(capture_current(self.status).rows)
             )
             count = len(self.query_namespace["glyphs"])
-            self.status_line.setText(
-                f"Ready: {count} glyphs. Capture resets variables."
-            )
+            self.set_status(f"Ready: {count} glyphs. Capture resets variables.")
 
         def stop_query(self) -> None:
-            """Discard the snapshot; query execution has its own trace deadline."""
             self.stop_owned()
             self.output_box.setPlainText("")
-            self.status_line.setText("Snapshot cleared. Capture again before Run.")
+            self.set_status("Snapshot cleared. Capture again before Run.")
 
         def run_query(self) -> None:
-            """Show Python failures, including a deadline timeout, in the output."""
-            import fly.ap.qt.properties as properties
-
+            """Run the line in the snapshot; errors go to the result box."""
             self.output_box.setPlainText("")
             try:
                 if self.query_namespace is None:
                     raise ValueError("Capture before Run.")
-                source = str(properties.value(self.query_entry, "text"))
-                seconds = float(properties.value(self.deadline_control, "value"))
+                source = str(value(self.query_entry, "text"))
+                seconds = float(value(self.deadline_control, "value"))
                 result = evaluate(source, self.query_namespace, seconds)
             except Exception as error:  # noqa: BLE001 - trusted console boundary
                 self.output_box.setPlainText(f"{type(error).__name__}: {error}")
-                self.status_line.setText(
-                    "Query failed. Correct the input or adjust its deadline."
-                )
+                self.set_status("Query failed. Correct the input or adjust its deadline.")
                 return
             self.output_box.setPlainText(result)
-            self.status_line.setText(
-                "Result from the captured snapshot. Capture after font edits."
-            )
+            self.set_status("Result from the captured snapshot. Capture after font edits.")
 
-    panel = Panel()
+        def close(self) -> None:
+            self.query_namespace = None
+            super().close()
+            if self in _PANELS:
+                _PANELS.remove(self)
+
+    panel = Panel(TITLE, package=lambda: True)  # the script checks the font itself
     _PANELS.append(panel)
-    try:
-        panel.query_namespace = None
-        panel.box.addWidget(
-            gui.QLabel("Query deadline (seconds; Python events only)", panel)
-        )
-        panel.deadline_control = gui.QDoubleSpinBox(panel)
-        panel.deadline_control.setRange(0.01, 60.0)
-        panel.deadline_control.setValue(5.0)
-        panel.box.addWidget(panel.deadline_control)
-        panel.query_entry = gui.QLineEdit(panel)
-        panel.query_entry.setText("len(glyphs)")
-        panel.scope.connect(
-            panel.query_entry.returnPressed, lambda *args: panel.run_query()
-        )
-        panel.box.addWidget(panel.query_entry)
-        panel.output_box = gui.QPlainTextEdit(panel)
-        panel.output_box.setReadOnly(True)
-        panel.box.addWidget(panel.output_box)
-        panel.add_button("Capture / Reset Namespace", panel.capture_rows)
-        panel.add_button("Run Trusted Python", panel.run_query)
-        panel.add_button("Clear Snapshot", panel.stop_query)
-        panel.show()
-    except Exception:
-        panel.stop_owned()
-        if panel.scope.finish():
-            _PANELS.remove(panel)
-            panel.deleteLater()
-        else:
-            panel.show()
-        raise
+    show_window(panel)
     return panel
 
 
