@@ -87,7 +87,7 @@ def test_install_floor_covers_viewers_and_copy_layers_from_font() -> None:
         "fontlab-install"
     ]["dependencies"]
     (copy_floor,) = _floors("Scripts/Tools/Copy Layers From Font.py")
-    assert copy_floor == "1.2.44"
+    assert copy_floor == "1.2.45"
     assert f"fontlab-fontlabapp>={copy_floor}" in dependencies
     assert _version(copy_floor) >= _version(DECIDED_FLOOR)
 

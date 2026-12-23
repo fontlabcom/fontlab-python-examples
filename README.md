@@ -30,7 +30,7 @@ to Examples. If the installer reports a conflict with Scriptmix, update
 Scriptmix and open this `install.vfpy` again.
 
 Use FontLab's embedded Python 3.11 and supplied PythonQt. For the full menu,
-install `fontlab-fly>=1.3.0`, `fontlab-fontlabapp>=1.2.44` and
+install `fontlab-fly>=1.3.0`, `fontlab-fontlabapp>=1.2.45` and
 `fontlab-python-lessons`.
 Copy Layers From Font uses App’s Mask mode to copy outlines into embedded
 masks while preserving the foreground, anchors and width.

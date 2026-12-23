@@ -42,5 +42,5 @@ name = "fontlab-python-lessons" # the record the lessons package reads its versi
 packages = ["lessons/src/fontlab_python_lessons"]
 dependencies = [
   "fontlab-fly>=1.3.0",
-  "fontlab-fontlabapp>=1.2.44",
+  "fontlab-fontlabapp>=1.2.45",
 ] # not the docs toolchain above

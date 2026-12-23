@@ -22,7 +22,7 @@ master renames and keeps existing suffix names. New names cannot contain @ or # 
 begin with |temp|, mask, img. or bw.. Capture allows 3 seconds plus
 one second per selected glyph/mapping; a timeout refuses the whole preview.
 Apply rechecks the displayed plan. Partial failures direct
-you to Edit > Undo. Setup: FontLab 9, Python 3.11, Fly, App>=1.2.44.
+you to Edit > Undo. Setup: FontLab 9, Python 3.11, Fly, App>=1.2.45.
 Independent behaviour rewrite of TR-CopyLayers.py, Vassil Kateliev / Karandash
 Type Foundry, kateliev/TypeRig, MPL-2.0. https://github.com/kateliev/TypeRig
 No upstream code, comments or assets copied. Implementation: Apache-2.0.
