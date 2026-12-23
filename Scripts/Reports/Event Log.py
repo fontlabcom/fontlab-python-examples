@@ -37,6 +37,7 @@ import os
 import time
 from typing import Any
 
+import fly.ap.core.scripting as scripting
 from fly import ap, qt
 
 fontlab = ap.fontlab
@@ -186,7 +187,7 @@ class EventLog(QtGui.QDialog):
 
     def _connect(self, signal: Any, slot: Any) -> None:
         """Connect through the shared guarded native lifecycle."""
-        ap.core.scripting.connect_guarded(self, signal, slot)
+        scripting.connect_guarded(self, signal, slot)
 
     def _listen(self, items: Any, name: str, slot: Any) -> None:
         signal = getattr(items, name, None)
@@ -222,12 +223,12 @@ class EventLog(QtGui.QDialog):
     def closeEvent(self, event: Any) -> None:
         """Stop logging and release every connection."""
         self.say(f"{TITLE} stopped")
-        ap.core.scripting.close_script_dialog(self, event, KEY, timers=(self.timer,))
+        scripting.close_script_dialog(self, event, KEY, timers=(self.timer,))
 
 
 def main() -> Any:
     """Show the logging panel; closing it stops the log."""
-    return ap.core.scripting.show_script_dialog(EventLog, KEY)
+    return scripting.show_script_dialog(EventLog, KEY)
 
 
 if __name__ == "__main__":

@@ -4,6 +4,8 @@
 import ast
 import os
 import runpy
+import subprocess
+import sys
 from importlib import import_module
 from pathlib import Path
 from types import ModuleType, SimpleNamespace
@@ -212,3 +214,45 @@ def test_panel_builds_under_its_own_registry_key(monkeypatch, path, key, capsys)
         runpy.run_path(str(SCRIPTS / f"{path}.py"), run_name="__main__")
         assert scripting.canvas_rsb_dialog_type.call_count == 2
         assert scripting.show_script_dialog.call_args_list == [call(Dialog, key)] * 2
+
+
+FRESH = """
+import runpy, sys
+from types import ModuleType
+from unittest.mock import MagicMock, Mock
+
+class Dialog:
+    def __init__(self, parent=None):
+        self.setWindowTitle = Mock()
+
+gui, core = MagicMock(QDialog=Dialog), MagicMock()
+gui.QApplication.instance().allWidgets.return_value = []
+native = MagicMock()
+native.flWorkspace.instance().currentPackage = None
+qt = ModuleType("PythonQt")
+qt.QtGui, qt.QtCore = gui, core
+sys.modules.update({"PythonQt": qt, "PythonQt.QtGui": gui, "PythonQt.QtCore": core,
+                    "fontlab": native, "fontgate": MagicMock()})
+menu = runpy.run_path(sys.argv[1])
+real = menu["ap"].core.scripting  # do not import it here: that would hide a missing import
+shown = []
+real.show_script_dialog = lambda panel, key: shown.append((panel(None), key))
+real.connect_guarded = lambda *args: None
+menu["main"]()
+print("opened", shown[0][1])
+"""
+
+
+def test_event_log_opens_in_a_fresh_process():
+    """No other script has loaded the App helpers yet."""
+    siblings = SCRIPTS.parents[1]
+    paths = [siblings / f"fontlab-{name}/src" for name in ("fly", "fontlabapp")]
+    done = subprocess.run(
+        [sys.executable, "-c", FRESH, str(SCRIPTS / "Reports/Event Log.py")],
+        env={**os.environ, "PYTHONPATH": os.pathsep.join(map(str, paths))},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert done.returncode == 0, done.stderr
+    assert "opened report_event_log" in done.stdout
