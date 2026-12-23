@@ -2,6 +2,23 @@
 this_file: WORK.md
 ---
 
+## 2026-12-23 — Issue 280 T14b
+
+Checked all 216 menu scripts for `getMaskLayer`, `removeLayer` and
+`isMaskLayer`. **Tools / Copy Layers From Font** was the only match.
+It now opens App's shared teaching panel through Fly. Mask mode copies
+outlines into new and existing embedded masks, keeps foreground anchors
+and width, and refuses separate service masks. No other hits appeared in
+`examples/` or the Lessons runtime.
+
+Three of the six new behavior tests failed with the old script. With
+App `84b21de`, all six plus four floor checks passed. The full offscreen
+PySide6 6.12.1 suite went from 559 to 565 passes. The same 14 GetGo tests
+failed in both runs. The menu installer requires App 1.2.44. Standalone
+Lessons and the two viewer scripts retain their own lower requirements.
+Ruff 0.14.10 passed on changed Python files. Native Undo, Redo and saved
+fonts were not tested.
+
 ## 2026-12-23 — Issue 280 T11
 
 The 31 Scriptmix inventory rows add 28 menus. The existing Tools finder and

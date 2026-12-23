@@ -2,6 +2,14 @@
 this_file: CHANGELOG.md
 ---
 
+## 2026-12-23 — Issue 280 T14b — Copy Layers From Font
+
+- Mask mode now uses App's shared panel for FontLab 9.2 embedded masks.
+  Copying outlines preserves the destination foreground, anchors and width.
+  Separate service masks stay untouched.
+- Raised the menu installer requirement to App 1.2.44. Ten focused checks
+  passed. The [full suite](WORK.md) retained its 14 known failures.
+
 ## 2026-12-23 — Scriptmix teaching examples
 
 - Added 28 scripts including 18 Font UI Lab examples. The catalogue now lists

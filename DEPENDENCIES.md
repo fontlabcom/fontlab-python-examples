@@ -20,7 +20,7 @@ release or native installation acceptance is claimed. No additional runtime depe
 | FontLab                | 9, embedded Python 3.11 arm64                                    | Runs the menu scripts.                                                                     |
 | PythonQt               | Supplied with FontLab                                            | Uses the host widgets and existing application instance.                                   |
 | fontlab-fly            | 1.3.0 for Lessons                                                | Exposes App through `fly.ap` and canonical Pens through `fly.pens`.                        |
-| fontlab-fontlabapp     | 0.2.26.dev0 for Lessons; each menu's Setup line can require more | Supplies font access, UI ownership, models and edit helpers.                               |
+| fontlab-fontlabapp     | 1.2.44 for the menu including Copy Layers From Font, 0.2.26.dev0 for standalone Lessons | Supplies font access, UI ownership, models and edit helpers.                               |
 | fontlab-python-lessons | No numeric floor declared by the menus                           | Supplies the sixteen packaged Models, Forms and GetGo entrypoints, form and font fixtures. |
 | fonttools              | 4.59, optional Lessons extra                                     | Supplies binary-font export operations.                                                    |
 

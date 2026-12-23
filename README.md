@@ -22,7 +22,9 @@ to install the packages and menu scripts; it installs Instamix first if needed.
 Restart FontLab after installation.
 
 Use FontLab's embedded Python 3.11 arm64 and supplied PythonQt, with
-`fontlab-fly`, `fontlab-fontlabapp` and `fontlab-python-lessons` installed.
+`fontlab-fly`, `fontlab-fontlabapp>=1.2.44` and `fontlab-python-lessons` installed.
+Copy Layers From Font uses App’s Mask mode to copy outlines into embedded
+masks while preserving the foreground, anchors and width.
 Each script's Setup text states any additional requirements. The Lessons
 `fonttools` extra is needed for pen and export lessons.
 

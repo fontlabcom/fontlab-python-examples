@@ -82,21 +82,14 @@ def test_viewers_when_compared_then_they_state_the_same_app_floor() -> None:
     assert plain == bounded, f"viewer App floors differ: {plain} vs {bounded}"
 
 
-def test_decided_floor_when_compared_with_pyproject_then_it_is_not_below_the_install_floor() -> (
-    None
-):
+def test_install_floor_covers_viewers_and_copy_layers_from_font() -> None:
     dependencies = tomllib.loads((ROOT / "pyproject.toml").read_text())["tool"][
         "fontlab-install"
     ]["dependencies"]
-    package = next(
-        dep.split(">=", 1)[1]
-        for dep in dependencies
-        if dep.startswith("fontlab-fontlabapp>=")
-    )
-    floor = DECIDED_FLOOR
-    assert _version(floor) >= _version(package), (
-        f"decided floor App>={floor} is below the [tool.fontlab-install] App>={package}"
-    )
+    (copy_floor,) = _floors("Scripts/Tools/Copy Layers From Font.py")
+    assert copy_floor == "1.2.44"
+    assert f"fontlab-fontlabapp>={copy_floor}" in dependencies
+    assert _version(copy_floor) >= _version(DECIDED_FLOOR)
 
 
 def test_decided_floor_when_compared_with_app_tags_then_it_is_the_oldest_release_with_every_api() -> (
