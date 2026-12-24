@@ -5,7 +5,7 @@ this_file: src_docs/md/slider-spacing-offsets.md
 # Preview spacing offsets
 
 Open a font, select glyph layers and run **Widgets > Glyph Spacing Offset** or
-**Glyph Spacing Offset - Stacked** with matching Fly and App0.2.95.dev0.
+**Glyph Spacing Offset - Stacked** with Fly and App 1.2.45 or later.
 The result lists every captured occurrence, including repeated editor slots.
 Moving ink by an offset increases the geometric left margin and decreases the
 right margin while preserving advance. This is a local comparison; no font is edited.

@@ -31,21 +31,18 @@ The distribution is `fontlab-python-lessons`; import `fontlab_python_lessons`.
 | GetGo Fonts > GetGo - Compare Two Real Fonts         | Compare names and widths using each font's own UPM.                                |
 
 The three model/form lessons use the current font. GetGo lessons use packaged
-fixtures, not the current font. All99licensed fonts, the source manifest and
+fixtures, not the current font. All 99 licensed fonts, the source manifest and
 license texts ship beside the GetGo modules. No rescued directory is needed.
 
-## Install the matched candidate packages
+## Install
 
-The current candidate requires `fontlab-fontlabapp>=0.2.26.dev0` and
-`fontlab-fly>=0.2.1`. Older App0.2.22/0.2.23 releases lack the reports API needed
-by GetGo. App0.2.26.dev0 and Lessons1.0.4.dev0 are unpublished development
-candidates. Review and native acceptance must precede release or normal use.
+Open `install.vfpy` of the repository in FontLab 9 and restart FontLab. It
+installs this package from the checkout; the package is not on PyPI. It
+requires `fontlab-fontlabapp>=1.2.45` and `fontlab-fly>=1.3.0`. The repository
+README says what to do while PyPI has an older App. The outline pen and binary
+export lessons also need FontTools 4.59 or later.
 
-Use a matched, reviewed wheel collection. Some FontLab packages are supplied as
-checkout builds or GitHub artifacts; do not assume a plain PyPI install resolves
-all dependencies. The verified candidate collection includes App, Lessons, Fly,
-Echopy, pythonqtside, TypeRig, Fontport and Glyport. Record source revisions and
-wheel hashes. Install FontTools for pen/export lessons:
+To check wheels that you built yourself, put them in `wheelhouse/` and run:
 
 ```sh
 uv venv --python cpython-3.11-macos-aarch64-none .venv-install-check
@@ -55,7 +52,7 @@ uv pip check --python .venv-install-check/bin/python
 ```
 
 These commands create a disposable external install check. They do not install
-into FontLab or launch native panels. Use Python3.11 and the host architecture
+into FontLab or launch native panels. Use Python 3.11 and the host architecture
 for FontLab installations. FontLab supplies PythonQt itself; PySide6/PyQt are
 not runtime requirements and must not be installed as alternate host bindings.
 

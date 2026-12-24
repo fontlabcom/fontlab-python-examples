@@ -27,4 +27,4 @@ time-only instant formats remain present and the full cutoff is shown.
 Refresh replaces the complete capture while keeping all local controls. Failed
 capture clears stale results. Both panels are nonmodal; Close/Escape releases
 owned callbacks. Reopening replaces only the matching profile. Use Python3.11,
-Fly and App>=0.2.90.dev0.
+Fly and App 1.2.45 or later.

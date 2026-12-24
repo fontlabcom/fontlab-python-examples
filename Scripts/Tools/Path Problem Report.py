@@ -12,7 +12,8 @@ Small extents use node coordinates, including control points, in shape space.
 They are a diagnostic heuristic, not exact curve bounds. The report does not
 flatten components. Missing master layers are listed separately. No font data
 changes. Use Select glyphs with findings after activating the Font window.
-Scriptmix Reports > Open Contours is the master-wide variant that selects glyphs.
+Scriptmix Reports > Geometry Audit > Open Contours is the master-wide variant
+that selects glyphs.
 This tool adds a combined checklist and complete JSON export for build checks.
 Scanning runs in small UI-thread steps; Cancel discards the entire unfinished
 report. Font, master, glyph order and modification-date changes reject the scan.

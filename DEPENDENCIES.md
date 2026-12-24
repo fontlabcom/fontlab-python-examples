@@ -10,11 +10,6 @@ Only conditional installer requirements use `packaging==26.3` in an external uv-
 
 # Dependencies
 
-The 2026-11-01 priority-message candidate requires App
-`qt_dialogs.run_standard_message_box`. App .152 does not contain this helper.
-The matching development build is `0.2.26.dev153+g44a0d90da`. Package-index
-release and native installation were unverified for that build. No additional runtime dependency is added.
-
 ## FontLab menus
 
 | Package or runtime     | Version floor                                                    | Purpose                                                                                    |
@@ -22,7 +17,7 @@ release and native installation were unverified for that build. No additional ru
 | FontLab                | 9, embedded Python 3.11                                          | Runs the menu scripts.                                                                     |
 | PythonQt               | Supplied with FontLab                                            | Uses the host widgets and existing application instance.                                   |
 | fontlab-fly            | 1.3.0 for the menu installer and Lessons                         | Exposes App through `fly.ap` and canonical Pens through `fly.pens`.                        |
-| fontlab-fontlabapp     | 1.2.45 for the menu including Copy Layers From Font, 0.2.26.dev0 for standalone Lessons | Supplies font access, UI ownership, models and edit helpers.                               |
+| fontlab-fontlabapp     | 1.2.45 for the menu installer and Lessons | Supplies font access, UI ownership, models and edit helpers.                               |
 | fontlab-python-lessons | No numeric floor declared by the menus                           | Supplies the sixteen packaged Models, Forms and GetGo entrypoints, form and font fixtures. |
 | fonttools              | 4.59, optional Lessons extra                                     | Supplies binary-font export operations.                                                    |
 

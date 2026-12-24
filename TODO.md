@@ -2,25 +2,24 @@
 this_file: TODO.md
 ---
 
-- [ ] Reconcile the sixteen remaining WP10 lab destinations with App/Scriptmix/Fly and check migrated profiles against their original controls, behavior and provenance.
-- [ ] Verify all sixteen packaged Lessons entrypoints, stale installed menus and WP11 catalogue routes against the installed cohort and immutable source links.
-- [ ] Qualify the Issue 271 released installer on macOS and Windows under the serialized guard and verify preservation of owner files.
-- [ ] Install the released Task 7 runtime cohort in FontLab 9, record versions and import paths, and live-test its examples.
-- [ ] After D43 admission, qualify Issue 255 released Lessons workflows and the three outer examples across native lifecycle, history and save/reopen.
-- [ ] Qualify the thirteen GetGo workflows, reconcile their historical catalogue entries, and rerun the corpus and variable exports when corrected VFJs arrive.
-- [ ] Qualify the nine WP09 labs and 51 profiles in FontLab PythonQt under WP12, including Unicode/IME, model identity and refused Close.
-- [ ] Qualify Tasks 6/6b restored menus and installed helpers in FontLab, including network, hardware GL, model/view behavior, editor persistence and desktop integration.
-- [ ] Repair panel and shared-launcher lifetime gaps and verify native dock, Tool and priority-message behavior across windows, fonts and applications.
-- [ ] Verify standalone Node Table refresh after native Undo/Redo, selection side effects, exact rows and save/reopen on glyph b.
-- [ ] Qualify fractional coordinate rounding for both stem writers across Apply/Undo/Redo and save/reopen, including ordinary-layer roles and topology.
-- [ ] Qualify remaining metadata, contour, kerning and layer writers against complete fonts and unchanged cross-font sources.
-- [ ] Verify Copy Layers From Font Mask mode in installed FontLab 9.2, including refusal of service masks, foreground preservation, Undo/Redo and save/reopen.
-- [ ] Add targeted App auto-layer refusal for kerning imports and check that repeated whole-font scans are gone.
-- [ ] Qualify the App route-A zone writer on the current tuple, including all-master history, refusals, tags/locks and saved/reopened font preservation.
-- [ ] Rerun the exact Task 6b uv gate and current core, Lessons, dependent and per-module coverage checks on the reviewed tuple, including refusal reporting and ordinary wheel/sdist installs.
-- [ ] Reconcile the asset inventories with the docs lock, including the mismatched lock digest, pass the strict build and docs suite, and verify the generated catalogue and immutable source links.
-- [ ] Correct the Scriptmix Open Contours path in the Path Problem Report source description and check that it survives catalogue generation.
-- [ ] Complete independent privacy, notices, transitive licence and source-availability review. Verify Pages settings and check accessibility, light theme and routes on the published site.
-- [ ] Verify main CI and the 1.2.14 GitHub release.
-- [ ] Reconcile concurrent changes and consumers, obtain independent review, run the applicable delivery gates and verify the remote head and CI.
-- [ ] After qualified main integration, inventory branches and files, preserve unique work and remove only proven stale items.
+Items for the Lessons package are in [lessons/TODO.md](lessons/TODO.md). "Full check" means: previews and refusals, Undo and Redo, and the saved and reopened font.
+
+- [ ] After App 1.2.45 or later is on PyPI, install Scriptmix and then Examples in a clean FontLab on macOS and Windows. Check versions, import paths and that your own files stay.
+- [ ] Look for old menu entries of earlier installations, and open all sixteen packaged Lessons entries.
+- [ ] Open all 216 scripts in FontLab 9.2 with the new windows and press their buttons, in both themes and with FontLab for Windows.
+- [ ] Check network, sockets, hardware OpenGL, screen capture, tray, drag and drop, printing and opening files on the desktop in FontLab.
+- [ ] Check the nine Labs and their 51 profiles in FontLab: previews, sorting and filtering, Unicode and input methods, model identity, and Close with unsaved text.
+- [ ] Compare the sixteen remaining Lab destinations with the controls, behaviour and credits of the original examples.
+- [ ] Check window order, docks and messages with several windows, fonts and applications. Repair windows that outlive their owner or lose a shared launcher.
+- [ ] Node Table: check refresh after Undo and Redo, selection, exact rows and reopening on the glyph b.
+- [ ] Both stem scripts: check fractional coordinates and rounding with Undo, Redo and reopening, also on ordinary layers.
+- [ ] Copy Layers From Font: full check of Mask mode in FontLab 9.2, with separate service masks and an unchanged foreground.
+- [ ] Zones: check the App writer with all masters, refusals, tags, locks and the reopened font.
+- [ ] Full check of the other scripts that change metadata, contours, kerning and layers. The source font of a copy must not change.
+- [ ] Kerning import: refuse automatic layers in App without scanning the whole font again.
+- [ ] Repeat the export checks of the thirteen GetGo lessons when corrected VFJ files arrive.
+- [ ] Path Problem Report: the description names "Reports > Open Contours" of Scriptmix. The place is now Reports > Geometry Audit > Open Contours. Correct the script and build the catalogue again.
+- [ ] Update the lock digest and the inventory in `src_docs/md/assets/current-docs-inventory.json`; it does not match `src_docs/requirements.txt`.
+- [ ] Finish the review of notices, browser licences and source availability. Check accessibility, light theme and routes of the published site.
+- [ ] Remove old remote branches after a check that their work is in `main` or saved.
+- [ ] Kerning Proof Workbench: its help text names a Reload action. Check in FontLab which button does this, then correct the text.

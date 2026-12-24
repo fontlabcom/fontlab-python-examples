@@ -2,28 +2,24 @@
 this_file: PLAN.md
 ---
 
-## Consolidated labs and Lessons menus
+Examples teach how to script FontLab. General UI and native helpers belong in App, fontParts and UFO code in Fontport, Glyphs.app code in Glyport, and tools for daily work in Scriptmix. Single checks are in [TODO.md](TODO.md); the plan for the Lessons package is in [lessons/PLAN.md](lessons/PLAN.md).
 
-Prioritize usable labs and Lessons entrypoints. For WP10, reconcile the sixteen remaining destinations in the 100-source/25-lab map with the current App, Scriptmix and Fly providers. Review the useful tabs and route tests from b803727, dc169b0 and f189fe2 against the current routes, including GetGo manifest encoding and editor refusal. Compare each migrated profile with its original controls and behavior. Preserve original lesson, rescue-source and destination hashes and licence notices. General UI and native helpers belong in App, fontParts/UFO in Fontport and Glyphs.app compatibility in Glyport. Menus use Fly.
+## 1. Release and clean installation
 
-For WP11, verify the sixteen packaged Lessons entrypoints and inventory stale menus after installing the matching artifacts. Remove only proven obsolete installed copies. Keep historical catalogue routes and redirects, and link each current script to a containing commit with identical bytes.
+Publish App and Scriptmix first. Then install Examples in a clean FontLab 9.2 on macOS and Windows. The new windows have been checked in part, from source, on macOS, in the dark theme.
 
-## Installed and native qualification
+## 2. Examples in FontLab
 
-- **Issue 271 and Task 7.** Test the released installer on macOS and Windows with the serialized host guard available. Verify owner-file preservation. Install the released, matching Task 7 runtime packages in FontLab 9, record their versions and import paths, and exercise the corresponding examples.
-- **Issue 255 and GetGo.** After D43 recovery and admission, qualify released Lessons and the three separately published outer examples in FontLab. Check lifecycle, history and saved/reopened fonts. Exercise all thirteen GetGo workflows before reconciling historical catalogue entries. When corrected VFJs arrive, refresh hashes and manifests and rerun the corpus and variable exports. See [Lessons plan](lessons/PLAN.md).
-- **WP12.** Qualify the nine WP09 labs and 51 profiles in FontLab PythonQt. Cover previews, property getters, sorting/filtering identity, Unicode/IME, deferred MIME, model notifications, read-only/editable behavior and dock-refused Close.
-- **Tasks 6 and 6b.** Exercise the restored menus, including the 66 Task 6b restorations, with the installed Lessons helper. Check callbacks, worker cancellation, stale/error states, Close/reopen and saved editor files. Exercise XMLPatterns, sockets, screen capture, tray, drag-and-drop and hardware OpenGL. Check models, calendars, filters, completers, numeric controls, elastic graphs and spacing worksheets. Check Character Map drawing/copy, Find Files dialogs and desktop opening, and native image printing.
-- **Window ownership and priority.** Repair the remaining constructor/parent-death and shared-launcher disconnect gaps. Preserve controls, unsaved drafts and the exact owner after failed Close. Qualify the 27 Tool panels, embedded show routes, shared priority messages and Lessons/GetGo delegation with the matching App. Check dock refusal/retry and floating/modal/child behavior across Font/Glyph windows, four open fonts and another application.
-- **Node Table.** The App tab follows native Undo/Redo (0450641). Check the standalone menu on the installed cohort. On an owned copy, open glyph b without FL.fl setters, compare the rows with its nodes, edit, Undo and Redo, and check selection restoration with fresh wrappers. Determine whether writing \_\_smart_selected queues a change or persists after save/reopen.
-- **Stem writers.** Beyond the verified Scale With Stem Compensation layer creation/refusals and Stem Blend integer snap, check fractional read-back in both writers with coordinate rounding enabled. Exercise Apply, Undo, Redo and save/reopen, including drift beyond the current tolerance. Verify ordinary layer roles and topology.
-- **Other writers.** Qualify metadata, contour, kerning and remaining layer writes across repeated edits, Apply/Undo/Redo and save/reopen. Compare complete fonts, modification dates and cross-font sources. Add targeted App auto-layer refusal to avoid repeated whole-font scans during kerning imports. Qualify App’s route-A zone writer on the matched tuple with all masters staged as one history action, row/Font-window refusals, tags and locks. Keep the serializer ABI and D31 zone/master lane held. Native Font Info > Zones remains available.
-- **Copy Layers From Font.** Check embedded mask copying in installed FontLab 9.2. Verify foreground preservation, refusal of separate service masks, Undo/Redo and save/reopen.
+Open every script and use its controls. Start with the Labs, the Lessons entries and Font UI Lab, because they use the most App widgets. Then check the examples that need a network, hardware OpenGL or the desktop, and the order and lifetime of windows. Repair shared faults in App or in the lessons helpers, not in single scripts.
 
-## Checks, delivery and public site
+## 3. Examples that change fonts
 
-Use focused smoke and regression checks while implementing features. For delivery, rerun the exact Task 6b uv gate on arm64 Python 3.11, the current core and offscreen Lessons suites, affected provider tests and the 80% gate for each complete changed production module. Re-review refusal reporting against actual provider pins and check clean, ordinary wheel and sdist installations separately from native qualification.
+Compare the whole font before and after, over repeated edits, Undo, Redo, saving and reopening. Start with the stem scripts, Copy Layers From Font, zones and the kerning import. The serializer format and the zone and master work reserved by decision D31 stay on hold. Font Info > Zones in FontLab is available.
 
-Use the Python 3.13 hash-locked docs environment. Reconcile the asset inventories with the docs lock, including its recorded digest, then run the strict build and docs suite and verify the committed output. Preserve the full catalogue, immutable source links and authored Lessons guides. Correct the Scriptmix Open Contours path in the Path Problem Report source description and verify the generated page. Independently review privacy, primary-source notices, transitive browser licences and source availability, including the English payload and omission of the 35 unused language helpers. Check accessibility, light theme, historical and current routes, exact main CI and Pages settings. Verify the [published site](https://code.fontlab.com/fontlab-python-examples/) and the 1.2.14 GitHub release. Issue 123 remains paused.
+## 4. Labs and originals
 
-Reconcile concurrent source and all callers before main integration. Obtain independent review, run the applicable repository gates and hooks, and verify the remote head and CI. After qualified integration, inventory obsolete branches and files against current worktree attachments and preserve recoverable unique work before cleanup.
+Finish the comparison of the sixteen remaining Lab destinations with their original examples. Keep the hashes and licences of all sources. When corrected VFJ files arrive, update the GetGo hashes and exports. Issue 123 stays paused.
+
+## 5. Documentation and licences
+
+Bring the package inventory of the site in line with its lock file, and finish the review of notices and browser licences.

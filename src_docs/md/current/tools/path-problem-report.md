@@ -18,7 +18,7 @@ Small extents use node coordinates, including control points, in shape space.
 They are a diagnostic heuristic, not exact curve bounds. The report does not
 flatten components. Missing master layers are listed separately. No font data
 changes. Use Select glyphs with findings after activating the Font window.
-Scriptmix Reports > Open Contours is the master-wide variant that selects glyphs.
+Scriptmix Reports > Geometry Audit > Open Contours is the master-wide variant that selects glyphs.
 This tool adds a combined checklist and complete JSON export for build checks.
 Scanning runs in small UI-thread steps; Cancel discards the entire unfinished
 report. Font, master, glyph order and modification-date changes reject the scan.
@@ -33,6 +33,6 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 ## Source identity
 
-SHA256: `cf253c481230afd684a7e477c975504a4c0374fc435b01b567f5bcfb0abcb90a`
+SHA256: `f96474b586f8d97fb2244bb793f53820467cab3eac11f48455600d1626b22a51`
 
-[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Tools/Path%20Problem%20Report.py)
+Local source: `Scripts/Tools/Path Problem Report.py`. These bytes are uncommitted; no immutable source link is available.

@@ -7,7 +7,7 @@ this_file: src_docs/md/spacing-worksheets.md
 Compare four spacing recipes with the selected glyph-layer advances. The
 worksheet shows candidates. It does not apply them to a font.
 
-Use FontLab 9, Python 3.11, Fly and `fontlab-fontlabapp>=0.2.70.dev0` artifacts. Install prerequisites yourself in
+Use FontLab 9, Python 3.11, Fly and App 1.2.45 or later. Install prerequisites yourself in
 your intended environment. These scripts never install packages.
 
 ## Open and edit

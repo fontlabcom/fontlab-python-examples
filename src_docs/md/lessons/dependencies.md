@@ -13,6 +13,6 @@ Git. Tests use pytest, coverage.py, offscreen PySide6 and FontTools in an extern
 environment. PySide6 is a test dependency only. The historical launcher stays
 separate and is exercised without copying it into the new distribution.
 
-GetGo reports require App>=0.2.26.dev0 (unreleased candidate API) through Fly.
+The package requires App 1.2.45 or later and Fly 1.3.0 or later.
 Optional fonttools>=4.59 supplies standard pens and subset export/readback.
 All 99 GetGo fixture VFJs and original Apache/CC0/OFL license files are packaged.

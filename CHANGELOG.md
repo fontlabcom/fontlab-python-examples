@@ -2,8 +2,19 @@
 this_file: CHANGELOG.md
 ---
 
-## Unreleased
+## 1.2.16 — 2026-12-24
 
+- Documentation only. The install pages say how to get FontLab App 1.2.45
+  while PyPI has an older version, and that the Lessons package comes from
+  this repository. The Lessons guide gives the current requirements.
+- Shorter README, TODO, PLAN and AGENTS. Changelog entries stand under the
+  release that shipped them.
+- Checked 1.2.14: the GitHub release exists and the Documentation run of
+  commit `a49af0b` passed.
+
+## 1.2.15 — 2026-12-23
+
+- Requires FontLab App 1.2.45 or later.
 - The example windows, the lessons and the labs use the new window of FontLab App. New lesson modules: `script_window` (one window for each script) and `draft_window` (text drafts that ask before they are lost).
 - Node Slope And Handles asks for a preview before it applies.
 - Em Star draws in the current layer again.
@@ -84,51 +95,40 @@ conflict preflight support, selects compatible local wheels and reports complete
 work before an installation failure. Exact reviewed-template byte parity and import-sentinel/wheel-order smoke checks pass. No repository-specific installer test was selected.
 Consumer integration, released archives and native execution remain separate checks.
 
-## Unreleased
+## 1.2.13 — 2026-12-14
 
 - Switched the documentation site to fly-january 0.4.0 or later (remote theme assets).
-
 - The documentation build requires fly-january 0.3.0 or later.
-
 - Task 7 shipped the reviewed changes in GitHub releases Echopy v1.1.19, Examples v1.2.8 and Python Docs v1.2.9 (Issue 258 release ledger).
-
 - Issue 271 landed in `66cc665`. Docs and Pages runs 44418016214 and 44418015577 passed. Both v1.2.12 source archives match all 1,257 tagged files, including the installer.
-
 - All 188 catalogue source links and SHA-256 values match their immutable Git blobs (scripts at `e5f81a2`, catalogue refreshed in `49df921`, checked 2026-11-24).
-
 - Added a regression check for Node Table selection rollback (`85dda66`).
-
 - Made the collections count check independent of line wrapping (`85dda66`).
-
 - The historical retirement ledger recorded the upstream source's SPDX expression in `retired_sources[].license` (`a765886`).
-
 - Scale With Stem Compensation created three layers and reported the expected refusals on FontLab 9.1.9813 (Issue 258 N1).
-
 - Stem Blend passed the native integer-snap retest on FontLab 9.1.9813. The merged Stem Blend fix and host coverage are in `e5f81a2` and `5b14c23` (Issue 258 N1).
-
 - The App Node Table refreshed after native Undo/Redo on FontLab 9.1.9813 (App `0450641`, Issue 258 N1).
-
 - Site now uses the fly-january 0.2.1 theme (chrome: fontlab).
   The pin applies to the build. At `49d8cd3`, the committed site still matches the 0.1.1 output at `dc46782`.
+
+## 1.2.10 — 2026-11-17
 
 - `install.vfpy` is now the stub from fontlab-python-instamix 1.0.15. It replaces an
   installed instamix older than 1.0.13 and puts the old copy back if the upgrade
   fails; linked checkouts and local builds are kept. A download that fails for
   lack of root certificates (FontLab 9 for macOS) is retried with the system curl.
 
+## 1.2.8 — 2026-11-17
+
 - Fixed `tests/test_image_viewer_app_floor.py`: the public App history now starts at v1.2.28, so `DECIDED_FLOOR` is `1.2.28` (the oldest release tag that provides the viewer API). Earlier floor 1.2.4 is no longer provable from tags.
-
 - Task-list cleanup (Issue 258). Closed in TODO: the shared-installer rows (installers are the fontlab-instamix stub; latest release v1.2.7, main at b281fcc with Docs and Pages green) and generic orchestrator/integration/provenance boilerplate, now deprioritised at the end of TODO.md. Added the Task 7 release/install/live-test row and a prioritised next-steps list.
-
 - Carried the owner's uncommitted 2026-11-14 "Functional work order" additions (PLAN section, TODO row, WORK note) from the owner checkout; AGENTS.md already had the owner-priority section on origin. Guidance only; no runtime or native result.
-
 - Task 6c: add 166 offscreen behavioural coverage tests without production or
   coverage-gate changes. All 128 changed production modules reach >=80% combined
   coverage with zero exclusions; all 111 listed gaps resolved. Full CPython 3.11
   pytrace suite: 461 passed in 15.75s. Exact uv
   resolution blocked by sandbox cache/DNS; measured with installed dependencies.
   Per-module table: workspace evidence `WORK/issue257/task-6c/report.md`.
-
 - Task 6b: restore 66 more permissive historical examples (62 Apache-2.0,
   four MIT), resolving 52 erroneous category exclusions and 14 erroneous module
   exclusions. Retain 58 evidence-based capability skips; no GPL copied.
@@ -137,18 +137,15 @@ Consumer integration, released archives and native execution remain separate che
   Full CPython 3.11 fallback suite: 295 passed. Exact uv gate blocked by cache/DNS;
   native, installed, hardware GL and socket exchange checks remain unverified.
   Complete inventory and evidence: `.task6b-report.md`. No commit/push/tag.
-
 - Task 6: removed historical ledger machinery and 48 compatibility launchers;
   retained current functional tests and added whole-tree compile smoke coverage.
   Restored 39 permitted-license visual demos and added 22 QPainter/graphics demos.
   Core CPython 3.11 checks: 218 passed; focused docs checks: 16 passed. Offline
   locked build blocked by missing Babel cache; FontLab-native behavior unverified.
   Full local report: `task-6-report.md`. No delivery or native acceptance claimed.
-
 - `install.vfpy` is now the short fontlab-instamix stub. It installs
   fontlab-instamix from PyPI when it is missing, then installs this checkout from
   its `[tool.fontlab-install]` table. The large legacy installer is gone.
-
 - README describes the stub install.
 
 ## 2026-11-15 — Shared installer source alignment

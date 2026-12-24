@@ -25,7 +25,7 @@ and its imports before you run it. The previous `fontlab_python_examples`
 launcher is archived; the current checkout does not install that package.
 
 For ready-to-use type design tools, see
-[Scriptmix](https://fontlabcom.github.io/fontlab-python-scriptmix/).
+[Scriptmix](https://code.fontlab.com/fontlab-python-scriptmix/).
 For a master-wide open contour check in Scriptmix, choose
 **Reports → Geometry Audit → Open Contours**, then **Refresh** and **Select glyphs**.
 To study how those widgets work together, try [Font UI Lab](current/font-ui-lab/index.md).

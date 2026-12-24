@@ -11,16 +11,18 @@ categories:
 These examples show PythonQt patterns used inside FontLab: owned windows,
 signals, item models, drawing and small font operations.
 
-This checkout is being reorganized. The previous example catalogue and its
-source files are archived externally with historical prefix `rescued/part2`. Their recorded native results
-describe those earlier implementations. Building this documentation does not
-rerun them or install the previous launcher.
+The script windows, the lessons and the labs need FontLab App 1.2.45 or later.
+See [Install](https://github.com/fontlabcom/fontlab-python-examples#install).
+
+The [retained catalogue](retained-catalogue/index.md) describes earlier
+implementations that are no longer in the repository. Its recorded results
+belong to those versions.
 
 Start with [the example collections](collections.md), then read a complete
 [insight example](insights/index.md). For current menu tools, use
-[Scriptmix](https://fontlabcom.github.io/fontlab-python-scriptmix/).
+[Scriptmix](https://code.fontlab.com/fontlab-python-scriptmix/).
 For the native APIs, use the
-[FontLab Python reference](https://fontlabcom.github.io/fontlab-python-docs/).
+[FontLab Python reference](https://code.fontlab.com/fontlab-python-docs/).
 
 [Browse current menu sources](current/index.md). These files and the retained
 catalogue have separate identities and acceptance histories. A documentation

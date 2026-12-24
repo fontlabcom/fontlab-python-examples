@@ -12,9 +12,8 @@ Native acceptance of this packaged adaptation is **pending**. Historical9783
 receipts in historical-native.json describe the old source only.
 
 Install the lessons and the matching Fly/App packages in FontLab9/Python3.11.
-The reports API requires the unreleased App0.2.26.dev0 candidate or its later
-release; App0.2.22 lacks it. Pen and export lessons additionally require the
-fonttools extra. This candidate must be reviewed/released before normal use.
+The package requires App 1.2.45 or later and Fly 1.3.0 or later. Pen and
+export lessons also require the `fonttools` extra.
 Choose a GetGo Fonts menu entry. Twelve dictionary lessons show a detached,
 nonmodal plain-text JSON report with source links and calculated results.
 Font Info Mini Tool returns its retained InfoTool, with report/widget/close.

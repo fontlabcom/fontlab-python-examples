@@ -35,4 +35,4 @@ preserves proof text and reference-font controls; failed or changing reads clear
 old coverage. No font, preference, history or Output writer is used. Close,
 Escape and replacement release owned signals and widgets.
 
-Use App>=0.2.103.dev0 through Fly on FontLab 9 with Python 3.11.
+Use App 1.2.45 or later through Fly on FontLab 9 with Python 3.11.

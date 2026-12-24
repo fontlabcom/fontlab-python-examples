@@ -18,34 +18,44 @@ Read the [published documentation](https://code.fontlab.com/fontlab-python-examp
 
 ## Install
 
-Open `install.vfpy` in FontLab 9 by double-clicking or dropping it onto FontLab.
-The stub uses [fontlab-python-instamix](https://github.com/fontlabcom/fontlab-python-instamix)
-to install the packages and menu scripts. It installs or updates Instamix to
-version 1.0.21 or later when needed.
-Restart FontLab after installation.
+1. Clone or download this repository and open `install.vfpy` in FontLab 9.
+1. Restart FontLab.
+
+The installer uses [Instamix](https://github.com/fontlabcom/fontlab-python-instamix)
+1.0.21 or later. It adds the menu scripts and the Lessons package from this
+checkout (the package is not on PyPI), and gets `fontlab-fly>=1.3.0` and
+`fontlab-fontlabapp>=1.2.45`.
+
+**App 1.2.45 was not on PyPI on 24 December 2026** (PyPI had 1.2.44). While that
+is so, clone [fontlab-fontlabapp](https://github.com/fontlabcom/fontlab-fontlabapp)
+into the folder that also holds this repository. The installer then installs
+App from that folder.
 
 If you also use [Scriptmix](https://github.com/fontlabcom/fontlab-python-scriptmix),
-update Scriptmix first and Examples second. Some scripts moved from Scriptmix
-to Examples. If the installer reports a conflict with Scriptmix, update
-Scriptmix and open this `install.vfpy` again.
+update Scriptmix first and Examples second. If the installer reports a conflict
+with Scriptmix, update Scriptmix and open this `install.vfpy` again.
 
-Use FontLab's embedded Python 3.11 and supplied PythonQt. For the full menu,
-install `fontlab-fly>=1.3.0`, `fontlab-fontlabapp>=1.2.45` and
-`fontlab-python-lessons`.
-Copy Layers From Font uses App’s Mask mode to copy outlines into embedded
-masks while preserving the foreground, anchors and width.
-Each script's Setup text states its requirements. Both Font Reference Image
-Viewers can run with App 1.2.28. The Lessons `fonttools` extra installs
-fontTools 4.59 or later for the GetGo outline pen and binary export lessons.
+The outline pen and binary export lessons also need fontTools 4.59 or later
+(the `fonttools` extra of the Lessons package). The Setup text of each script
+gives its other requirements.
 
-For manual menu installation, copy the desired category folders from `Scripts/`
-into a FontLab Scripts location. Keep one category level and one copy of each
-menu. The Lessons wheel includes its own menu copies. Never create another
-QApplication, start an application event loop, or load PySide/PyQt in FontLab.
+To install the menu by hand, copy category folders from `Scripts/` into a
+FontLab Scripts folder. Keep one folder level and one copy of each script.
+Never create another QApplication, start an event loop, or load PySide or PyQt
+in FontLab.
+
+## Use
 
 Open a font, choose a script in FontLab's Scripts menu, and follow its panel
 instructions. Drawing demonstrations that use only sample geometry need no font.
-Use Refresh after switching fonts or layers when the panel offers it.
+Since 1.2.15 the example windows use the tool window of FontLab App: the preview
+at the top, controls below it, one bar with the buttons, and the main button in
+blue. Refresh reads the font again. Escape closes the window; a text draft that
+you did not export stays open. Copy Layers From Font can copy outlines into
+masks and keeps the foreground, anchors and width.
+
+Not tested yet: every script in FontLab with the new windows, the light theme
+and FontLab for Windows. Work on a copy of your font.
 
 ## Menu categories
 

@@ -8,7 +8,7 @@ Author a Qt 5 pattern and inspect its captures against the current font's comple
 glyph-name vocabulary. Use the results to prepare rules for another naming or
 filtering tool. The laboratory edits local drafts. It applies no font changes.
 
-Use FontLab 9, Python 3.11, Fly and App>=0.2.76.dev0. Install
+Use FontLab 9, Python 3.11, Fly and App 1.2.45 or later. Install
 matching prerequisites yourself. [The complete current source](current/labs/model-filtering-lab.md)
 imports its owned App panel through Fly only when it runs.
 
