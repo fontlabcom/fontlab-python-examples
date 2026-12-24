@@ -10911,10 +10911,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#install-the-matched-candidate-packages" class="md-nav__link">
+  <a href="#install" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Install the matched candidate packages
+        Install
       
     </span>
   </a>
@@ -12395,10 +12395,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#install-the-matched-candidate-packages" class="md-nav__link">
+  <a href="#install" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Install the matched candidate packages
+        Install
       
     </span>
   </a>
@@ -12537,25 +12537,22 @@ The distribution is <code>fontlab-python-lessons</code>; import <code>fontlab_py
 </tbody>
 </table>
 <p>The three model/form lessons use the current font. GetGo lessons use packaged
-fixtures, not the current font. All99licensed fonts, the source manifest and
+fixtures, not the current font. All 99 licensed fonts, the source manifest and
 license texts ship beside the GetGo modules. No rescued directory is needed.</p>
-<h2 id="install-the-matched-candidate-packages">Install the matched candidate packages</h2>
-<p>The current candidate requires <code>fontlab-fontlabapp&gt;=0.2.26.dev0</code> and
-<code>fontlab-fly&gt;=0.2.1</code>. Older App0.2.22/0.2.23 releases lack the reports API needed
-by GetGo. App0.2.26.dev0 and Lessons1.0.4.dev0 are unpublished development
-candidates. Review and native acceptance must precede release or normal use.</p>
-<p>Use a matched, reviewed wheel collection. Some FontLab packages are supplied as
-checkout builds or GitHub artifacts; do not assume a plain PyPI install resolves
-all dependencies. The verified candidate collection includes App, Lessons, Fly,
-Echopy, pythonqtside, TypeRig, Fontport and Glyport. Record source revisions and
-wheel hashes. Install FontTools for pen/export lessons:</p>
+<h2 id="install">Install</h2>
+<p>Open <code>install.vfpy</code> of the repository in FontLab 9 and restart FontLab. It
+installs this package from the checkout; the package is not on PyPI. It
+requires <code>fontlab-fontlabapp&gt;=1.2.45</code> and <code>fontlab-fly&gt;=1.3.0</code>. The repository
+README says what to do while PyPI has an older App. The outline pen and binary
+export lessons also need FontTools 4.59 or later.</p>
+<p>To check wheels that you built yourself, put them in <code>wheelhouse/</code> and run:</p>
 <div class="highlight"><pre><span></span><code>uv<span class="w"> </span>venv<span class="w"> </span>--python<span class="w"> </span>cpython-3.11-macos-aarch64-none<span class="w"> </span>.venv-install-check
 uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--python<span class="w"> </span>.venv-install-check/bin/python<span class="w"> </span>--prerelease<span class="o">=</span>allow<span class="w"> </span>wheelhouse/*.whl<span class="w"> </span>fonttools
 uv<span class="w"> </span>pip<span class="w"> </span>check<span class="w"> </span>--python<span class="w"> </span>.venv-install-check/bin/python
 .venv-install-check/bin/python<span class="w"> </span>-I<span class="w"> </span>-c<span class="w"> </span><span class="s1">'import fly, fontlabapp; assert fly.ap is fontlabapp; from fly.ap.proof.reports.model import show_report; from fontlab_python_lessons.getgo import launch'</span>
 </code></pre></div>
 <p>These commands create a disposable external install check. They do not install
-into FontLab or launch native panels. Use Python3.11 and the host architecture
+into FontLab or launch native panels. Use Python 3.11 and the host architecture
 for FontLab installations. FontLab supplies PythonQt itself; PySide6/PyQt are
 not runtime requirements and must not be installed as alternate host bindings.</p>
 <p>After installing reviewed packages in FontLab's Python environment, find the
