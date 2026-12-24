@@ -31,4 +31,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `83d0984629896450c3364db927adc0b433ca1658c76e5aa32420474354353f06`
 
-[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Text/Font%20Review%20Notes.py)
+[Python source at `28d5b9f8f772`](https://github.com/fontlabcom/fontlab-python-examples/blob/28d5b9f8f77214ffbba59922d33c591d4583822d/Scripts/Text/Font%20Review%20Notes.py)

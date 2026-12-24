@@ -36,4 +36,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `bb8e41aa31f57a76962299b5ea56c9452421888ec9a06dd9c23b2d01d84c86fa`
 
-[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Dialogs/FontLab%20Script%20Scaffold%20Wizard.py)
+[Python source at `28d5b9f8f772`](https://github.com/fontlabcom/fontlab-python-examples/blob/28d5b9f8f77214ffbba59922d33c591d4583822d/Scripts/Dialogs/FontLab%20Script%20Scaffold%20Wizard.py)

@@ -34,4 +34,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `9a1dd53a2238a7451e40bfabe26af2155d15ba15a13328d8916d44f0ae907320`
 
-[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Tools/FontLab%20Qt%20Slot%20Reference.py)
+[Python source at `28d5b9f8f772`](https://github.com/fontlabcom/fontlab-python-examples/blob/28d5b9f8f77214ffbba59922d33c591d4583822d/Scripts/Tools/FontLab%20Qt%20Slot%20Reference.py)

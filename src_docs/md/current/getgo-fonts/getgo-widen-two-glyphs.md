@@ -27,4 +27,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `1ddd0fe74439a5d73e558c61a4dd428bd3ab12d1fc155c48bf5b73a1e871c519`
 
-[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/GetGo%20Fonts/GetGo%20-%20Widen%20Two%20Glyphs.py)
+[Python source at `28d5b9f8f772`](https://github.com/fontlabcom/fontlab-python-examples/blob/28d5b9f8f77214ffbba59922d33c591d4583822d/Scripts/GetGo%20Fonts/GetGo%20-%20Widen%20Two%20Glyphs.py)

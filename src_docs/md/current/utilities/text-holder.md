@@ -45,4 +45,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `450d3a10e58571b8c1f289dcad666cce9e02e10056cb76ab9f7bc4ebd4c5c906`
 
-[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Utilities/Text%20Holder.py)
+[Python source at `28d5b9f8f772`](https://github.com/fontlabcom/fontlab-python-examples/blob/28d5b9f8f77214ffbba59922d33c591d4583822d/Scripts/Utilities/Text%20Holder.py)

@@ -20,4 +20,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `e2639bbb715f2e5719926c24b2cf6a2a2dde4d875f489a7c884fa7c99b7608b1`
 
-[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Insights/Signal%20Lifetime.py)
+[Python source at `28d5b9f8f772`](https://github.com/fontlabcom/fontlab-python-examples/blob/28d5b9f8f77214ffbba59922d33c591d4583822d/Scripts/Insights/Signal%20Lifetime.py)

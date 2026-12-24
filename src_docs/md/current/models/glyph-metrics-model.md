@@ -25,4 +25,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `8600a85513f0c6cb70d59f499936dbf5a2cc483e76fca698a4596cb4fc296b7e`
 
-[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Models/Glyph%20Metrics%20Model.py)
+[Python source at `28d5b9f8f772`](https://github.com/fontlabcom/fontlab-python-examples/blob/28d5b9f8f77214ffbba59922d33c591d4583822d/Scripts/Models/Glyph%20Metrics%20Model.py)

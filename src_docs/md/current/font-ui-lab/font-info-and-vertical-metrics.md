@@ -30,4 +30,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `00c9cb8418f00ce05a9e2ba2919fbb2602de14af56c66f10742ff107e30858b6`
 
-[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Font%20UI%20Lab/Font%20Info%20and%20Vertical%20Metrics.py)
+[Python source at `28d5b9f8f772`](https://github.com/fontlabcom/fontlab-python-examples/blob/28d5b9f8f77214ffbba59922d33c591d4583822d/Scripts/Font%20UI%20Lab/Font%20Info%20and%20Vertical%20Metrics.py)

@@ -30,4 +30,4 @@ Read [collections](../../collections.md) and [contributing](../../contribute.md)
 
 SHA256: `252cf316d627d3ca6d70dedae30892fa9869e4f6233351ce12c55a2b2b79007c`
 
-[Python source at `72fdfd90d90a`](https://github.com/fontlabcom/fontlab-python-examples/blob/72fdfd90d90a130b71eaf1176ee3ffc90ecf1a8b/Scripts/Models/Glyph%20Inventory%20XML.py)
+[Python source at `28d5b9f8f772`](https://github.com/fontlabcom/fontlab-python-examples/blob/28d5b9f8f77214ffbba59922d33c591d4583822d/Scripts/Models/Glyph%20Inventory%20XML.py)
