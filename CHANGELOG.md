@@ -2,6 +2,10 @@
 this_file: CHANGELOG.md
 ---
 
+## 1.2.18 — 2026-12-30
+
+- `publish.py` waits for a documentation run that GitHub lists after the release run, and says so when it found none. Before, it could report success while that run failed.
+
 ## 1.2.17 — 2026-12-30
 
 - The GitHub release now contains the wheel and sdist of the Lessons package.
