@@ -2,6 +2,12 @@
 this_file: CHANGELOG.md
 ---
 
+## 1.2.17 — 2026-12-30
+
+- The GitHub release now contains the wheel and sdist of the Lessons package.
+- Every pushed `vX.Y.Z` tag now makes the GitHub release.
+- `build.py`, `release.py` and `publish.py` replace the shell scripts in the root folder. `publish.py` waits for the documentation build and the release.
+
 ## 1.2.16 — 2026-12-24
 
 - Documentation only. The install pages say how to get FontLab App 1.2.45

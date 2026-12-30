@@ -117,13 +117,13 @@ EXAMPLES_APP_SOURCE="$PWD/../fontlab-fontlabapp/src/fontlabapp" \
 The App checkout needs its reachable release tags for the viewer floor check.
 For an App checkout elsewhere, adjust `EXAMPLES_APP_SOURCE` and `PYTHONPATH`.
 
-Run `./build.sh` to regenerate the menu catalogue and build `docs/`.
+Run `./build.py` to regenerate the menu catalogue and build `docs/`.
 It creates a Python 3.13 environment, installs the
 [hash-locked dependencies](src_docs/requirements.txt), including fly-january
 0.4.0, and runs ProperDocs in strict mode with
-[src_docs/mkdocs.yml](src_docs/mkdocs.yml). Use `./build.sh --offline` when
+[src_docs/mkdocs.yml](src_docs/mkdocs.yml). Use `./build.py --offline` when
 Python 3.13 and the packages are cached. The site uses remote theme assets.
-Use `./build.sh --serve` for a local preview. These checks cover source and
+Use `./build.py --serve` for a local preview. These checks cover source and
 docs. Native FontLab behaviour requires a separate check.
 
 ## Licence
