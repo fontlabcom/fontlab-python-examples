@@ -77,7 +77,8 @@ def test_production_when_imported_then_has_no_alternate_binding_or_font_setters(
             for node in ast.walk(tree)
             if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
         ]
-        assert not {"setAdvance", "setMaster", "setProperty", "clipboard"}.intersection(methods), (
-            path.name
-        )
+        assert not {"setAdvance", "setMaster", "setProperty"}.intersection(methods), path.name
+        # Only the Copy button of the draft window may use the clipboard, to write text.
+        copies = body.count(".clipboard().setText(") if path.name == "draft_window.py" else 0
+        assert methods.count("clipboard") == copies, path.name
         compile(body, str(path), "exec")

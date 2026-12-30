@@ -7,7 +7,7 @@
 """Release this documentation repository and wait for its GitHub workflows.
 
 Runs ./release.py, then watches the workflows of the pushed commit: the
-documentation build and the GitHub release. There is no PyPI package here.
+documentation build, and the release on GitHub and PyPI (Lessons package).
 
 Usage: ./publish.py [patch|minor|major]
 """

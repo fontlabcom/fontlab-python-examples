@@ -73,10 +73,12 @@ assert legacy.launch('QLabel') is legacy.get('QLabel') is handle
 assert legacy.inspect('QLabel')['launched'] is True
 legacy.close('QLabel')
 assert handle.owner.closed and events == ['show']
-dialog = object()
-sys.modules['fly.ap.core.scripting'] = NS(show_script_dialog=lambda cls, key: (cls, key))
+dialog, shown = object(), {}
+window = NS(fit=lambda: shown.update(fitted=True))
+sys.modules['fly.ap.core.scripting'] = NS(show_script_dialog=lambda cls, key: shown.update(cls=cls, key=key) or window)
 sys.modules['fontlab_python_lessons.ui'] = NS(dialog_type=lambda name: dialog)
-assert lessons.launch('glyph-name-filter') == (dialog, 'examples-glyph-name-filter')
+assert lessons.launch('glyph-name-filter') is window
+assert shown == {'cls': dialog, 'key': 'examples-glyph-name-filter', 'fitted': True}
 assert legacy.launch is not lessons.launch
 assert 'PythonQt' not in sys.modules and 'fontlab' not in sys.modules
 """

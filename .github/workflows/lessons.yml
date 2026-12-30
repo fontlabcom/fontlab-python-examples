@@ -1,0 +1,45 @@
+# this_file: .github/workflows/lessons.yml
+# Tests the Lessons package: for pull requests, by hand, and before each release.
+name: Lessons
+on:
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.12', '3.13', '3.14']
+    env:
+      QT_QPA_PLATFORM: offscreen
+      # test_namespace.py compares the package with the older API of this repository.
+      LEGACY_COMMIT: 28bc505
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - run: |
+          sudo apt-get update -q
+          sudo apt-get install -qy libegl1 libgl1 libglib2.0-0 libdbus-1-3 libfontconfig1 libxkbcommon0 fonts-dejavu fonts-liberation
+      - run: git worktree add --detach "$RUNNER_TEMP/legacy" "$LEGACY_COMMIT"
+      - run: uv build --wheel --out-dir "$RUNNER_TEMP/dist" lessons
+      - name: Test with the released FontLab App package
+        env:
+          PYTHON: ${{ matrix.python }}
+          EXAMPLES_LEGACY_API_SOURCE: ${{ runner.temp }}/legacy
+        run: |
+          uv venv -q --python "$PYTHON" "$RUNNER_TEMP/venv"
+          python="$RUNNER_TEMP/venv/bin/python"
+          uv pip install -q --python "$python" "$RUNNER_TEMP"/dist/*.whl pytest PySide6 'fonttools>=4.59'
+          EXAMPLES_APP_SOURCE="$("$python" -c 'import importlib.util as u; print(u.find_spec("fontlabapp").submodule_search_locations[0])')"
+          export EXAMPLES_APP_SOURCE
+          "$python" -B -m pytest -q -p no:cacheprovider -c lessons/pyproject.toml lessons/candidate_tests

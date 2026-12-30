@@ -12,7 +12,6 @@ FontLab data and use existing fontlabapp lifecycle and native-read facilities.
 The original insight catalogue cites third-party PythonQt examples for concepts.
 Those citations are historical inspiration, not a grant to copy their source.
 No private reference implementation, GPL example body or third-party resource
-is included in this candidate's package.
+is included in this package.
 
-The complete Apache-2.0 terms are in LICENSE. This candidate has no native
-FontLab acceptance claim until fresh installed-artifact checks pass.
+The complete Apache-2.0 terms are in LICENSE-Apache-2.0.txt.

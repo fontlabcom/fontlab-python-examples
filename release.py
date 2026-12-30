@@ -9,8 +9,8 @@
 ./build.py builds the site first, so that `uvx gitnextver` commits the new output
 with the other pending changes and makes the next vX.Y.Z tag. The branch and the
 tag are pushed together. GitHub Pages serves main; the tag starts
-.github/workflows/release.yml, which makes the GitHub release. There is no PyPI
-package here. ./publish.py does the same and waits for the workflows.
+.github/workflows/release.yml, which makes the GitHub release and uploads the
+Lessons package to PyPI. ./publish.py does the same and waits for the workflows.
 
 If a clean HEAD already has a vX.Y.Z tag, that tag is used again.
 

@@ -1,6 +1,4 @@
----
-this_file: lessons/README.md
----
+<!-- this_file: lessons/README.md -->
 
 # Learn FontLab models, forms and real-font workflows
 
@@ -37,9 +35,9 @@ license texts ship beside the GetGo modules. No rescued directory is needed.
 ## Install
 
 Open `install.vfpy` of the repository in FontLab 9 and restart FontLab. It
-installs this package from the checkout; the package is not on PyPI. It
-requires `fontlab-fontlabapp>=1.2.45` and `fontlab-fly>=1.3.0`. The repository
-README says what to do while PyPI has an older App. The outline pen and binary
+installs this package from the checkout. The package is also on PyPI as
+`fontlab-python-lessons`. It requires `fontlab-fontlabapp>=1.2.45` and
+`fontlab-fly>=1.3.0`. The outline pen and binary
 export lessons also need FontTools 4.59 or later.
 
 To check wheels that you built yourself, put them in `wheelhouse/` and run:

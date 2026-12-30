@@ -2,6 +2,11 @@
 this_file: CHANGELOG.md
 ---
 
+## 1.2.19 — 2026-12-30
+
+- The Lessons package is now on PyPI as `fontlab-python-lessons`. Each `vX.Y.Z` tag uploads it with Trusted Publishing.
+- The release first runs the Lessons tests on Python 3.11 to 3.14.
+
 ## 1.2.18 — 2026-12-30
 
 - `publish.py` waits for a documentation run that GitHub lists after the release run, and says so when it found none. Before, it could report success while that run failed.

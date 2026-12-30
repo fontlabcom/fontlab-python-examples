@@ -23,13 +23,8 @@ Read the [published documentation](https://code.fontlab.com/fontlab-python-examp
 
 The installer uses [Instamix](https://github.com/fontlabcom/fontlab-python-instamix)
 1.0.21 or later. It adds the menu scripts and the Lessons package from this
-checkout (the package is not on PyPI), and gets `fontlab-fly>=1.3.0` and
+checkout (it is also on PyPI as `fontlab-python-lessons`), and gets `fontlab-fly>=1.3.0` and
 `fontlab-fontlabapp>=1.2.45`.
-
-**App 1.2.45 was not on PyPI on 24 December 2026** (PyPI had 1.2.44). While that
-is so, clone [fontlab-fontlabapp](https://github.com/fontlabcom/fontlab-fontlabapp)
-into the folder that also holds this repository. The installer then installs
-App from that folder.
 
 If you also use [Scriptmix](https://github.com/fontlabcom/fontlab-python-scriptmix),
 update Scriptmix first and Examples second. If the installer reports a conflict
